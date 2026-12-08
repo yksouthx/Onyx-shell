@@ -1,0 +1,35 @@
+import onyx-shell
+import onyx-widgets
+import onyx-theme
+
+desktop "main":
+    theme: "classic-mono"
+    appearance: (
+        transparency: true,
+        blur: true,
+        animations: true,
+        corner_radius: 14
+    )
+    bar "top":
+        position: "top"
+        height: 38
+        spacing: 12
+        widgets: (
+            workspace.indicator(),
+            system.clock(),
+            system.network(),
+            system.audio(),
+            media.player()
+        )
+    dock "main":
+        position: "bottom"
+        alignment: "center"
+        floating: true
+    wallpaper: (
+        source: resources.wallpaper("default"),
+        fit: "cover"
+    )
+    shortcuts: (
+        terminal: "SUPER + ENTER",
+        launcher: "SUPER + SPACE"
+    )

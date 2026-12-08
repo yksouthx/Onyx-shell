@@ -2,9 +2,9 @@ use crate::{
     frame::{read_frame, write_frame},
     protocol::{PulseFrame, PulsePayload},
 };
-use onyx_core::event::EventBus;
+use onyx_core::event::{EventBus, OnyxEvent};
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     path::{Path, PathBuf},
     sync::{Arc, Mutex},
 };
@@ -18,6 +18,7 @@ pub struct PulseServer {
     path: PathBuf,
     socket_identity: (u64, u64),
     events: EventBus,
+    runtime_state: Arc<Mutex<BTreeMap<String, String>>>,
 }
 impl PulseServer {
     /// Binds a per-user control socket. Existing paths are left untouched for safety.
@@ -70,6 +71,7 @@ impl PulseServer {
             path,
             socket_identity,
             events,
+            runtime_state: Arc::new(Mutex::new(BTreeMap::new())),
         })
     }
     pub fn socket_path(&self) -> &Path {
@@ -80,7 +82,24 @@ impl PulseServer {
         mut shutdown: tokio::sync::watch::Receiver<bool>,
     ) -> std::io::Result<()> {
         loop {
-            tokio::select! { biased; changed=shutdown.changed()=>{if changed.is_err()||*shutdown.borrow(){break;}}, accepted=self.listener.accept()=>{let (stream,_)=accepted?; let events=self.events.clone(); tokio::spawn(async move{if let Err(e)=serve_client(stream,events).await{tracing::debug!(error=%e,"Pulse client disconnected");}});} }
+            tokio::select! {
+                biased;
+                changed = shutdown.changed() => {
+                    if changed.is_err() || *shutdown.borrow() {
+                        break;
+                    }
+                }
+                accepted = self.listener.accept() => {
+                    let (stream, _) = accepted?;
+                    let events = self.events.clone();
+                    let runtime_state = self.runtime_state.clone();
+                    tokio::spawn(async move {
+                        if let Err(error) = serve_client(stream, events, runtime_state).await {
+                            tracing::debug!(error=%error,"Pulse client disconnected");
+                        }
+                    });
+                }
+            }
         }
         remove_bound_socket(&self.path, self.socket_identity);
         Ok(())
@@ -111,7 +130,48 @@ fn has_private_ancestor(path: &Path) -> bool {
     })
 }
 
-async fn serve_client(stream: UnixStream, events: EventBus) -> std::io::Result<()> {
+fn update_runtime_state(state: &Arc<Mutex<BTreeMap<String, String>>>, event: &OnyxEvent) {
+    let mut state = state.lock().unwrap_or_else(|error| error.into_inner());
+    match event {
+        OnyxEvent::ComponentStartRequested { component_id }
+        | OnyxEvent::ComponentStarted { component_id }
+        | OnyxEvent::ComponentReady { component_id } => {
+            let value = if matches!(event, OnyxEvent::ComponentReady { .. }) {
+                "active"
+            } else if matches!(event, OnyxEvent::ComponentStarted { .. }) {
+                "starting"
+            } else {
+                "initializing"
+            };
+            state.insert(component_id.clone(), value.into());
+        }
+        OnyxEvent::ComponentSuspended { component_id } => {
+            state.insert(component_id.clone(), "suspended".into());
+        }
+        OnyxEvent::ComponentFailed {
+            component_id,
+            error_code,
+        } => {
+            state.insert(component_id.clone(), format!("failed:{error_code}"));
+        }
+        OnyxEvent::RuntimeStateSnapshot { components } => {
+            state.clear();
+            for component in components {
+                state.insert(
+                    component.id.clone(),
+                    component.state.to_string().to_lowercase(),
+                );
+            }
+        }
+        _ => {}
+    }
+}
+
+async fn serve_client(
+    stream: UnixStream,
+    events: EventBus,
+    runtime_state: Arc<Mutex<BTreeMap<String, String>>>,
+) -> std::io::Result<()> {
     let peer = stream.peer_cred()?;
     // Restrictive mode plus kernel credentials identify the local peer. The socket owner check
     // is performed against the current process uid via /proc/self rather than trusting payload data.
@@ -133,11 +193,56 @@ async fn serve_client(stream: UnixStream, events: EventBus) -> std::io::Result<(
     let kinds = Arc::new(Mutex::new(BTreeSet::<String>::new()));
     let (stop_tx, mut stop_rx) = tokio::sync::watch::channel(false);
     let mut event_rx = events.subscribe();
+    let resync_events = events.clone();
+    let forward_runtime_state = runtime_state.clone();
     let event_writer = writer.clone();
     let event_kinds = kinds.clone();
     let forward = tokio::spawn(async move {
         loop {
-            tokio::select! { changed=stop_rx.changed()=>{if changed.is_err()||*stop_rx.borrow(){break;}}, result=event_rx.recv()=>{match result {Ok(event)=>{if event_kinds.lock().unwrap_or_else(|e|e.into_inner()).contains(event.event.kind()){let frame=PulseFrame::new("onyx-core",PulsePayload::Event{event},None);if write_frame(&mut *event_writer.lock().await,&frame).await.is_err(){break;}}},Err(broadcast::error::RecvError::Lagged(n))=>tracing::warn!(dropped=n,"Pulse subscriber fell behind"),Err(broadcast::error::RecvError::Closed)=>break}} }
+            tokio::select! {
+                changed = stop_rx.changed() => {
+                    if changed.is_err() || *stop_rx.borrow() {
+                        break;
+                    }
+                }
+                result = event_rx.recv() => {
+                    match result {
+                        Ok(event) => {
+                            update_runtime_state(
+                                &forward_runtime_state,
+                                &event.event,
+                            );
+                            if event_kinds
+                                .lock()
+                                .unwrap_or_else(|error| error.into_inner())
+                                .contains(event.event.kind())
+                            {
+                                let frame = PulseFrame::new(
+                                    "onyx-core",
+                                    PulsePayload::Event { event },
+                                    None,
+                                );
+                                if write_frame(&mut *event_writer.lock().await, &frame)
+                                    .await
+                                    .is_err()
+                                {
+                                    break;
+                                }
+                            }
+                        }
+                        Err(broadcast::error::RecvError::Lagged(n)) => {
+                            tracing::warn!(dropped = n, "Pulse subscriber fell behind");
+                            let request = onyx_core::event::EventEnvelope::new(
+                                "onyx-pulse",
+                                onyx_core::event::OnyxEvent::RuntimeStateRequested,
+                                None,
+                            );
+                            let _ = resync_events.publish(request);
+                        }
+                        Err(broadcast::error::RecvError::Closed) => break,
+                    }
+                }
+            }
         }
     });
     let result = async {
@@ -155,6 +260,24 @@ async fn serve_client(stream: UnixStream, events: EventBus) -> std::io::Result<(
                 write_frame(&mut *writer.lock().await, &reply).await?;
                 continue;
             }
+            if frame.destination.as_deref().is_some_and(|destination| {
+                destination != "onyx-core" && destination != "onyx-pulse"
+            }) {
+                let reply = PulseFrame::new(
+                    "onyx-pulse",
+                    PulsePayload::Response {
+                        ok: false,
+                        data: serde_json::Value::Null,
+                        error: Some(format!(
+                            "unknown destination: {}",
+                            frame.destination.as_deref().unwrap_or_default()
+                        )),
+                    },
+                    Some(frame.id),
+                );
+                write_frame(&mut *writer.lock().await, &reply).await?;
+                continue;
+            }
             match frame.payload {
                 PulsePayload::Request { method, data } => {
                     let response = match method.as_str() {
@@ -163,6 +286,55 @@ async fn serve_client(stream: UnixStream, events: EventBus) -> std::io::Result<(
                             data: serde_json::json!({"pong":true}),
                             error: None,
                         },
+                        "status" => PulsePayload::Response {
+                            ok: true,
+                            data: serde_json::json!({
+                                "service":"onyx-core",
+                                "protocol":crate::protocol::PROTOCOL_VERSION,
+                                "components":runtime_state
+                                    .lock()
+                                    .unwrap_or_else(|error| error.into_inner())
+                                    .len()
+                            }),
+                            error: None,
+                        },
+                        "components" => {
+                            let components = runtime_state
+                                .lock()
+                                .unwrap_or_else(|error| error.into_inner())
+                                .iter()
+                                .map(|(id, state)| {
+                                    serde_json::json!({
+                                        "id": id,
+                                        "state": state,
+                                    })
+                                })
+                                .collect::<Vec<_>>();
+                            PulsePayload::Response {
+                                ok: true,
+                                data: serde_json::json!({"components": components}),
+                                error: None,
+                            }
+                        }
+                        "reload_config" => {
+                            let request = onyx_core::event::EventEnvelope::new(
+                                "onyx-pulse",
+                                onyx_core::event::OnyxEvent::ReloadConfigRequested,
+                                None,
+                            );
+                            match events.publish(request) {
+                                Ok(_) => PulsePayload::Response {
+                                    ok: true,
+                                    data: serde_json::json!({"reload":"queued"}),
+                                    error: None,
+                                },
+                                Err(error) => PulsePayload::Response {
+                                    ok: false,
+                                    data: serde_json::Value::Null,
+                                    error: Some(error.to_string()),
+                                },
+                            }
+                        }
                         _ => PulsePayload::Response {
                             ok: false,
                             data: serde_json::Value::Null,
@@ -187,15 +359,30 @@ async fn serve_client(stream: UnixStream, events: EventBus) -> std::io::Result<(
                 }
                 PulsePayload::Publish { mut event } => {
                     event.source = format!("uid:{}", peer.uid());
-                    let _ = events.publish(event);
-                    let ack = PulseFrame::new(
-                        "onyx-pulse",
-                        PulsePayload::Ack {
-                            message: "published".into(),
-                        },
-                        Some(frame.id),
-                    );
-                    write_frame(&mut *writer.lock().await, &ack).await?;
+                    match events.publish(event) {
+                        Ok(_) => {
+                            let ack = PulseFrame::new(
+                                "onyx-pulse",
+                                PulsePayload::Ack {
+                                    message: "published".into(),
+                                },
+                                Some(frame.id),
+                            );
+                            write_frame(&mut *writer.lock().await, &ack).await?;
+                        }
+                        Err(error) => {
+                            let reply = PulseFrame::new(
+                                "onyx-pulse",
+                                PulsePayload::Response {
+                                    ok: false,
+                                    data: serde_json::Value::Null,
+                                    error: Some(error.to_string()),
+                                },
+                                Some(frame.id),
+                            );
+                            write_frame(&mut *writer.lock().await, &reply).await?;
+                        }
+                    }
                 }
                 _ => {
                     let reply = PulseFrame::new(

@@ -3,7 +3,7 @@ use async_trait::async_trait;
 use onyx_core::{
     ErrorCode, OnyxError, Result,
     component::ComponentRegistry,
-    event::{EventBus, EventEnvelope, OnyxEvent},
+    event::{ComponentRuntimeState, EventBus, EventEnvelope, OnyxEvent},
     lifecycle::ComponentState,
 };
 use std::{
@@ -49,7 +49,7 @@ pub struct TransitionReport {
     pub initialization_ms: BTreeMap<String, u64>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize)]
 pub struct FailureRecord {
     pub timestamp_unix_ms: u128,
     pub error_code: u32,
@@ -117,6 +117,28 @@ pub struct FastExecute {
     failures: Mutex<BTreeMap<String, VecDeque<FailureRecord>>>,
     failure_streak: Mutex<BTreeMap<String, u32>>,
 }
+#[cfg(unix)]
+fn write_private_diagnostics(path: &std::path::Path, payload: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(path)?;
+    file.write_all(payload)?;
+    file.sync_all()
+}
+#[cfg(not(unix))]
+fn write_private_diagnostics(path: &std::path::Path, payload: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)?;
+    file.write_all(payload)?;
+    file.sync_all()
+}
 impl FastExecute {
     pub fn new(registry: ComponentRegistry, events: EventBus) -> Self {
         Self {
@@ -134,6 +156,21 @@ impl FastExecute {
         controller: Arc<dyn ComponentController>,
     ) {
         self.controllers.insert(id.into(), controller);
+    }
+    pub fn runtime_snapshot(&self) -> OnyxEvent {
+        OnyxEvent::RuntimeStateSnapshot {
+            components: self
+                .registry
+                .iter()
+                .map(|component| ComponentRuntimeState {
+                    id: component.definition.id.clone(),
+                    state: component.state,
+                })
+                .collect(),
+        }
+    }
+    pub fn publish_runtime_snapshot(&self) {
+        self.emit(self.runtime_snapshot());
     }
 
     pub async fn execute_workspace(
@@ -394,6 +431,7 @@ impl FastExecute {
             elapsed_ms: report.elapsed.as_millis().min(u64::MAX as u128) as u64,
             failed: report.failed.keys().cloned().collect(),
         });
+        self.emit(self.runtime_snapshot());
         tracing::info!(
             workspace = manifest.workspace.id,
             ready = report.ready.len(),
@@ -473,6 +511,74 @@ impl FastExecute {
                 report.failed.insert(id.into(), e);
             }
         }
+    }
+
+    pub async fn health_check_all(
+        &mut self,
+        timeout: Duration,
+    ) -> BTreeMap<String, Result<bool, ComponentError>> {
+        let ids: Vec<_> = self
+            .registry
+            .iter()
+            .filter(|component| {
+                matches!(
+                    component.state,
+                    ComponentState::Active | ComponentState::Suspended
+                )
+            })
+            .map(|component| component.definition.id.clone())
+            .collect();
+        let mut results = BTreeMap::new();
+        for id in ids {
+            let Some(controller) = self.controllers.get(&id).cloned() else {
+                let error =
+                    ComponentError::new(ErrorCode::ComponentNotFound, "no controller registered");
+                results.insert(id.clone(), Err(error.clone()));
+                self.fail_state(&id);
+                self.record_failure(&id, &error);
+                self.emit(OnyxEvent::ComponentFailed {
+                    component_id: id,
+                    error_code: error.code as u32,
+                });
+                continue;
+            };
+            let result = tokio::time::timeout(timeout, controller.health_check())
+                .await
+                .unwrap_or_else(|_| {
+                    Err(ComponentError::new(
+                        ErrorCode::CommunicationFailure,
+                        "component health check timed out",
+                    ))
+                });
+            match result {
+                Ok(true) => {
+                    results.insert(id, Ok(true));
+                }
+                Ok(false) => {
+                    let error = ComponentError::new(
+                        ErrorCode::ComponentCrashed,
+                        "component health check returned unhealthy",
+                    );
+                    results.insert(id.clone(), Err(error.clone()));
+                    self.fail_state(&id);
+                    self.record_failure(&id, &error);
+                    self.emit(OnyxEvent::ComponentFailed {
+                        component_id: id,
+                        error_code: error.code as u32,
+                    });
+                }
+                Err(error) => {
+                    results.insert(id.clone(), Err(error.clone()));
+                    self.fail_state(&id);
+                    self.record_failure(&id, &error);
+                    self.emit(OnyxEvent::ComponentFailed {
+                        component_id: id,
+                        error_code: error.code as u32,
+                    });
+                }
+            }
+        }
+        results
     }
 
     pub async fn retry_component(&mut self, id: &str, timeout_ms: u64) -> Result<()> {
@@ -598,13 +704,13 @@ impl FastExecute {
                 });
             match result {
                 Ok(()) => {
-                    if matches!(state, ComponentState::Active | ComponentState::Suspended) {
-                        if let Err(error) = self.registry.set_state(&id, ComponentState::Stopped) {
-                            failures.insert(
-                                id,
-                                ComponentError::new(ErrorCode::ExecutionFailure, error.to_string()),
-                            );
-                        }
+                    if matches!(state, ComponentState::Active | ComponentState::Suspended)
+                        && let Err(error) = self.registry.set_state(&id, ComponentState::Stopped)
+                    {
+                        failures.insert(
+                            id,
+                            ComponentError::new(ErrorCode::ExecutionFailure, error.to_string()),
+                        );
                     }
                 }
                 Err(error) => {
@@ -631,6 +737,34 @@ impl FastExecute {
             .get(id)
             .map(|entries| entries.iter().cloned().collect())
             .unwrap_or_default()
+    }
+    pub fn persist_diagnostics(&self, path: &std::path::Path) -> std::io::Result<()> {
+        let failures = self
+            .failures
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .iter()
+            .map(|(id, entries)| (id.clone(), entries.iter().cloned().collect::<Vec<_>>()))
+            .collect::<std::collections::BTreeMap<_, _>>();
+        let payload = serde_json::to_vec_pretty(&failures).map_err(std::io::Error::other)?;
+        let parent = path.parent().ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "diagnostics path has no parent",
+            )
+        })?;
+        std::fs::create_dir_all(parent)?;
+        let temporary = parent.join(format!(
+            ".{}.{}.tmp",
+            path.file_name().unwrap_or_default().to_string_lossy(),
+            std::process::id()
+        ));
+        let write_result = write_private_diagnostics(&temporary, &payload)
+            .and_then(|()| std::fs::rename(&temporary, path));
+        if write_result.is_err() {
+            let _ = std::fs::remove_file(&temporary);
+        }
+        write_result
     }
     fn record_failure(&self, id: &str, error: &ComponentError) {
         let record = FailureRecord {
@@ -665,10 +799,16 @@ impl FastExecute {
             .remove(id);
     }
     fn fail_state(&mut self, id: &str) {
-        if let Some(c) = self.registry.get(id) {
-            if c.state == ComponentState::Starting || c.state == ComponentState::Resuming {
-                let _ = self.registry.set_state(id, ComponentState::Failed);
-            }
+        if let Some(c) = self.registry.get(id)
+            && matches!(
+                c.state,
+                ComponentState::Starting
+                    | ComponentState::Resuming
+                    | ComponentState::Active
+                    | ComponentState::Suspended
+            )
+        {
+            let _ = self.registry.set_state(id, ComponentState::Failed);
         }
     }
     fn emit(&self, event: OnyxEvent) {
@@ -830,6 +970,51 @@ mod tests {
         assert_eq!(engine.retry_count("a"), 1);
         assert!(engine.retry_component("a", 100).await.is_err());
         assert_eq!(engine.failure_history("a").len(), 2);
+    }
+
+    #[tokio::test]
+    async fn unhealthy_active_component_is_failed_and_reported() {
+        struct Unhealthy;
+        #[async_trait]
+        impl ComponentController for Unhealthy {
+            async fn start(&self) -> std::result::Result<(), ComponentError> {
+                Ok(())
+            }
+            async fn suspend(&self) -> std::result::Result<(), ComponentError> {
+                Ok(())
+            }
+            async fn resume(&self) -> std::result::Result<(), ComponentError> {
+                Ok(())
+            }
+            async fn stop(&self) -> std::result::Result<(), ComponentError> {
+                Ok(())
+            }
+            async fn health_check(&self) -> std::result::Result<bool, ComponentError> {
+                Ok(false)
+            }
+        }
+
+        let mut registry = ComponentRegistry::default();
+        registry.register(def("a", vec![])).unwrap();
+        registry.set_state("a", ComponentState::Starting).unwrap();
+        registry.set_state("a", ComponentState::Active).unwrap();
+        let mut engine = FastExecute::new(registry, EventBus::new(8));
+        engine.register_controller("a", Arc::new(Unhealthy));
+
+        let results = engine.health_check_all(Duration::from_secs(1)).await;
+        assert!(
+            matches!(results.get("a"), Some(Err(error)) if error.code == ErrorCode::ComponentCrashed)
+        );
+        assert_eq!(
+            engine.registry.get("a").unwrap().state,
+            ComponentState::Failed
+        );
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("onyx/runtime-diagnostics.json");
+        engine.persist_diagnostics(&path).unwrap();
+        let payload = std::fs::read_to_string(&path).unwrap();
+        assert!(payload.contains("\"a\""));
+        assert!(payload.contains("component health check returned unhealthy"));
     }
 
     #[tokio::test]

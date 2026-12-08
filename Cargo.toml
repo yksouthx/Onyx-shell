@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/onyx-core", "crates/onyx-pulse", "crates/onyx-fast-exec", "crates/onyx-wallpaper", "apps/onyx-core-daemon", "apps/onyxctl", "apps/onyx-wallpaper", "apps/onyx-shell", "apps/onyx-land"]
+members = ["crates/onyx-core", "crates/onyx-pulse", "crates/onyx-fast-exec", "crates/onyx-wallpaper", "crates/onyx-design", "crates/onyx-widget-api", "crates/onyx-widget-engine", "crates/onyx-widget-library", "crates/onyx-language", "crates/onyx-shapes", "crates/onyx-mpris", "apps/onyx-core-daemon", "apps/onyxctl", "apps/onyx-wallpaper", "apps/onyx-shell", "apps/onyx-configurator", "apps/onyx-land"]
 
 [workspace.package]
 version = "0.1.0"

@@ -1,0 +1,48 @@
+# ONYX Alpha 0.1.0 source package definition
+pkgname=onyx-desktop
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Modular Rust Linux desktop environment foundation"
+arch=('x86_64')
+license=('GPL3')
+depends=(
+  'gtk4'
+  'gdk-pixbuf2'
+  'pango'
+  'gtk4-layer-shell'
+  'wayland'
+  'libxkbcommon'
+)
+makedepends=('rust' 'cargo' 'pkgconf' 'cmake')
+source=()
+sha256sums=()
+
+build() {
+  cd "$srcdir/../.."
+  cargo build --workspace --release
+  cmake -S apps/onyx-term -B build/onyx-term
+  cmake --build build/onyx-term
+}
+
+check() {
+  cd "$srcdir/../.."
+  cargo test --workspace --exclude onyx-shell --exclude onyx-configurator
+  ctest --test-dir build/onyx-term --output-on-failure
+}
+
+package() {
+  cd "$srcdir/../.."
+  install -Dm755 target/release/onyx-core-daemon "$pkgdir/usr/bin/onyx-core-daemon"
+  install -Dm755 target/release/onyxctl "$pkgdir/usr/bin/onyxctl"
+  install -Dm755 target/release/onyx-wallpaper "$pkgdir/usr/bin/onyx-wallpaper"
+  install -Dm755 target/release/onyx-shell "$pkgdir/usr/bin/onyx-shell"
+  install -Dm755 target/release/onyx-configurator "$pkgdir/usr/bin/onyx-configurator"
+  install -Dm755 build/onyx-term/onyx-term "$pkgdir/usr/bin/onyx-term"
+  install -Dm755 apps/onyx-term/LICENSE "$pkgdir/usr/share/licenses/$pkgname/ONYX-TERM-LICENSE"
+  install -Dm644 packaging/systemd/onyx-core-daemon.service \
+    "$pkgdir/usr/lib/systemd/user/onyx-core-daemon.service"
+  install -Dm644 packaging/desktop/onyx-configurator.desktop \
+    "$pkgdir/usr/share/applications/onyx-configurator.desktop"
+  install -Dm755 scripts/build.sh "$pkgdir/usr/share/onyx/scripts/build.sh"
+  install -Dm755 scripts/test.sh "$pkgdir/usr/share/onyx/scripts/test.sh"
+}

@@ -39,15 +39,14 @@ impl PulseClient {
             loop {
                 match read_frame(&mut reader).await {
                     Ok(Some(frame)) => {
-                        if let Some(id) = frame.correlation_id {
-                            if let Some(tx) = rx_pending
+                        if let Some(id) = frame.correlation_id
+                            && let Some(tx) = rx_pending
                                 .lock()
                                 .unwrap_or_else(|e| e.into_inner())
                                 .remove(&id)
-                            {
-                                let _ = tx.send(frame);
-                                continue;
-                            }
+                        {
+                            let _ = tx.send(frame);
+                            continue;
                         }
                         if let PulsePayload::Event { event } = frame.payload {
                             let _ = rx_events.send(event);

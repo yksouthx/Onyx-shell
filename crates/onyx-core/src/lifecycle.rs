@@ -26,6 +26,8 @@ pub fn transition(component: &str, from: ComponentState, to: ComponentState) -> 
             | (Starting, Active)
             | (Starting, Failed)
             | (Active, Suspended)
+            | (Active, Failed)
+            | (Suspended, Failed)
             | (Suspended, Resuming)
             | (Resuming, Active)
             | (Resuming, Failed)
@@ -56,6 +58,8 @@ mod tests {
             (ComponentState::Suspended, ComponentState::Resuming),
             (ComponentState::Resuming, ComponentState::Active),
             (ComponentState::Active, ComponentState::Stopped),
+            (ComponentState::Active, ComponentState::Failed),
+            (ComponentState::Suspended, ComponentState::Failed),
             (ComponentState::Failed, ComponentState::Starting),
         ] {
             transition("test", a, b).unwrap();

@@ -1,0 +1,12 @@
+[package]
+name = "onyx-widget-library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+onyx-widget-api = { path = "../onyx-widget-api" }
+serde_json.workspace = true
+onyx-mpris = { path = "../onyx-mpris" }
+tokio.workspace = true

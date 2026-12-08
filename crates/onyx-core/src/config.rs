@@ -142,7 +142,9 @@ impl ConfigStore {
         for path in &files {
             let raw = fs::read_to_string(path)
                 .map_err(|e| OnyxError::InvalidConfiguration(format!("{}: {e}", path.display())))?;
-            let value: toml::Value = toml::from_str(&raw)
+            let mut value: toml::Value = toml::from_str(&raw)
+                .map_err(|e| OnyxError::InvalidConfiguration(format!("{}: {e}", path.display())))?;
+            migrate_value(&mut value)
                 .map_err(|e| OnyxError::InvalidConfiguration(format!("{}: {e}", path.display())))?;
             merge(&mut candidate, value)
                 .map_err(|e| OnyxError::InvalidConfiguration(format!("{}: {e}", path.display())))?;
@@ -155,6 +157,40 @@ impl ConfigStore {
         tracing::info!(config_files = files.len(), "configuration reloaded");
         Ok(true)
     }
+}
+
+fn migrate_value(value: &mut toml::Value) -> Result<()> {
+    let Some(table) = value.as_table_mut() else {
+        return Err(OnyxError::InvalidConfiguration(
+            "core configuration must be a TOML table".into(),
+        ));
+    };
+    let core = table
+        .entry("core".to_owned())
+        .or_insert_with(|| toml::Value::Table(toml::map::Map::new()));
+    let core = core
+        .as_table_mut()
+        .ok_or_else(|| OnyxError::InvalidConfiguration("[core] must be a TOML table".into()))?;
+    match core.get("version") {
+        None => {
+            core.insert("version".into(), toml::Value::Integer(1));
+        }
+        Some(toml::Value::Integer(0)) => {
+            core.insert("version".into(), toml::Value::Integer(1));
+        }
+        Some(toml::Value::Integer(1)) => {}
+        Some(toml::Value::Integer(version)) => {
+            return Err(OnyxError::InvalidConfiguration(format!(
+                "unsupported core configuration version {version}"
+            )));
+        }
+        Some(_) => {
+            return Err(OnyxError::InvalidConfiguration(
+                "[core].version must be an integer".into(),
+            ));
+        }
+    }
+    Ok(())
 }
 
 fn read_toml_files(directory: &Path, only_name: Option<&str>) -> Result<Vec<PathBuf>> {
@@ -216,6 +252,30 @@ mod tests {
     #[test]
     fn defaults_validate() {
         CoreConfig::default().validate().unwrap();
+    }
+    #[test]
+    fn migration_upgrades_missing_and_zero_core_versions() {
+        let mut missing: toml::Value =
+            toml::from_str("[performance]\nmax_concurrent_starts=2").unwrap();
+        migrate_value(&mut missing).unwrap();
+        assert_eq!(
+            missing
+                .get("core")
+                .and_then(toml::Value::as_table)
+                .and_then(|core| core.get("version"))
+                .and_then(toml::Value::as_integer),
+            Some(1)
+        );
+
+        let mut zero: toml::Value = toml::from_str("[core]\nversion=0").unwrap();
+        migrate_value(&mut zero).unwrap();
+        assert_eq!(
+            zero.get("core")
+                .and_then(toml::Value::as_table)
+                .and_then(|core| core.get("version"))
+                .and_then(toml::Value::as_integer),
+            Some(1)
+        );
     }
     #[test]
     fn invalid_reload_keeps_previous_config() {

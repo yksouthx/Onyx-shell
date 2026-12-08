@@ -1,0 +1,16 @@
+[package]
+name = "onyx-configurator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-channel = "2.5"
+gtk = { package = "gtk4", version = "0.11" }
+onyx-core = { path = "../../crates/onyx-core" }
+onyx-design = { path = "../../crates/onyx-design" }
+onyx-pulse = { path = "../../crates/onyx-pulse" }
+onyx-shell = { path = "../onyx-shell" }
+serde_json.workspace = true
+tokio.workspace = true

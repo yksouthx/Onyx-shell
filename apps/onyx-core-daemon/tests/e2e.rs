@@ -124,3 +124,47 @@ async fn daemon_handles_sigterm_and_removes_its_socket() {
         "Pulse socket remained after graceful shutdown"
     );
 }
+
+#[tokio::test]
+async fn daemon_reload_request_and_runtime_status_are_observable() {
+    let temp = tempfile::tempdir().unwrap();
+    let (_daemon, socket) = start_daemon(&temp);
+    let client = connect_when_ready(&socket).await;
+
+    let status = client
+        .request("status", serde_json::Value::Null, Duration::from_secs(2))
+        .await
+        .unwrap();
+    assert!(matches!(
+        status.payload,
+        PulsePayload::Response { ok: true, data, .. }
+            if data["service"] == "onyx-core"
+                && data["protocol"] == onyx_pulse::protocol::PROTOCOL_VERSION
+    ));
+
+    let reload = client
+        .request(
+            "reload_config",
+            serde_json::Value::Null,
+            Duration::from_secs(2),
+        )
+        .await
+        .unwrap();
+    assert!(matches!(
+        reload.payload,
+        PulsePayload::Response { ok: true, .. }
+    ));
+
+    let components = client
+        .request(
+            "components",
+            serde_json::Value::Null,
+            Duration::from_secs(2),
+        )
+        .await
+        .unwrap();
+    assert!(matches!(
+        components.payload,
+        PulsePayload::Response { ok: true, .. }
+    ));
+}

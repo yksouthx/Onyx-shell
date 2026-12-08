@@ -71,16 +71,16 @@ impl PulseFrame {
         if self.destination.as_ref().is_some_and(|s| s.len() > 128) {
             return Err("destination exceeds 128 bytes".into());
         }
-        if let PulsePayload::Request { method, .. } = &self.payload {
-            if method.is_empty() || method.len() > 128 {
-                return Err("request method must contain 1 to 128 bytes".into());
-            }
+        if let PulsePayload::Request { method, .. } = &self.payload
+            && (method.is_empty() || method.len() > 128)
+        {
+            return Err("request method must contain 1 to 128 bytes".into());
         }
-        if let PulsePayload::Subscribe { event_kinds } = &self.payload {
-            if event_kinds.len() > 128 || event_kinds.iter().any(|k| k.is_empty() || k.len() > 128)
-            {
-                return Err("invalid subscription list".into());
-            }
+        if let PulsePayload::Subscribe { event_kinds } = &self.payload
+            && (event_kinds.len() > 128
+                || event_kinds.iter().any(|k| k.is_empty() || k.len() > 128))
+        {
+            return Err("invalid subscription list".into());
         }
         Ok(())
     }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ONYX Configurator
+Comment=Configure the ONYX desktop environment
+Exec=onyx-configurator
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;DesktopSettings;

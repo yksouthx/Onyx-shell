@@ -10,7 +10,12 @@ use onyx_fast_exec::{
 };
 use onyx_pulse::PulseServer;
 use serde::Deserialize;
-use std::{collections::BTreeMap, path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    collections::BTreeMap,
+    path::PathBuf,
+    sync::{Arc, RwLock},
+    time::Duration,
+};
 use tokio::sync::watch;
 
 #[derive(Deserialize)]
@@ -39,8 +44,11 @@ fn default_start_timeout() -> u64 {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let config = ConfigStore::load_user()?;
-    init_logging(&config.active().core.log_level).map_err(std::io::Error::other)?;
+    let config = Arc::new(RwLock::new(ConfigStore::load_user()?));
+    {
+        let config = config.read().unwrap_or_else(|error| error.into_inner());
+        init_logging(&config.active().core.log_level).map_err(std::io::Error::other)?;
+    }
     let root = config_dir();
     let runtime = std::env::var_os("XDG_RUNTIME_DIR")
         .map(PathBuf::from)
@@ -78,6 +86,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let events = EventBus::new(1024);
     let registered = registry.iter().count();
     let mut engine = FastExecute::new(registry, events.clone());
+    let reload_config = config.clone();
+    let reload_root = root.clone();
     for spec in process_specs {
         let id = spec.component_id.clone();
         engine.register_controller(id, Arc::new(ProcessController::new(spec)));
@@ -86,6 +96,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (shutdown_tx, shutdown_rx) = watch::channel(false);
     let mut engine_shutdown_rx = shutdown_rx.clone();
     let workspaces = root.join("workspaces");
+    let mut health_tick = tokio::time::interval(Duration::from_secs(30));
+    let diagnostics_path = std::env::var_os("XDG_STATE_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/state")))
+        .unwrap_or_else(|| root.join("state"))
+        .join("onyx/runtime-diagnostics.json");
     let engine_task = tokio::spawn(async move {
         loop {
             tokio::select! {
@@ -93,6 +109,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 changed = engine_shutdown_rx.changed() => {
                     if changed.is_err() || *engine_shutdown_rx.borrow() {
                         break;
+                    }
+                }
+                _ = health_tick.tick() => {
+                    let failures = engine.health_check_all(Duration::from_secs(2)).await;
+                    if !failures.is_empty() {
+                        tracing::warn!(components = failures.len(), "periodic component health check reported failures");
+                    }
+                    if let Err(error) = engine.persist_diagnostics(&diagnostics_path) {
+                        tracing::error!(error=%error,path=%diagnostics_path.display(),"could not persist runtime diagnostics");
                     }
                 }
                 received = event_rx.recv() => match received {
@@ -115,14 +140,32 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 tracing::error!(component=%component_id,error=%e,"component retry rejected")
                             }
                         }
+                        OnyxEvent::RuntimeStateRequested => {
+                            engine.publish_runtime_snapshot();
+                        }
+                        OnyxEvent::ReloadConfigRequested => {
+                            let mut store =
+                                reload_config.write().unwrap_or_else(|error| error.into_inner());
+                            match store.reload_dir(&reload_root) {
+                                Ok(changed) => {
+                                    tracing::info!(changed, "Core configuration reload requested");
+                                    engine.publish_runtime_snapshot();
+                                }
+                                Err(error) => tracing::error!(%error, "Core configuration reload rejected"),
+                            }
+                        }
                         _ => {}
                     },
                     Err(tokio::sync::broadcast::error::RecvError::Lagged(n)) => {
-                        tracing::warn!(dropped = n, "core event consumer lagged")
+                        tracing::warn!(dropped = n, "core event consumer lagged");
+                        engine.publish_runtime_snapshot();
                     }
                     Err(tokio::sync::broadcast::error::RecvError::Closed) => break,
                 }
             }
+        }
+        if let Err(error) = engine.persist_diagnostics(&diagnostics_path) {
+            tracing::error!(error=%error,path=%diagnostics_path.display(),"could not persist runtime diagnostics");
         }
         let failures = engine.shutdown_all(Duration::from_secs(3)).await;
         for (component, error) in failures {
@@ -133,16 +176,33 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut server_task = tokio::spawn(server.run(shutdown_rx));
     tracing::info!(socket=%socket.display(),registered,"ONYX Core and Pulse started");
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
-    let server_result = tokio::select! {
-        result = &mut server_task => Some(result),
-        signal = tokio::signal::ctrl_c() => {
-            if let Err(error) = signal {
-                tracing::error!(%error, "failed to wait for Ctrl-C");
+    let mut hangup = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::hangup())?;
+    let mut server_result = None;
+    loop {
+        tokio::select! {
+            result = &mut server_task => {
+                server_result = Some(result);
+                break;
             }
-            None
+            signal = tokio::signal::ctrl_c() => {
+                if let Err(error) = signal {
+                    tracing::error!(%error, "failed to wait for Ctrl-C");
+                }
+                break;
+            }
+            _ = terminate.recv() => break,
+            _ = hangup.recv() => {
+                let request = onyx_core::event::EventEnvelope::new(
+                    "onyx-core-daemon",
+                    onyx_core::event::OnyxEvent::ReloadConfigRequested,
+                    None,
+                );
+                if let Err(error) = events.publish(request) {
+                    tracing::error!(%error, "could not queue Core configuration reload");
+                }
+            }
         }
-        _ = terminate.recv() => None,
-    };
+    }
     tracing::info!("shutting down ONYX Core and Pulse");
     let _ = shutdown_tx.send(true);
     let server_result = match server_result {

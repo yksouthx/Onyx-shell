@@ -10,6 +10,8 @@ async-channel = "2.5"
 gtk = { package = "gtk4", version = "0.11" }
 gtk4-layer-shell = "0.9"
 onyx-core = { path = "../../crates/onyx-core" }
+onyx-design = { path = "../../crates/onyx-design" }
+onyx-language = { path = "../../crates/onyx-language" }
 onyx-pulse = { path = "../../crates/onyx-pulse" }
 serde.workspace = true
 tokio.workspace = true

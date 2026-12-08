@@ -10,10 +10,11 @@ pub const MAX_WORKSPACES: u32 = 12;
 const MAX_CONFIG_BYTES: u64 = 1024 * 1024;
 const MAX_WIDGETS: usize = 64;
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct ShellConfig {
     pub version: u32,
+    pub theme: String,
     pub workspaces: u32,
     pub panel_height: u32,
     pub dock_enabled: bool,
@@ -30,6 +31,7 @@ impl Default for ShellConfig {
     fn default() -> Self {
         Self {
             version: 1,
+            theme: "classic-mono".into(),
             workspaces: 6,
             panel_height: 44,
             dock_enabled: true,
@@ -45,8 +47,99 @@ impl Default for ShellConfig {
 
 impl ShellConfig {
     pub fn load_user() -> Result<Self, String> {
-        let mut config = Self::load_from(&config_dir().join("shell.toml"))?;
+        let root = config_dir();
+        let mut config = match root.join("desktop.onyx").exists() {
+            true => Self::load_onyx_from(&root.join("desktop.onyx"))?,
+            false => Self::load_from(&root.join("shell.toml"))?,
+        };
         config.widgets = load_widgets_from(&config_dir().join("widgets.toml"))?;
+        config.validate()?;
+        Ok(config)
+    }
+
+    pub fn load_onyx_from(path: &Path) -> Result<Self, String> {
+        if !path.exists() {
+            return Ok(Self::default());
+        }
+        let document =
+            onyx_language::parse_config_file(path).map_err(|error| format!("{error}"))?;
+        onyx_language::validate_config(&document, &path.display().to_string())
+            .map_err(|error| format!("{error}"))?;
+
+        let mut config = Self::default();
+        let Some(desktop) = document
+            .declarations
+            .iter()
+            .find(|block| block.kind == "desktop")
+        else {
+            return Err(format!("{}: missing desktop declaration", path.display()));
+        };
+
+        if let Some(onyx_language::ConfigValue::String(theme)) = desktop.properties.get("theme") {
+            config.theme = theme.clone();
+        }
+        if let Some(onyx_language::ConfigValue::Number(workspaces)) =
+            desktop.properties.get("workspaces")
+        {
+            if workspaces.fract() != 0.0 {
+                return Err(format!("{}: workspaces must be an integer", path.display()));
+            }
+            config.workspaces = *workspaces as u32;
+        }
+        if let Some(onyx_language::ConfigValue::Object(appearance)) =
+            desktop.properties.get("appearance")
+            && let Some(onyx_language::ConfigValue::Number(corner_radius)) =
+                appearance.get("corner_radius")
+        {
+            let _: f64 = *corner_radius;
+        }
+
+        if let Some(bar) = desktop.children.iter().find(|block| block.kind == "bar") {
+            if let Some(onyx_language::ConfigValue::Number(height)) = bar.properties.get("height") {
+                if height.fract() != 0.0 {
+                    return Err(format!("{}: bar height must be an integer", path.display()));
+                }
+                config.panel_height = *height as u32;
+            }
+        }
+        if let Some(dock) = desktop.children.iter().find(|block| block.kind == "dock") {
+            if let Some(onyx_language::ConfigValue::Bool(floating)) =
+                dock.properties.get("floating")
+            {
+                config.dock_enabled = *floating;
+            }
+            if let Some(onyx_language::ConfigValue::Object(appearance)) =
+                dock.properties.get("appearance")
+            {
+                if let Some(onyx_language::ConfigValue::Number(height)) = appearance.get("height") {
+                    if height.fract() != 0.0 {
+                        return Err(format!(
+                            "{}: dock height must be an integer",
+                            path.display()
+                        ));
+                    }
+                    config.dock_height = *height as u32;
+                }
+                if let Some(onyx_language::ConfigValue::Array(accent)) = appearance.get("accent") {
+                    let components = accent
+                        .iter()
+                        .map(|value| match value {
+                            onyx_language::ConfigValue::Number(value)
+                                if value.fract() == 0.0 && (0.0..=255.0).contains(value) =>
+                            {
+                                Some(*value as u8)
+                            }
+                            _ => None,
+                        })
+                        .collect::<Option<Vec<_>>>();
+                    if let Some(components) = components
+                        && components.len() == 3
+                    {
+                        config.accent = [components[0], components[1], components[2]];
+                    }
+                }
+            }
+        }
         config.validate()?;
         Ok(config)
     }
@@ -77,6 +170,9 @@ impl ShellConfig {
                 "unsupported shell configuration version {}",
                 self.version
             ));
+        }
+        if onyx_design::Theme::parse(&self.theme).is_none() {
+            return Err(format!("unsupported theme '{}'", self.theme));
         }
         if !(1..=MAX_WORKSPACES).contains(&self.workspaces) {
             return Err(format!("workspaces must be between 1 and {MAX_WORKSPACES}"));
@@ -222,6 +318,23 @@ pub fn load_widgets_from(path: &Path) -> Result<Vec<WidgetConfig>, String> {
     }
     validate_widgets(&document.widgets, MAX_WORKSPACES)?;
     Ok(document.widgets)
+}
+
+pub fn save_shell_to(path: &Path, config: &ShellConfig) -> Result<(), String> {
+    config.validate()?;
+    let encoded = toml::to_string_pretty(config)
+        .map_err(|error| format!("cannot encode shell config: {error}"))?;
+    let parent = path
+        .parent()
+        .ok_or_else(|| format!("{} has no parent directory", path.display()))?;
+    fs::create_dir_all(parent).map_err(|error| format!("{}: {error}", parent.display()))?;
+    let temporary = parent.join(format!(".shell.toml.{}.tmp", std::process::id()));
+    let write_result = write_private_file(&temporary, encoded.as_bytes())
+        .and_then(|_| fs::rename(&temporary, path).map_err(|error| error.to_string()));
+    if write_result.is_err() {
+        let _ = fs::remove_file(&temporary);
+    }
+    write_result.map_err(|error| format!("{}: {error}", path.display()))
 }
 
 pub fn save_widgets_to(path: &Path, widgets: &[WidgetConfig]) -> Result<(), String> {
@@ -454,6 +567,39 @@ mod tests {
     }
 
     #[test]
+    fn loads_supported_shell_values_from_onyx_source() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("desktop.onyx");
+        fs::write(
+            &path,
+            r#"import onyx-shell
+
+desktop "main":
+    theme: "ruby"
+    workspaces: 4
+    bar "top":
+        position: "top"
+        height: 40
+    dock "main":
+        floating: false
+        appearance: (
+            height: 52,
+            accent: (200, 80, 90)
+        )
+"#,
+        )
+        .unwrap();
+
+        let config = ShellConfig::load_onyx_from(&path).unwrap();
+        assert_eq!(config.theme, "ruby");
+        assert_eq!(config.workspaces, 4);
+        assert_eq!(config.panel_height, 40);
+        assert!(!config.dock_enabled);
+        assert_eq!(config.dock_height, 52);
+        assert_eq!(config.accent, [200, 80, 90]);
+    }
+
+    #[test]
     fn rejects_invalid_workspace_and_empty_pinned_ids() {
         let mut config = ShellConfig::default();
         config.workspaces = MAX_WORKSPACES + 1;
@@ -564,5 +710,20 @@ mod tests {
             ..WidgetConfig::default()
         };
         assert!(validate_widgets(&[rapid], 6).is_err());
+    }
+
+    #[test]
+    fn shell_config_round_trips_through_atomic_save() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("shell.toml");
+        let mut config = ShellConfig::default();
+        config.workspaces = 8;
+        config.dock_height = 72;
+        config.accent = [180, 60, 70];
+        save_shell_to(&path, &config).unwrap();
+        let loaded = ShellConfig::load_from(&path).unwrap();
+        assert_eq!(loaded.workspaces, 8);
+        assert_eq!(loaded.dock_height, 72);
+        assert_eq!(loaded.accent, [180, 60, 70]);
     }
 }

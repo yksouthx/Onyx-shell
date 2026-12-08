@@ -1,0 +1,77 @@
+
+import onyx-widgets
+import onyx-mpris
+import onyx-material
+import onyx-shapes
+
+widget "media-player":
+    display: (
+        media.player(
+            source: "mpris",
+            variant: "card",
+            artwork: true,
+            dynamic_colors: true,
+            show_title: true,
+            show_artist: true,
+            show_progress: true,
+            show_duration: true
+        )
+
+        media.controls(
+            buttons: ["previous", "play_pause", "next"],
+            alignment: "center"
+        )
+
+        media.seekbar(
+            interactive: true,
+            style: "wave"
+        )
+    )
+
+    layout: (
+        column(
+            spacing: 14,
+            padding: 16,
+            alignment: "center"
+        )
+    )
+
+    shapes: (
+        artwork: (
+            type: "cookie9",
+            morph_on_track_change: true
+        )
+
+        play_button: (
+            paused: "circle",
+            playing: "square"
+        )
+
+        skip_button: (
+            normal: "circle",
+            hover: "cookie9"
+        )
+    )
+
+    style: (
+        background: "artwork",
+        foreground: "auto",
+        radius: 22,
+        blur: true,
+        animation: "smooth"
+    )
+
+    window: (
+        mode: "floating",
+        width: 340,
+        height: 440,
+        resizable: false,
+        decoration: false
+    )
+
+    behavior: (
+        update_on: "mpris_event",
+        interpolate_progress: true,
+        cache_artwork: true,
+        fallback: "empty_player"
+    )

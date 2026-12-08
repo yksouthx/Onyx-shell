@@ -27,6 +27,7 @@ struct PanelHandle {
     clock_timer: Option<glib::SourceId>,
     fullscreen: bool,
     widgets: Vec<WidgetHandle>,
+    notification_list: gtk::ListBox,
 }
 
 struct WidgetHandle {
@@ -36,6 +37,13 @@ struct WidgetHandle {
     update: Rc<dyn Fn()>,
     timer: Option<glib::SourceId>,
     active: bool,
+}
+
+#[derive(Debug, Clone)]
+struct NotificationRecord {
+    id: u32,
+    title: String,
+    body: String,
 }
 
 #[derive(Default)]
@@ -107,6 +115,7 @@ fn activate(app: &gtk::Application, config: ShellConfig) {
     let (command_tx, command_rx) = async_channel::unbounded::<ShellCommand>();
     spawn_pulse_bridge(pulse_tx, command_rx);
     let system_provider = Rc::new(RefCell::new(SystemProvider::default()));
+    let notifications: Rc<RefCell<Vec<NotificationRecord>>> = Rc::new(RefCell::new(Vec::new()));
 
     let panels: Rc<RefCell<Vec<PanelHandle>>> = Rc::new(RefCell::new(Vec::new()));
     let monitor_model = display.monitors();
@@ -125,6 +134,7 @@ fn activate(app: &gtk::Application, config: ShellConfig) {
                     &config,
                     command_tx.clone(),
                     system_provider.clone(),
+                    notifications.clone(),
                 );
                 present_panel(&mut panel);
                 panels.borrow_mut().push(panel);
@@ -142,6 +152,7 @@ fn activate(app: &gtk::Application, config: ShellConfig) {
     let config_for_changes = config.clone();
     let commands_for_changes = command_tx.clone();
     let system_for_changes = system_provider.clone();
+    let notifications_for_changes = notifications.clone();
     monitor_model.connect_items_changed(move |model, _, _, _| {
         // Rebuild the small panel set when outputs are added or removed.
         // GTK owns the monitor model and this callback runs on its main context.
@@ -163,6 +174,7 @@ fn activate(app: &gtk::Application, config: ShellConfig) {
                         &config_for_changes,
                         commands_for_changes.clone(),
                         system_for_changes.clone(),
+                        notifications_for_changes.clone(),
                     );
                     present_panel(&mut panel);
                     panels_for_changes.borrow_mut().push(panel);
@@ -171,6 +183,8 @@ fn activate(app: &gtk::Application, config: ShellConfig) {
         }
     });
 
+    let notifications_for_events = notifications.clone();
+    let app_for_events = app.clone();
     glib::MainContext::default().spawn_local(async move {
         while let Ok(envelope) = pulse_rx.recv().await {
             match envelope.event {
@@ -204,6 +218,56 @@ fn activate(app: &gtk::Application, config: ShellConfig) {
                             .set_text(&format!("{component_id} failed ({error_code})"));
                     }
                 }
+                OnyxEvent::VolumeChanged { percent } => {
+                    show_osd(&app_for_events, &format!("Volume: {percent}%"));
+                    for panel in panels.borrow().iter() {
+                        panel.status.set_text(&format!("Volume: {percent}%"));
+                    }
+                }
+                OnyxEvent::BrightnessChanged { percent } => {
+                    show_osd(&app_for_events, &format!("Brightness: {percent}%"));
+                    for panel in panels.borrow().iter() {
+                        panel.status.set_text(&format!("Brightness: {percent}%"));
+                    }
+                }
+                OnyxEvent::MediaStatusChanged {
+                    title,
+                    artist,
+                    playing,
+                } => {
+                    let label = artist
+                        .map(|artist| format!("{title} — {artist}"))
+                        .unwrap_or(title);
+                    let prefix = if playing { "Playing" } else { "Paused" };
+                    show_osd(&app_for_events, &format!("{prefix}: {label}"));
+                    for panel in panels.borrow().iter() {
+                        panel.status.set_text(&format!("{prefix}: {label}"));
+                    }
+                }
+                OnyxEvent::NotificationAdded { id, title, body } => {
+                    notifications_for_events
+                        .borrow_mut()
+                        .push(NotificationRecord {
+                            id,
+                            title: title.clone(),
+                            body: body.clone(),
+                        });
+                    for panel in panels.borrow().iter() {
+                        panel.status.set_text(&format!("{title}: {body}"));
+                        rebuild_notifications(&panel.notification_list, &notifications_for_events);
+                    }
+                }
+                OnyxEvent::NotificationDismissed { id } => {
+                    notifications_for_events
+                        .borrow_mut()
+                        .retain(|notification| notification.id != id);
+                    for panel in panels.borrow().iter() {
+                        panel
+                            .status
+                            .set_text(&format!("Notification dismissed: {id}"));
+                        rebuild_notifications(&panel.notification_list, &notifications_for_events);
+                    }
+                }
                 _ => {}
             }
         }
@@ -218,6 +282,7 @@ fn build_panel(
     config: &ShellConfig,
     command_tx: async_channel::Sender<ShellCommand>,
     system_provider: Rc<RefCell<SystemProvider>>,
+    notifications: Rc<RefCell<Vec<NotificationRecord>>>,
 ) -> PanelHandle {
     let height = config.height_for(monitor_name);
     let window = gtk::ApplicationWindow::builder()
@@ -265,6 +330,9 @@ fn build_panel(
     root.append(&spacer);
     let status = gtk::Label::new(Some("Pulse: connecting"));
     root.append(&status);
+    let (notification_button, notification_list) = build_notification_center(notifications.clone());
+    root.append(&notification_button);
+    rebuild_notifications(&notification_list, &notifications);
     let clock = gtk::Label::new(None);
     root.append(&clock);
 
@@ -288,9 +356,63 @@ fn build_panel(
         clock_timer: None,
         fullscreen: false,
         widgets,
+        notification_list,
     };
     set_workspace(&mut panel, 1);
     panel
+}
+
+fn build_notification_center(
+    notifications: Rc<RefCell<Vec<NotificationRecord>>>,
+) -> (gtk::Button, gtk::ListBox) {
+    let button = gtk::Button::with_label("Notifications");
+    let popover = gtk::Popover::new();
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 6);
+    content.set_margin_top(8);
+    content.set_margin_bottom(8);
+    content.set_margin_start(8);
+    content.set_margin_end(8);
+    let list = gtk::ListBox::new();
+    list.set_selection_mode(gtk::SelectionMode::None);
+    content.append(&list);
+    popover.set_child(Some(&content));
+    popover.set_parent(&button);
+    rebuild_notifications(&list, &notifications);
+    let popover_for_button = popover.clone();
+    button.connect_clicked(move |_| popover_for_button.popup());
+    (button, list)
+}
+
+fn rebuild_notifications(
+    list: &gtk::ListBox,
+    notifications: &Rc<RefCell<Vec<NotificationRecord>>>,
+) {
+    while let Some(child) = list.first_child() {
+        list.remove(&child);
+    }
+    let history = notifications.borrow();
+    if history.is_empty() {
+        let row = gtk::Label::new(Some("No notifications"));
+        row.set_halign(gtk::Align::Start);
+        list.append(&row);
+        return;
+    }
+    for notification in history.iter().rev().take(64) {
+        let row = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        let title = gtk::Label::builder()
+            .label(&notification.title)
+            .halign(gtk::Align::Start)
+            .build();
+        title.add_css_class("onyx-widget-title");
+        let body = gtk::Label::builder()
+            .label(&notification.body)
+            .halign(gtk::Align::Start)
+            .wrap(true)
+            .build();
+        row.append(&title);
+        row.append(&body);
+        list.append(&row);
+    }
 }
 
 fn present_panel(panel: &mut PanelHandle) {
@@ -404,6 +526,30 @@ fn build_dock(
     }
     dock.set_child(Some(&row));
     Some(dock)
+}
+
+fn show_osd(app: &gtk::Application, text: &str) {
+    let window = gtk::ApplicationWindow::builder()
+        .application(app)
+        .title("ONYX OSD")
+        .default_width(320)
+        .default_height(80)
+        .build();
+    window.set_decorated(false);
+    window.init_layer_shell();
+    window.set_namespace(Some("onyx-osd"));
+    window.set_layer(gtk4_layer_shell::Layer::Overlay);
+    window.set_anchor(gtk4_layer_shell::Edge::Bottom, true);
+    window.set_margin_bottom(96);
+    let label = gtk::Label::builder()
+        .label(text)
+        .halign(gtk::Align::Center)
+        .valign(gtk::Align::Center)
+        .build();
+    label.add_css_class("onyx-widget-card");
+    window.set_child(Some(&label));
+    window.present();
+    glib::timeout_add_seconds_local_once(3, move || window.close());
 }
 
 fn apply_theme(display: &gdk::Display, accent: [u8; 3]) {

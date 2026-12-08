@@ -39,3 +39,43 @@ pub async fn write_frame<W: AsyncWrite + Unpin>(
     writer.write_all(&body).await?;
     writer.flush().await
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::protocol::PulsePayload;
+    use std::io::Cursor;
+
+    #[tokio::test]
+    async fn rejects_zero_and_oversize_incoming_lengths() {
+        let mut zero = Cursor::new(0u32.to_be_bytes().to_vec());
+        let error = read_frame(&mut zero).await.unwrap_err();
+        assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
+        assert!(error.to_string().contains("frame length 0"));
+
+        let mut oversize = Cursor::new(
+            ((MAX_FRAME_SIZE as u32).saturating_add(1))
+                .to_be_bytes()
+                .to_vec(),
+        );
+        let error = read_frame(&mut oversize).await.unwrap_err();
+        assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
+        assert!(error.to_string().contains("outside"));
+    }
+
+    #[tokio::test]
+    async fn rejects_oversize_outgoing_frame() {
+        let frame = PulseFrame::new(
+            "test",
+            PulsePayload::Request {
+                method: "ping".into(),
+                data: serde_json::json!({"padding":"x".repeat(MAX_FRAME_SIZE)}),
+            },
+            None,
+        );
+        let mut output = Cursor::new(Vec::new());
+        let error = write_frame(&mut output, &frame).await.unwrap_err();
+        assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
+        assert!(error.to_string().contains("outgoing frame"));
+    }
+}

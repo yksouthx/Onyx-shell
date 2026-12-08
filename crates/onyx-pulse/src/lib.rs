@@ -103,4 +103,90 @@ mod tests {
         let _ = shutdown_tx.send(true);
         server_task.await.unwrap().unwrap();
     }
+
+    #[tokio::test]
+    async fn components_status_tracks_lifecycle_events() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("pulse.sock");
+        let events = EventBus::new(32);
+        let server = PulseServer::bind(&path, events).await.unwrap();
+        let (shutdown_tx, shutdown_rx) = watch::channel(false);
+        let server_task = tokio::spawn(server.run(shutdown_rx));
+
+        let publisher = PulseClient::connect(&path, "publisher").await.unwrap();
+        let watcher = PulseClient::connect(&path, "watcher").await.unwrap();
+        publisher
+            .publish(
+                EventEnvelope::new(
+                    "test",
+                    OnyxEvent::ComponentReady {
+                        component_id: "shell".into(),
+                    },
+                    None,
+                ),
+                Duration::from_secs(2),
+            )
+            .await
+            .unwrap();
+
+        tokio::time::sleep(Duration::from_millis(20)).await;
+        let response = watcher
+            .request(
+                "components",
+                serde_json::Value::Null,
+                Duration::from_secs(2),
+            )
+            .await
+            .unwrap();
+        assert!(matches!(
+            response.payload,
+            PulsePayload::Response { ok: true, data, .. }
+                if data["components"][0]["id"] == "shell"
+                    && data["components"][0]["state"] == "active"
+        ));
+
+        let _ = shutdown_tx.send(true);
+        server_task.await.unwrap().unwrap();
+    }
+
+    #[tokio::test]
+    async fn unknown_destination_returns_an_explicit_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("pulse.sock");
+        let server = PulseServer::bind(&path, EventBus::new(8)).await.unwrap();
+        let (shutdown_tx, shutdown_rx) = watch::channel(false);
+        let server_task = tokio::spawn(server.run(shutdown_rx));
+
+        let stream = UnixStream::connect(&path).await.unwrap();
+        let (mut reader, mut writer) = stream.into_split();
+        let mut request = PulseFrame::new(
+            "client",
+            PulsePayload::Request {
+                method: "ping".into(),
+                data: serde_json::Value::Null,
+            },
+            None,
+        );
+        request.destination = Some("unknown-service".into());
+        let request_id = request.id;
+        crate::frame::write_frame(&mut writer, &request)
+            .await
+            .unwrap();
+        let reply = crate::frame::read_frame(&mut reader)
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(reply.correlation_id, Some(request_id));
+        assert!(matches!(
+            reply.payload,
+            PulsePayload::Response {
+                ok: false,
+                error: Some(message),
+                ..
+            } if message.contains("unknown destination")
+        ));
+
+        let _ = shutdown_tx.send(true);
+        server_task.await.unwrap().unwrap();
+    }
 }

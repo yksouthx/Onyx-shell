@@ -1,3 +1,4 @@
+use crate::ComponentState;
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 use uuid::Uuid;
@@ -60,6 +61,30 @@ pub enum OnyxEvent {
         elapsed_ms: u64,
         failed: Vec<String>,
     },
+    VolumeChanged {
+        percent: u8,
+    },
+    BrightnessChanged {
+        percent: u8,
+    },
+    MediaStatusChanged {
+        title: String,
+        artist: Option<String>,
+        playing: bool,
+    },
+    NotificationAdded {
+        id: u32,
+        title: String,
+        body: String,
+    },
+    NotificationDismissed {
+        id: u32,
+    },
+    RuntimeStateRequested,
+    RuntimeStateSnapshot {
+        components: Vec<ComponentRuntimeState>,
+    },
+    ReloadConfigRequested,
 }
 impl OnyxEvent {
     pub fn kind(&self) -> &'static str {
@@ -77,8 +102,21 @@ impl OnyxEvent {
             Self::ComponentFailed { .. } => "component_failed",
             Self::RetryRequested { .. } => "retry_requested",
             Self::WorkspaceReady { .. } => "workspace_ready",
+            Self::VolumeChanged { .. } => "volume_changed",
+            Self::BrightnessChanged { .. } => "brightness_changed",
+            Self::MediaStatusChanged { .. } => "media_status_changed",
+            Self::NotificationAdded { .. } => "notification_added",
+            Self::NotificationDismissed { .. } => "notification_dismissed",
+            Self::RuntimeStateRequested => "runtime_state_requested",
+            Self::RuntimeStateSnapshot { .. } => "runtime_state_snapshot",
+            Self::ReloadConfigRequested => "reload_config_requested",
         }
     }
+}
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ComponentRuntimeState {
+    pub id: String,
+    pub state: ComponentState,
 }
 impl EventEnvelope {
     pub fn new(source: impl Into<String>, event: OnyxEvent, correlation_id: Option<Uuid>) -> Self {
@@ -132,5 +170,26 @@ mod tests {
         );
         bus.publish(e.clone()).unwrap();
         assert_eq!(rx.recv().await.unwrap(), e);
+    }
+
+    #[test]
+    fn integration_event_kinds_are_stable() {
+        assert_eq!(
+            OnyxEvent::VolumeChanged { percent: 50 }.kind(),
+            "volume_changed"
+        );
+        assert_eq!(
+            OnyxEvent::BrightnessChanged { percent: 75 }.kind(),
+            "brightness_changed"
+        );
+        assert_eq!(
+            OnyxEvent::NotificationAdded {
+                id: 7,
+                title: "Update".into(),
+                body: "Ready".into(),
+            }
+            .kind(),
+            "notification_added"
+        );
     }
 }

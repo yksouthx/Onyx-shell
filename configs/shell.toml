@@ -1,4 +1,5 @@
 version = 1
+theme = "classic-mono"
 workspaces = 6
 panel_height = 44
 dock_enabled = true

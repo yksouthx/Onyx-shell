@@ -580,4 +580,66 @@ mod tests {
             Err(WallpaperError::UnsupportedBackend(_))
         ));
     }
+
+    #[cfg(unix)]
+    #[test]
+    fn swww_backend_process_isolated_and_reports_failure() {
+        use std::os::unix::fs::PermissionsExt;
+        let temp = tempfile::tempdir().unwrap();
+        let executable = temp.path().join("swww");
+        fs::write(
+            &executable,
+            "#!/bin/sh\nif [ \"$1\" = \"img\" ] && [ -n \"$2\" ]; then exit 0; fi\nexit 23\n",
+        )
+        .unwrap();
+        fs::set_permissions(&executable, fs::Permissions::from_mode(0o755)).unwrap();
+
+        let original_path = std::env::var_os("PATH");
+        unsafe {
+            std::env::set_var(
+                "PATH",
+                format!(
+                    "{}:{}",
+                    temp.path().display(),
+                    original_path
+                        .as_deref()
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                ),
+            );
+        }
+        let result = SwwwBackend.apply(&temp.path().join("wallpaper.png"));
+        unsafe {
+            if let Some(path) = original_path.as_ref() {
+                std::env::set_var("PATH", path);
+            } else {
+                std::env::remove_var("PATH");
+            }
+        }
+        assert!(result.is_ok());
+
+        let executable = temp.path().join("swww");
+        fs::write(
+            &executable,
+            "#!/bin/sh\necho 'backend unavailable' >&2\nexit 23\n",
+        )
+        .unwrap();
+        fs::set_permissions(&executable, fs::Permissions::from_mode(0o755)).unwrap();
+        unsafe {
+            std::env::set_var("PATH", temp.path());
+        }
+        let failure = SwwwBackend.apply(&temp.path().join("missing.png"));
+        unsafe {
+            if let Some(path) = original_path {
+                std::env::set_var("PATH", path);
+            } else {
+                std::env::remove_var("PATH");
+            }
+        }
+        assert!(matches!(
+            failure,
+            Err(WallpaperError::BackendFailed { backend, message })
+                if backend == "swww" && message.contains("backend unavailable")
+        ));
+    }
 }

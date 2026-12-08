@@ -4,19 +4,17 @@ Last updated: 2026-12-08
 
 ## Last completed task
 
-Hardened ONYX Core's configuration reload after implementing the headless
-Wallpaper library/CLI and completing the repository audit, architecture gap
-analysis, design-system audit, and prioritized roadmap. The existing
-top-level GPL-3.0 `LICENSE` was preserved because the archive's MIT copy
-conflicted.
+Added daemon-level Core configuration reload handling and runtime state
+resynchronization events. `onyxctl status` and `onyxctl config reload` now
+use the Pulse request interface, while the daemon responds to SIGHUP and
+Pulse `ReloadConfigRequested` events with atomic `ConfigStore` reloads.
+Pulse subscribers also trigger a runtime snapshot request after event lag.
 
 ## Current task
 
-Continue P1-02 by defining event lag recovery and daemon reload integration.
-Core config reload now validates and applies complete candidates atomically;
-full workspace checks still need native GTK development libraries. See
-[REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) and
-[IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md).
+Verify the P1-02/P1-03 runtime reload and resynchronization implementation.
+Full workspace checks still need a Rust toolchain and native GTK development
+libraries in the execution environment.
 
 ## Completed functionality observed
 
@@ -44,6 +42,9 @@ full workspace checks still need native GTK development libraries. See
 
 ## Remaining functionality
 
+- Pulse now exposes status/components requests and rejects unknown destinations;
+  focused routing and daemon E2E coverage was added, but cannot be executed
+  until a Rust toolchain is available in this environment.
 - Wallpaper's index is in-memory only; the `swww` adapter and apply commands
   need a live-daemon smoke test, and CLI/fake-backend tests remain to be added.
 - Core event lag recovery still needs an authoritative state source, and the
@@ -59,6 +60,37 @@ full workspace checks still need native GTK development libraries. See
 
 ## Verification performed
 
+- Rust 1.93.0 was installed in isolated session storage for source
+  verification.
+- `cargo fmt --all -- --check`: passed.
+- `cargo test --workspace --exclude onyx-shell`: passed, 38 unit tests and 3
+  daemon E2E tests across Core, daemon, Fast Execute, Land, Pulse, Wallpaper,
+  and CLI targets.
+- Strict Clippy for Core, Pulse, Fast Execute, the daemon, and `onyxctl`
+  passed with `-D warnings`.
+- Expanded `onyxctl` with configuration display/reload, doctor diagnostics,
+  widget inspection, wallpaper command forwarding, log retrieval, and initial
+  theme inventory. Focused CTL tests and smoke checks passed.
+- Added a GTK `onyx-configurator` application that loads and validates the
+  shared Shell configuration schema and persists appearance/dock/workspace
+  settings atomically. Native Pango/GTK packages are absent, so graphical
+  compilation cannot complete in this environment.
+- Added root Rust CI and environment-aware build/test scripts. The scripts
+  build/test non-GTK members when GTK native packages are absent and preserve
+  full-workspace verification when GTK dependencies are installed.
+- Added `onyx-design` shared theme tokens for Classic Mono, Ruby, Purple, and
+  Creamy, plus contrast-ratio and theme round-trip tests.
+- Added periodic runtime health checks to the daemon and an unhealthy-active
+  component failure test in Fast Execute.
+- Added typed volume, brightness, media, and notification events to ONYX
+  Core. `onyxctl watch` subscribes to them and the GTK Shell status surface
+  consumes real published values.
+- Added separate `onyx-widget-api`, `onyx-widget-engine`, and
+  `onyx-widget-library` crates. Engine lifecycle and real Linux CPU/memory
+  providers pass focused tests.
+- Full `cargo test --workspace` reached the Shell/GTK dependency graph but
+  could not compile because `gdk-pixbuf-2.0.pc` is absent from the shared
+  environment.
 - `cargo +stable fmt -p onyx-wallpaper -p onyx-wallpaper-cli`: passed.
 - `cargo +stable test -p onyx-wallpaper -p onyx-wallpaper-cli`: passed,
   seven library tests; CLI harness compiled.
@@ -88,6 +120,9 @@ full workspace checks still need native GTK development libraries. See
 
 ## Known problems
 
+- Full workspace verification is blocked only when building the GTK Shell:
+  `gdk-pixbuf-2.0.pc` and related GTK development packages are absent from the
+  shared environment.
 - This checkout has one Git commit containing only `LICENSE`; extracted
   project files are untracked, so no implementation phase can be established
   from commit history.

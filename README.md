@@ -12,6 +12,7 @@ ONYX is an early Rust foundation for a modular Linux desktop environment. This w
 - `onyxctl`: `ping`, `switch`, and `watch` commands.
 - `onyx-land`: ONYX-owned workspace/window policy with tiled, columns, and floating layouts, output/window state, fullscreen handling, and bounded geometry transitions. A standalone Wayland compositor/backend is still in development.
 - `onyx-shell`: GTK4 shell client prototype with panels, configurable dock, workspace controls, searchable app launcher, clock, and Pulse event handling. The GTK layer-shell surfaces must be hosted by ONYX Land in the finished session.
+- `onyx-configurator`: GTK4 appearance and desktop settings client using the shared validated Shell configuration schema and atomic save functions.
 
 The core services do not depend on graphical libraries. ONYX Land will own the Wayland compositor session; ONYX Shell is a client of that session. The shell does not start registered programs on discovery; a workspace manifest must enable a registered component.
 
@@ -21,6 +22,9 @@ collection paths to `~/.config/onyx/wallpaper.toml`. `discover`, `list`,
 `select`, `random`, and `next` require the configured backend to be available.
 
 ## Build and run
+
+See [docs/INSTALLATION.md](docs/INSTALLATION.md) for the complete source-build,
+configuration, service and prototype-run documentation.
 
 Rust 1.93 or newer is required by the currently locked GTK dependencies. Build
 and run the automated checks with:

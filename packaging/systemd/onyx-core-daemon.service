@@ -1,0 +1,12 @@
+[Unit]
+Description=ONYX Core and Pulse user service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/onyx-core-daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
