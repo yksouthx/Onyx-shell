@@ -1,0 +1,21 @@
+version = 1
+
+[[widgets]]
+id = "desk-clock"
+kind = "clock"
+x = 32
+y = 80
+width = 240
+height = 112
+placement = "fixed"
+refresh_ms = 30000
+
+[[widgets]]
+id = "system-overview"
+kind = "system"
+x = 32
+y = 208
+width = 280
+height = 120
+placement = "fixed"
+refresh_ms = 2000

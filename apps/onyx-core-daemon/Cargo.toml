@@ -1,0 +1,20 @@
+[package]
+name = "onyx-core-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+onyx-core = { path = "../../crates/onyx-core" }
+onyx-pulse = { path = "../../crates/onyx-pulse" }
+onyx-fast-exec = { path = "../../crates/onyx-fast-exec" }
+tokio.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+serde_json.workspace = true
+

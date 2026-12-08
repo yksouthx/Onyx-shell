@@ -1,0 +1,25 @@
+[package]
+name = "onyx-land"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Native workspace and window-management policy for the ONYX Wayland compositor"
+
+[features]
+default = []
+# A development backend that runs ONYX Land inside a test window. It is not the
+# production DRM/seat backend and must be requested explicitly.
+dev-nested = ["dep:bitflags", "dep:smithay", "dep:tracing-subscriber"]
+
+[[bin]]
+name = "onyx-land"
+path = "src/main.rs"
+required-features = ["dev-nested"]
+
+[dependencies]
+serde.workspace = true
+bitflags = { version = "2.2.1", optional = true }
+smithay = { version = "=0.7.0", default-features = false, features = ["backend_winit", "wayland_frontend", "desktop"], optional = true }
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"], optional = true }
+

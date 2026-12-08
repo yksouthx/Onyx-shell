@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/onyx-core", "crates/onyx-pulse", "crates/onyx-fast-exec", "crates/onyx-wallpaper", "apps/onyx-core-daemon", "apps/onyxctl", "apps/onyx-wallpaper", "apps/onyx-shell", "apps/onyx-land"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.93"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time", "signal", "fs"] }
+toml = "0.9"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+async-trait = "0.1"
+rand = "0.9"
+sha2 = "0.10"
+walkdir = "2"
+
