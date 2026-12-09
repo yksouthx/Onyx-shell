@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/SunWidget":
+    source: "lucidwidgets/SunWidget.qml"
+    source_sha256: "9edda93dc577cc5685ece3869a02fa231252e2374b36cea83ed752db00db721a"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["date"]
+    qml_signals: []
+    qml_methods: ["wrap", "clock", "span"]

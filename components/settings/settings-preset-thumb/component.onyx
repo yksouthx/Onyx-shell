@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PresetThumb":
+    source: "lucidprefs/PresetThumb.qml"
+    source_sha256: "b005ace721bc2caf4bd5aca7271545e109f0eca9a07ed5d5a934eb838138681e"
+    native_type: "ClippingRectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["cards", "wallpaper"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Theme":
+    source: "lucidbar/Theme.qml"
+    source_sha256: "dd4e88bb0a026bc88701bf057a35ee5f4f9528d91251c10c287fa78fc6dffb5c"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["themeName", "paletteLoaded", "_recolourHolds", "recolourPending", "paletteSwap", "_fading", "pillDarkness", "accentPunch", "seed", "palettePath", "TextMetrics", "FontMetrics", "primary", "on_primary", "primary_container", "on_primary_container", "secondary", "secondary_container", "tertiary", "on_tertiary", "error", "on_error", "error_container", "surface", "on_surface", "surface_variant", "on_surface_variant", "surface_dim", "surface_container_lowest", "surface_container_low", "surface_container", "surface_container_high", "surface_container_highest", "outline", "outline_variant", "inverse_surface", "shadow", "scrim", "on_secondary", "on_secondary_container", "tertiary_container", "on_tertiary_container", "on_error_container", "surface_bright", "surface_tint", "inverse_on_surface", "inverse_primary", "source_color", "surfaceDarkness", "surfaceTint", "motionScale", "jellyMotion", "jellyAmount", "barMotionScale", "fontFamily", "fontScale", "uiScale", "cornerScale", "barContentScale", "value"]
+    qml_signals: ["recolourRequested", "paletteSwapped", "recoloured"]
+    qml_methods: ["holdRecolour", "releaseRecolour", "_beginRecolour", "_swapped", "_commitRecolour", "setBlurAmount", "typeSize", "barType", "typeWeight", "typeRound", "_snap", "axes", "fs", "dp", "barDp", "barFs", "rad", "pill", "ms", "barMs", "_lin", "_gam", "_y", "_yAt", "toneOf", "atTone", "tonal", "shade", "tint", "chromaOf", "surface", "withHue", "containerFill", "containerInk", "withSat", "isGreenish", "statusHue", "layer", "_mix", "_darken", "_lighten", "alpha", "toHex", "withBlur"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/PanelRow":
+    source: "lucidwidgets/PanelRow.qml"
+    source_sha256: "96ab14f84d14882f6fd1a2371795ae0fd886178d5527dd86e9bb5330c8c373f4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "first", "last"]
+    qml_signals: []
+    qml_methods: ["unspot"]

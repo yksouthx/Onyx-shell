@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/DockSheetTop":
+    source: "lucidedit/DockSheetTop.qml"
+    source_sha256: "4056c2c1347d6bd2f19a699cfcea5403b2f00fdfabd528e6cb36813d6b7d7277"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

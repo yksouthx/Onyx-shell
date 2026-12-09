@@ -1,11 +1,16 @@
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeMap, path::Path};
+use std::{
+    collections::BTreeMap,
+    path::{Path, PathBuf},
+};
 
 use crate::OnyxError;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ConfigDocument {
     pub imports: Vec<String>,
+    pub variables: BTreeMap<String, ConfigValue>,
+    pub profiles: Vec<ConfigBlock>,
     pub declarations: Vec<ConfigBlock>,
 }
 
@@ -25,6 +30,7 @@ pub enum ConfigValue {
     String(String),
     Number(f64),
     Bool(bool),
+    Reference(String),
     Array(Vec<ConfigValue>),
     Object(BTreeMap<String, ConfigValue>),
     Call {
@@ -66,6 +72,8 @@ pub fn parse_config(source: &str, path: &str) -> Result<ConfigDocument, OnyxErro
         .collect::<Vec<_>>();
 
     let mut imports = Vec::new();
+    let mut variables = BTreeMap::new();
+    let mut profiles = Vec::new();
     let mut declarations = Vec::new();
     let mut index = 0;
     while index < lines.len() {
@@ -86,8 +94,38 @@ pub fn parse_config(source: &str, path: &str) -> Result<ConfigDocument, OnyxErro
             index += 1;
             continue;
         }
+        if let Some(variable) = line.text.strip_prefix("var ") {
+            let (name, expression) = variable
+                .split_once(':')
+                .ok_or_else(|| parse_error(path, line, "expected `var name: value`"))?;
+            let name = name.trim();
+            if name.is_empty()
+                || !name
+                    .chars()
+                    .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-'))
+            {
+                return Err(parse_error(path, line, "invalid variable name"));
+            }
+            let (expression, next) = collect_expression(&lines, index, expression.trim(), path)?;
+            let value = ExpressionParser::new(&expression)
+                .parse()
+                .map_err(|message| parse_error(path, line, &message))?;
+            if variables.insert(name.to_owned(), value).is_some() {
+                return Err(parse_error(
+                    path,
+                    line,
+                    &format!("duplicate variable '{name}'"),
+                ));
+            }
+            index = next;
+            continue;
+        }
         let (block, next) = parse_block(&lines, index, path)?;
-        declarations.push(block);
+        if block.kind == "profile" {
+            profiles.push(block);
+        } else {
+            declarations.push(block);
+        }
         index = next;
     }
 
@@ -111,6 +149,8 @@ pub fn parse_config(source: &str, path: &str) -> Result<ConfigDocument, OnyxErro
     }
     Ok(ConfigDocument {
         imports,
+        variables,
+        profiles,
         declarations,
     })
 }
@@ -124,6 +164,16 @@ pub fn parse_config_file(path: &Path) -> Result<ConfigDocument, OnyxError> {
 }
 
 pub fn validate_config(document: &ConfigDocument, path: &str) -> Result<(), OnyxError> {
+    resolve_variables(document, path)?;
+    let mut profile_names = std::collections::BTreeSet::new();
+    for profile in &document.profiles {
+        if !profile_names.insert(profile.name.as_str()) {
+            return Err(OnyxError::Semantic {
+                path: path.to_owned(),
+                message: format!("duplicate profile declaration '{}'", profile.name),
+            });
+        }
+    }
     for declaration in &document.declarations {
         if declaration.kind == "desktop" {
             validate_properties(declaration, path)?;
@@ -139,6 +189,105 @@ pub fn validate_config(document: &ConfigDocument, path: &str) -> Result<(), Onyx
                 }
                 validate_properties(child, path)?;
             }
+        } else if declaration.kind == "core" {
+            validate_core_properties(declaration, path)?;
+        }
+    }
+    Ok(())
+}
+
+fn validate_core_properties(block: &ConfigBlock, path: &str) -> Result<(), OnyxError> {
+    let schemas: &[(&str, fn(&ConfigValue) -> bool, &str)] = &[
+        ("version", is_integer, "an integer"),
+        ("log_level", is_string, "a string"),
+        ("performance", is_object, "an object"),
+        ("workspace", is_object, "an object"),
+        ("communication", is_object, "an object"),
+    ];
+    validate_schema(block, path, schemas)?;
+    if let Some(ConfigValue::Object(values)) = block.properties.get("performance") {
+        validate_object_schema(
+            values,
+            path,
+            block,
+            "performance",
+            &[
+                ("profile", is_string, "a string"),
+                ("max_concurrent_starts", is_integer, "an integer"),
+            ],
+        )?;
+    }
+    if let Some(ConfigValue::Object(values)) = block.properties.get("workspace") {
+        validate_object_schema(
+            values,
+            path,
+            block,
+            "workspace",
+            &[
+                ("default_transition_ms", is_integer, "an integer"),
+                ("maximum_transition_ms", is_integer, "an integer"),
+            ],
+        )?;
+    }
+    if let Some(ConfigValue::Object(values)) = block.properties.get("communication") {
+        validate_object_schema(
+            values,
+            path,
+            block,
+            "communication",
+            &[("transport", is_string, "a string")],
+        )?;
+    }
+    if let Some(ConfigValue::String(level)) = block.properties.get("log_level")
+        && !matches!(
+            level.as_str(),
+            "trace" | "debug" | "info" | "warn" | "error"
+        )
+    {
+        return Err(OnyxError::Semantic {
+            path: path.to_owned(),
+            message: format!(
+                "{}:{}: core.log_level must be trace, debug, info, warn, or error",
+                path, block.line
+            ),
+        });
+    }
+    Ok(())
+}
+
+fn validate_schema(
+    block: &ConfigBlock,
+    path: &str,
+    schema: &[(&str, fn(&ConfigValue) -> bool, &str)],
+) -> Result<(), OnyxError> {
+    validate_object_schema(&block.properties, path, block, "core", schema)
+}
+
+fn validate_object_schema(
+    values: &BTreeMap<String, ConfigValue>,
+    path: &str,
+    block: &ConfigBlock,
+    prefix: &str,
+    schema: &[(&str, fn(&ConfigValue) -> bool, &str)],
+) -> Result<(), OnyxError> {
+    for (key, value) in values {
+        let Some((_, accepts, expected)) = schema.iter().find(|(name, _, _)| name == key) else {
+            return Err(OnyxError::Semantic {
+                path: path.to_owned(),
+                message: format!(
+                    "{}:{}: unsupported {} configuration property '{}'",
+                    path, block.line, prefix, key
+                ),
+            });
+        };
+        if !accepts(value) {
+            return Err(OnyxError::Semantic {
+                path: path.to_owned(),
+                message: format!(
+                    "{}:{}: '{}.{}' must be {expected}",
+                    path, block.line, prefix, key
+                ),
+            });
         }
     }
     Ok(())
@@ -151,6 +300,276 @@ pub fn compile_config(document: &ConfigDocument) -> Result<serde_json::Value, On
     })
 }
 
+pub fn export_lucid_keybind_json(
+    document: &ConfigDocument,
+    path: &str,
+) -> Result<String, OnyxError> {
+    let resolved = resolve_variables(document, path)?;
+    let mut binds = Vec::new();
+    for shortcut in resolved
+        .declarations
+        .iter()
+        .filter(|block| block.kind == "shortcuts")
+    {
+        for (id, value) in &shortcut.properties {
+            let ConfigValue::Object(action) = value else {
+                continue;
+            };
+            let keys = match action.get("keys") {
+                Some(ConfigValue::String(keys)) => keys.clone(),
+                _ => String::new(),
+            };
+            let type_name = match action.get("type") {
+                Some(ConfigValue::String(type_name)) => type_name.clone(),
+                _ => "unsupported".into(),
+            };
+            let action_value = match action.get("action") {
+                Some(ConfigValue::String(action)) => action.clone(),
+                _ => String::new(),
+            };
+            let mut bind = serde_json::Map::new();
+            bind.insert("id".into(), serde_json::Value::String(id.clone()));
+            bind.insert("keys".into(), serde_json::Value::String(keys));
+            bind.insert("type".into(), serde_json::Value::String(type_name.clone()));
+            if type_name == "lua" {
+                bind.insert("lua".into(), serde_json::Value::String(action_value));
+            } else {
+                bind.insert("cmd".into(), serde_json::Value::String(action_value));
+            }
+            binds.push(serde_json::Value::Object(bind));
+        }
+    }
+    let mut root = serde_json::Map::new();
+    root.insert("binds".into(), serde_json::Value::Array(binds));
+    serde_json::to_string_pretty(&serde_json::Value::Object(root)).map_err(|error| {
+        OnyxError::Semantic {
+            path: path.to_owned(),
+            message: format!("cannot export Lucid keybind JSON: {error}"),
+        }
+    })
+}
+
+pub fn resolve_variables(
+    document: &ConfigDocument,
+    path: &str,
+) -> Result<ConfigDocument, OnyxError> {
+    let mut resolved = document.clone();
+    let mut cache = BTreeMap::<String, ConfigValue>::new();
+    for name in document.variables.keys() {
+        resolve_named_variable(
+            document,
+            name,
+            &mut cache,
+            &mut std::collections::BTreeSet::new(),
+            path,
+        )?;
+    }
+
+    resolved.variables = cache;
+
+    fn resolve_block_values(
+        block: &mut ConfigBlock,
+        variables: &BTreeMap<String, ConfigValue>,
+        path: &str,
+    ) -> Result<(), OnyxError> {
+        for value in block.properties.values_mut() {
+            resolve_value(value, variables, path)?;
+        }
+        for child in &mut block.children {
+            resolve_block_values(child, variables, path)?;
+        }
+        Ok(())
+    }
+
+    for block in &mut resolved.profiles {
+        resolve_block_values(block, &resolved.variables, path)?;
+    }
+    for block in &mut resolved.declarations {
+        resolve_block_values(block, &resolved.variables, path)?;
+    }
+    Ok(resolved)
+}
+
+pub fn apply_profile(
+    document: &ConfigDocument,
+    profile_name: &str,
+    path: &str,
+) -> Result<ConfigDocument, OnyxError> {
+    let mut resolved = resolve_variables(document, path)?;
+    let profile = resolved
+        .profiles
+        .iter()
+        .find(|profile| profile.name == profile_name)
+        .ok_or_else(|| OnyxError::Semantic {
+            path: path.to_owned(),
+            message: format!("unknown profile '{profile_name}'"),
+        })?
+        .clone();
+
+    for declaration in &mut resolved.declarations {
+        for (name, value) in &profile.properties {
+            declaration.properties.insert(name.clone(), value.clone());
+        }
+        for profile_child in &profile.children {
+            for declaration_child in &mut declaration.children {
+                if declaration_child.kind == profile_child.kind
+                    && (profile_child.name.is_empty()
+                        || declaration_child.name == profile_child.name)
+                {
+                    for (name, value) in &profile_child.properties {
+                        declaration_child
+                            .properties
+                            .insert(name.clone(), value.clone());
+                    }
+                }
+            }
+        }
+    }
+    Ok(resolved)
+}
+
+pub fn resolve_import_paths(
+    document: &ConfigDocument,
+    base_dir: &Path,
+    path: &str,
+) -> Result<Vec<(String, PathBuf)>, OnyxError> {
+    let mut resolved = Vec::new();
+    for import in &document.imports {
+        if import.starts_with("onyx-") {
+            continue;
+        }
+        let relative = import.replace('.', "/");
+        let candidate = base_dir.join(format!("{relative}.onyx"));
+        if !candidate.is_file() {
+            return Err(OnyxError::Semantic {
+                path: path.to_owned(),
+                message: format!(
+                    "import '{}' could not be resolved from {}",
+                    import,
+                    base_dir.display()
+                ),
+            });
+        }
+        resolved.push((import.clone(), candidate));
+    }
+    Ok(resolved)
+}
+
+fn resolve_named_variable(
+    document: &ConfigDocument,
+    name: &str,
+    cache: &mut BTreeMap<String, ConfigValue>,
+    resolving: &mut std::collections::BTreeSet<String>,
+    path: &str,
+) -> Result<ConfigValue, OnyxError> {
+    if let Some(value) = cache.get(name) {
+        return Ok(value.clone());
+    }
+    if !resolving.insert(name.to_owned()) {
+        return Err(OnyxError::Semantic {
+            path: path.to_owned(),
+            message: format!("cyclic variable reference involving '${name}'"),
+        });
+    }
+    let value = document
+        .variables
+        .get(name)
+        .cloned()
+        .ok_or_else(|| OnyxError::Semantic {
+            path: path.to_owned(),
+            message: format!("unknown variable '${name}'"),
+        })?;
+    let resolved = resolve_value_cloned(value, document, cache, resolving, path)?;
+    resolving.remove(name);
+    cache.insert(name.to_owned(), resolved.clone());
+    Ok(resolved)
+}
+
+fn resolve_value_cloned(
+    value: ConfigValue,
+    document: &ConfigDocument,
+    cache: &mut BTreeMap<String, ConfigValue>,
+    resolving: &mut std::collections::BTreeSet<String>,
+    path: &str,
+) -> Result<ConfigValue, OnyxError> {
+    match value {
+        ConfigValue::Reference(name) => {
+            resolve_named_variable(document, &name, cache, resolving, path)
+        }
+        ConfigValue::Array(values) => {
+            let mut resolved = Vec::new();
+            for value in values {
+                resolved.push(resolve_value_cloned(
+                    value, document, cache, resolving, path,
+                )?);
+            }
+            Ok(ConfigValue::Array(resolved))
+        }
+        ConfigValue::Object(values) => {
+            let mut resolved = BTreeMap::new();
+            for (name, value) in values {
+                resolved.insert(
+                    name,
+                    resolve_value_cloned(value, document, cache, resolving, path)?,
+                );
+            }
+            Ok(ConfigValue::Object(resolved))
+        }
+        ConfigValue::Call {
+            function,
+            arguments,
+        } => {
+            let mut resolved = Vec::new();
+            for argument in arguments {
+                resolved.push(ConfigArgument {
+                    name: argument.name,
+                    value: resolve_value_cloned(argument.value, document, cache, resolving, path)?,
+                });
+            }
+            Ok(ConfigValue::Call {
+                function,
+                arguments: resolved,
+            })
+        }
+        value => Ok(value),
+    }
+}
+
+fn resolve_value(
+    value: &mut ConfigValue,
+    variables: &BTreeMap<String, ConfigValue>,
+    path: &str,
+) -> Result<(), OnyxError> {
+    match value {
+        ConfigValue::Reference(name) => {
+            *value = variables
+                .get(name)
+                .cloned()
+                .ok_or_else(|| OnyxError::Semantic {
+                    path: path.to_owned(),
+                    message: format!("unknown variable '${name}'"),
+                })?;
+        }
+        ConfigValue::Array(values) => {
+            for value in values {
+                resolve_value(value, variables, path)?;
+            }
+        }
+        ConfigValue::Object(values) => {
+            for value in values.values_mut() {
+                resolve_value(value, variables, path)?;
+            }
+        }
+        ConfigValue::Call { arguments, .. } => {
+            for argument in arguments {
+                resolve_value(&mut argument.value, variables, path)?;
+            }
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
 pub fn format_config(document: &ConfigDocument) -> String {
     let mut output = String::new();
     for import in &document.imports {
@@ -159,11 +578,21 @@ pub fn format_config(document: &ConfigDocument) -> String {
     if !document.imports.is_empty() {
         output.push('\n');
     }
-    for (index, declaration) in document.declarations.iter().enumerate() {
-        format_block(declaration, 0, &mut output);
-        if index + 1 < document.declarations.len() {
-            output.push('\n');
+    if !document.variables.is_empty() {
+        for (name, value) in &document.variables {
+            output.push_str(&format!("var {name}: {}\n", format_value(value)));
         }
+        output.push('\n');
+    }
+    let mut blocks = document.profiles.iter().chain(document.declarations.iter());
+    let mut block_count = 0;
+    while let Some(declaration) = blocks.next() {
+        block_count += 1;
+        format_block(declaration, 0, &mut output);
+        output.push('\n');
+    }
+    if block_count > 0 && output.ends_with("\n\n") {
+        output.pop();
     }
     output
 }
@@ -195,6 +624,7 @@ fn format_value(value: &ConfigValue) -> String {
         }
         ConfigValue::Number(value) => value.to_string(),
         ConfigValue::Bool(value) => value.to_string(),
+        ConfigValue::Reference(value) => format!("${value}"),
         ConfigValue::Array(values) => format!(
             "[{}]",
             values
@@ -284,6 +714,9 @@ fn is_string(value: &ConfigValue) -> bool {
 fn is_number(value: &ConfigValue) -> bool {
     matches!(value, ConfigValue::Number(_))
 }
+fn is_integer(value: &ConfigValue) -> bool {
+    matches!(value, ConfigValue::Number(number) if number.fract() == 0.0 && *number >= 0.0)
+}
 fn is_bool(value: &ConfigValue) -> bool {
     matches!(value, ConfigValue::Bool(_))
 }
@@ -323,7 +756,9 @@ fn parse_block(
             return Err(parse_error(path, line, "inconsistent indentation"));
         }
         if let Some((kind, _)) = parse_header(&line.text) {
-            if !matches!(kind.as_str(), "bar" | "dock" | "panel") {
+            if !matches!(kind.as_str(), "bar" | "dock" | "panel")
+                && !(header.text.starts_with("profile ") && kind == "desktop")
+            {
                 return Err(parse_error(path, line, "unsupported nested declaration"));
             }
             let (child, next) = parse_block(lines, index, path)?;
@@ -482,6 +917,7 @@ impl<'a> ExpressionParser<'a> {
             Some('[') => self.array(),
             Some('(') => self.object(),
             Some(ch) if ch.is_ascii_digit() || ch == '-' => self.number(),
+            Some('$') => self.reference(),
             Some(ch) if ch.is_ascii_alphabetic() || ch == '_' => self.identifier_or_call(),
             Some(ch) => Err(format!("unexpected character '{ch}'")),
             None => Err("expected a value".into()),
@@ -652,6 +1088,23 @@ impl<'a> ExpressionParser<'a> {
         Ok(self.source[start..self.position].to_owned())
     }
 
+    fn reference(&mut self) -> Result<ConfigValue, String> {
+        self.expect('$')?;
+        let start = self.position;
+        while self
+            .peek()
+            .is_some_and(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-' | '.'))
+        {
+            self.bump();
+        }
+        if start == self.position {
+            return Err("expected variable name after '$'".into());
+        }
+        Ok(ConfigValue::Reference(
+            self.source[start..self.position].to_owned(),
+        ))
+    }
+
     fn identifier_start(&self) -> bool {
         self.peek()
             .is_some_and(|ch| ch.is_ascii_alphabetic() || ch == '_')
@@ -771,6 +1224,29 @@ desktop "main":
     }
 
     #[test]
+    fn validates_core_schema_and_rejects_unknown_properties() {
+        let valid = parse_config(
+            "core \"main\":\n    log_level: \"debug\"\n    performance: (max_concurrent_starts: 4)\n",
+            "core.onyx",
+        )
+        .unwrap();
+        validate_config(&valid, "core.onyx").unwrap();
+
+        for invalid in [
+            "core \"main\":\n    log_level: 5\n",
+            "core \"main\":\n    performance: (max_concurrent_starts: 2.5)\n",
+            "core \"main\":\n    unknown: true\n",
+            "core \"main\":\n    communication: (port: 8000)\n",
+        ] {
+            let document = parse_config(invalid, "core.onyx").unwrap();
+            assert!(
+                validate_config(&document, "core.onyx").is_err(),
+                "{invalid}"
+            );
+        }
+    }
+
+    #[test]
     fn rejects_invalid_bar_position() {
         let source = "desktop \"main\":\n    bar \"top\":\n        position: \"middle\"\n";
         let document = parse_config(source, "bad.onyx").unwrap();
@@ -783,6 +1259,118 @@ desktop "main":
         assert_eq!(
             compile_config(&document).unwrap(),
             compile_config(&document).unwrap()
+        );
+    }
+
+    #[test]
+    fn restored_lucid_components_are_valid_onyx() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .and_then(Path::parent)
+            .unwrap()
+            .join("components");
+        let mut count = 0;
+        for entry in walkdir::WalkDir::new(&root) {
+            let entry = entry.unwrap();
+            if entry
+                .path()
+                .extension()
+                .is_some_and(|extension| extension == "onyx")
+            {
+                let document = parse_config_file(entry.path()).unwrap();
+                validate_config(&document, &entry.path().display().to_string()).unwrap();
+                count += 1;
+            }
+        }
+        assert_eq!(
+            count, 569,
+            "all recovered Lucid QML components must be present"
+        );
+    }
+
+    #[test]
+    fn resolves_variables_and_reports_cycles() {
+        let source = r#"var radius: 14
+var accent: $radius
+
+profile "compact":
+    height: $radius
+
+desktop "main":
+    theme: "classic-mono"
+    appearance: (corner_radius: $radius)
+"#;
+        let document = parse_config(source, "variables.onyx").unwrap();
+        let resolved = resolve_variables(&document, "variables.onyx").unwrap();
+        assert_eq!(resolved.variables["radius"], ConfigValue::Number(14.0));
+        assert_eq!(resolved.variables["accent"], ConfigValue::Number(14.0));
+        assert_eq!(
+            resolved.declarations[0].properties["appearance"],
+            ConfigValue::Object(BTreeMap::from([(
+                "corner_radius".into(),
+                ConfigValue::Number(14.0),
+            )]))
+        );
+
+        let cyclic = "var one: $two\nvar two: $one\ndesktop \"main\":\n";
+        let cyclic_document = parse_config(cyclic, "cyclic.onyx").unwrap();
+        assert!(resolve_variables(&cyclic_document, "cyclic.onyx").is_err());
+    }
+
+    #[test]
+    fn resolves_local_import_paths_and_skips_builtin_modules() {
+        let temp = std::env::temp_dir().join(format!("onyx-import-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&temp);
+        std::fs::create_dir_all(temp.join("shared")).unwrap();
+        std::fs::write(temp.join("shared/theme.onyx"), "desktop \"theme\":\n").unwrap();
+        let document = parse_config(
+            "import onyx-shell\nimport shared.theme\ndesktop \"main\":\n",
+            "imports.onyx",
+        )
+        .unwrap();
+        let resolved = resolve_import_paths(&document, &temp, "imports.onyx").unwrap();
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(resolved[0].0, "shared.theme");
+        assert_eq!(resolved[0].1, temp.join("shared/theme.onyx"));
+        let _ = std::fs::remove_dir_all(temp);
+    }
+
+    #[test]
+    fn applies_named_profile_values_over_desktop_defaults() {
+        let source = r#"var compact_height: 32
+
+profile "compact":
+    bar "top":
+        height: $compact_height
+
+desktop "main":
+    bar "top":
+        position: "top"
+        height: 38
+"#;
+        let document = parse_config(source, "profile.onyx").unwrap();
+        let applied = apply_profile(&document, "compact", "profile.onyx").unwrap();
+        let desktop = &applied.declarations[0];
+        let bar = &desktop.children[0];
+        assert_eq!(bar.properties["height"], ConfigValue::Number(32.0));
+    }
+
+    #[test]
+    fn exports_lucid_keybind_json() {
+        let source = r#"shortcuts "lucid":
+    launcher: (
+        keys: "SUPER + Super_L",
+        type: "exec",
+        action: "qs ipc call launcher toggle"
+    )
+"#;
+        let document = parse_config(source, "keybinds.onyx").unwrap();
+        let exported = export_lucid_keybind_json(&document, "keybinds.onyx").unwrap();
+        let parsed: serde_json::Value = serde_json::from_str(&exported).unwrap();
+        assert_eq!(parsed["binds"][0]["keys"].as_str(), Some("SUPER + Super_L"));
+        assert_eq!(
+            parsed["binds"][0]["cmd"].as_str(),
+            Some("qs ipc call launcher toggle")
         );
     }
 }

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Spinner":
+    source: "support/sddm/lucid/components/Spinner.qml"
+    source_sha256: "1516b9f22b3ebc66407b7fdd37495b02be59a1c339b640cefbca45f60f011ac6"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["diameter", "thickness", "color", "running", "sweep"]
+    qml_signals: []
+    qml_methods: []

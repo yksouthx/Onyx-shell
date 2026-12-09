@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcWeather":
+    source: "lucidcc/CcWeather.qml"
+    source_sha256: "f4e52e4333ad532167dfbc985eb2f30beafa04849051e098663f6cc5234fe780"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["look", "live"]
+    qml_signals: ["opened"]
+    qml_methods: []

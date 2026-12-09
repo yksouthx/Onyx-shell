@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ActiveWindow":
+    source: "lucidbar/ActiveWindow.qml"
+    source_sha256: "a7ca5f6e94923c41aff8d552a73346d153f95710b5bc60ca865a01337256509e"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["heardFocus", "address", "window", "ws", "label", "on", "danger"]
+    qml_signals: ["clicked"]
+    qml_methods: ["classOf", "entryOf", "iconOf", "appName", "address", "act", "focusWindow", "cycle", "onActiveToplevelChanged"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "DrawnPointer":
+    source: "DrawnPointer.qml"
+    source_sha256: "60eefb9d3810837499a5999e5ae21004dee63ebd374820d4400cde362617811b"
+    native_type: "Image"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["cursor", "px", "py", "active", "onScreen", "swaps"]
+    qml_signals: []
+    qml_methods: ["onFrameSwapped"]

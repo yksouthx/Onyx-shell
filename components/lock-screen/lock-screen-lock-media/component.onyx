@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockMedia":
+    source: "lucidlock/LockMedia.qml"
+    source_sha256: "7d80e271316b5b3bd39b839f374e2caf182ae02ee094cc405742a3c19c0b838e"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["localArt", "file", "superseded", "livePos", "posBase", "double"]
+    qml_signals: []
+    qml_methods: ["fetchCover", "fmt", "onPositionChanged"]

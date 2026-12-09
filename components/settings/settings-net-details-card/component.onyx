@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/NetDetailsCard":
+    source: "lucidprefs/NetDetailsCard.qml"
+    source_sha256: "a4fc3d6c32038690b90a53c274492ed3058516ed0dd218c28178c8758ab9be8b"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["editing", "address", "gateway", "dns", "name", "value", "hint"]
+    qml_signals: ["edited", "accepted"]
+    qml_methods: ["label", "beginEdit"]

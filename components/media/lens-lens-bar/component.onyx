@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/LensBar":
+    source: "lucidlens/LensBar.qml"
+    source_sha256: "d477333c1d15c9c4101420ca607d8701d37fbfd7063390de4a1a4d99e18434bb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/GeneralPage":
+    source: "lucidprefs/GeneralPage.qml"
+    source_sha256: "223126ddf63176f562d1a7ef82c5617be07ce9fe2692d03e43c08603e8e8f784"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

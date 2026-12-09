@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/GithubWidget":
+    source: "lucidwidgets/GithubWidget.qml"
+    source_sha256: "752fb6dc74332f4861197a6ff113b61897d2f61080e87bfd22b2811a3bd1c303"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["answer", "hoverDay"]
+    qml_signals: []
+    qml_methods: ["fetch", "openProfile", "plural", "dayText", "cellColor"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/BarPill":
+    source: "lucidbar/BarPill.qml"
+    source_sha256: "d75b1d90071d60c7b5adc336d87dd2c19c69601ed6e769a528ee4123418ffdb3"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hostWindow", "shown", "expanded", "altOpen", "compactWidth", "compactHeight", "panelWidth", "panelHeight", "altWidth", "altHeight", "expandedRadius", "compactCollapseScale", "compactInteractive", "focusGrabs", "panelFades", "surfaceLayered", "alias", "overlayOpen", "Item", "editLifted", "lookPref", "look", "lookSettled", "resizeFrom", "panelFadePause", "panelFadeDuration", "compactFadePause", "compactFadeDuration", "popupMorphDuration", "popupMorphCurve", "closing", "compactHovered", "panelTransitioning", "hoverGrow", "hoverGrowDuration", "opensOnHover", "hoverOpen", "popupAlign", "popupIsAlt", "exiting", "shownTransition"]
+    qml_signals: ["compactClicked"]
+    qml_methods: ["switchLook", "overlayFromPill", "overlayY", "moduleId", "beginTransition", "jellyAmp", "wobbleOpen", "syncFadeTimings", "capped", "openOnHover", "closeHoverOpen"]

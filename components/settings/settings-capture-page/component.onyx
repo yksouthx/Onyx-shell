@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/CapturePage":
+    source: "lucidprefs/CapturePage.qml"
+    source_sha256: "f5328c05e81f745b9fe10e812528a8f39151213171e39a718a93f4368c2232ca"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["ocrLangs"]
+    qml_signals: []
+    qml_methods: ["pretty", "pickFolder", "toggleLang"]

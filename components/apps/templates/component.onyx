@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Templates":
+    source: "Templates.qml"
+    source_sha256: "18fd84727818d37e49bd5b216b86e66faa86fa8606dd061425290143545d1e42"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["configured", "catalog", "loaded", "record", "colours", "busy", "lastError", "then"]
+    qml_signals: []
+    qml_methods: ["refresh", "setEnabled", "add", "addFromCatalog", "remove", "renderAll", "renderOnly", "tryTemplate", "openFile", "check", "run"]

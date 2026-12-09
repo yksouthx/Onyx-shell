@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/ShapedImage":
+    source: "lucidui/ShapedImage.qml"
+    source_sha256: "461cf478161d106a311433c74290b7b586925c4d8bb54fda2b0ae9d7127f279f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["alias", "shape", "to", "morph", "spin", "fallbackColor", "decode"]
+    qml_signals: []
+    qml_methods: []

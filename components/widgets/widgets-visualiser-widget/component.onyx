@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/VisualiserWidget":
+    source: "lucidwidgets/VisualiserWidget.qml"
+    source_sha256: "c3e4d96deea5cfe762d6539df3e758cc69cffdc1d9e13e2ce550bda46db706d0"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["wallpaper", "fresh", "barCount", "filed", "phase"]
+    qml_signals: []
+    qml_methods: ["refreshCount", "file", "fakeLevel", "level", "barLeft", "barSpan", "tintAt"]

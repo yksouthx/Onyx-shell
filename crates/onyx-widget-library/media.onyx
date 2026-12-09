@@ -1,0 +1,17 @@
+import onyx-widgets
+import onyx-mpris
+
+widget "media":
+    manifest: (
+        name: "Media",
+        version: "1.0",
+        description: "MPRIS media player and artwork",
+        refresh_ms: 500,
+        dimensions: (
+            min_width: 160,
+            min_height: 64,
+            max_width: 1024,
+            max_height: 768
+        ),
+        permissions: ["host.system.read"]
+    )

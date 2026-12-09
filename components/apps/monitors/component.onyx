@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Monitors":
+    source: "Monitors.qml"
+    source_sha256: "1e0ae4e6364fe0bb9dc771f1e32f1ec5f8d5f9b8c9e245af72beecb7e8f66988"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["probed", "outputs", "trialUndo", "trialLeft", "surfacesUp", "pointedAt", "barWindows", "gatherPending", "ready", "current", "reloadAfter", "moduleInstalled", "moduleProbed"]
+    qml_signals: ["identifyRequested"]
+    qml_methods: ["isWindow", "windowsOn", "keyFor", "parseMode", "output", "probe", "onRawEvent", "setupOf", "isTouched", "write", "clear", "tryOut", "keepTrial", "revertTrial", "modeOf", "liveModeKey", "modeLabel", "resLabel", "resolutionsOf", "ratesOf", "currentRes", "currentRate", "nearestRate", "selectedRate", "rateLabel", "scalesFor", "logicalSize", "diagonalInches", "setResolution", "setRate", "wantedScale", "scaleOf", "setScale", "fitScale", "transformOf", "setTransform", "transformLabel", "isRotated", "vrrOf", "setVrr", "isOn", "canTurnOff", "setOn", "mirrorOf", "setMirror", "isAuto", "posOf", "setPos", "place", "autoArrange", "layoutSize", "screenFor", "keyForName", "keyOf", "nameOf", "placementFor", "remapSurfaces", "setShellScreen", "setBarScreen", "setDockScreen", "identify", "numberFor", "labelFor", "isBuiltIn", "shortLabel", "aimSurface", "rundown", "aimSurfaceLabel", "resolveKey", "setupName", "planFor", "writeWorkspaces", "workspacesOf", "evenSplit", "setWorkspaceMode", "assignWorkspace", "splitEvenly", "luaStr", "workspacePart", "writeRules", "onLoadedChanged"]

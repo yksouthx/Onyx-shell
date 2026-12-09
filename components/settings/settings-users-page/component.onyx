@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/UsersPage":
+    source: "lucidprefs/UsersPage.qml"
+    source_sha256: "74f84256431d541984abf1cad54041ec449504bcb140b1245992f6c9cb774153"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["selectedUid"]
+    qml_signals: []
+    qml_methods: ["patch", "onRefreshed"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3Slider":
+    source: "lucidprefs/M3Slider.qml"
+    source_sha256: "5f78ab0c0df46b52c1225355b228b7fc229bce3149a61216d9d14b549d96fd73"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["from", "to", "stepSize", "value", "enabled", "stepLabels", "suffix", "decimals", "dragging", "dragValue", "showReadout"]
+    qml_signals: ["moved"]
+    qml_methods: ["snap", "updateFromX", "centerOf"]

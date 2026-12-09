@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Storage":
+    source: "Storage.qml"
+    source_sha256: "69de49bafc1fa1106390d21dd8efcbd53771de85a686f85b001749b56caa002c"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["volumes", "drives", "volumesReady", "scans", "rev", "tried", "scanMount", "scanFiles", "scanBytes", "scanError", "_scanDone", "_scanCancelled", "detailPath", "_detailNode", "cleanup", "measuring", "cleaning", "trashing", "lastError", "health", "checking", "trimKnown", "trimEnabled", "mounting", "mountError", "_warned", "_pendingLoad", "mount", "done"]
+    qml_signals: ["cleaned", "trashed"]
+    qml_methods: ["cachePath", "refreshVolumes", "volume", "ensure", "reload", "scan", "cancelScan", "detail", "locate", "forget", "measure", "clean", "trash", "checkHealth", "setTrim", "udisks", "eject", "open", "uri", "reveal", "copyPath", "purgeTrash", "checkLow", "size", "notifyLow", "onStorageTrashDaysChanged", "onStorageLowPercentChanged", "probeTrim"]

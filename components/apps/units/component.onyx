@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Units":
+    source: "Units.qml"
+    source_sha256: "cb646abe594a14f322e9a1905ec06eb45c6e6246aca969b364827a694ad90dd6"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["temp", "deg", "degUnit", "wind"]

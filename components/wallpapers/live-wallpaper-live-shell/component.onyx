@@ -1,0 +1,11 @@
+import onyx-components
+
+component "live-wallpaper/LiveShell":
+    source: "lucidlive/LiveShell.qml"
+    source_sha256: "42af6d9661f0875ccb63942ba1f03eea533b2e13ee61c0067b8582265da769bf"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["video", "picture", "playing", "duration", "curve", "changed", "front", "waiting"]
+    qml_signals: []
+    qml_methods: ["urlFor", "show", "swap", "tryStart", "onVideoChanged", "onPictureChanged", "load", "unload", "onPlayChanged"]

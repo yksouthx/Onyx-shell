@@ -1,0 +1,11 @@
+import onyx-components
+
+component "LiveWall":
+    source: "LiveWall.qml"
+    source_sha256: "fbe2c9484b95835a1803ae189accc322ea0da66deefbb9e4a94ca380a3915318"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["video", "picture", "changed", "loaded", "gameMode", "failures", "lockVideo", "lockMaking"]
+    qml_signals: []
+    qml_methods: ["isVideo", "writeState", "makeLockCopy", "sync", "onRawEvent"]

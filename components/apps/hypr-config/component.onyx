@@ -1,0 +1,11 @@
+import onyx-components
+
+component "HyprConfig":
+    source: "HyprConfig.qml"
+    source_sha256: "096cb48a0cc3eda17ba7ad381ca906ae70f637afc3e5fd0b33950e6a729184aa"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleInstalled", "moduleProbed", "live", "liveRead", "pluginScriptFound", "pluginBuilding", "pluginError", "status", "laterFiles", "_pending", "restoreQueue", "ready", "current", "dropped", "restoring", "nudge"]
+    qml_signals: ["layoutPickerRequested"]
+    qml_methods: ["buildCursorPlugin", "derived", "targetOf", "plainOf", "sameAsBase", "isDefault", "coloursOf", "rgba", "luaStr", "luaValue", "applySaved", "lineOf", "keysIn", "isMine", "isOverridden", "failedText", "words", "overrideText", "value", "num", "bool", "choice", "borderMode", "set", "setMany", "layoutList", "setLayouts", "layoutId", "kbOptions", "inGroup", "kbOption", "setKbOption", "resetKeys", "prune", "normalize", "refresh", "write", "onLoadedChanged", "onRawEvent", "onRecoloured", "laterPaths", "readLater"]

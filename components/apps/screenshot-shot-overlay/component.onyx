@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotOverlay":
+    source: "lucidshot/ShotOverlay.qml"
+    source_sha256: "3d72496da9e133a9442cf9acff32703d2e3f8c1929ab3f3cf7e451933dc424b4"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["engine", "cards", "pins", "open", "closing", "double", "freezePath", "freezes", "wantMode", "wantTarget", "savedTarget", "wantEdit", "wantWhole", "editSize", "previous", "rounding", "markup", "target", "mic", "system", "format", "tool", "ink", "size", "countdown", "tries", "lastExit", "lastError"]
+    qml_signals: ["notify", "swatch", "freezeFailed"]
+    qml_methods: ["begin", "edit", "prepare", "show", "close", "finish", "outputName", "freezeCommand", "applyOptions", "saveOptions", "adoptWindows", "onPassThroughChanged", "toggle", "open", "region", "window", "screen", "text", "color", "video", "record", "stop", "unpin", "status"]

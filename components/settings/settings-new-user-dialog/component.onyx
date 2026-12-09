@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/NewUserDialog":
+    source: "lucidprefs/NewUserDialog.qml"
+    source_sha256: "bdfa13fc3f34dce280e5ad1b7889cbb460f00402521ca63d6d8e64a36257fcac"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "realName", "userName", "nameLinked", "accountType", "mode", "pw", "confirm"]
+    qml_signals: ["submitted"]
+    qml_methods: ["suggest", "open", "dismiss", "submit"]

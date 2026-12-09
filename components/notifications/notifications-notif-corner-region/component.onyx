@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifCornerRegion":
+    source: "lucidnotif/NotifCornerRegion.qml"
+    source_sha256: "b4e4f0516ca634b664856505e52835e082a626b4c7b30690d33bd5b3aa195a5e"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["corner", "at"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/Sidebar":
+    source: "lucidlumen/Sidebar.qml"
+    source_sha256: "f4f2b10ba28ae7474e7a5b4b379b97582befc05436b30f65e3cfe32e937d7be1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "label", "slot", "target", "trailing", "usage", "free", "ejectable", "drop", "missing", "tint", "icon", "ejectTip", "hovering", "bounce", "wobble", "pulse", "landed", "url", "swell", "cx", "cy", "grow", "fade", "fromX", "fromY", "t", "upper", "lower", "settled"]
+    qml_signals: ["eject", "menu", "picked"]
+    qml_methods: ["letGo", "receive", "restart", "follow", "onActiveRowChanged", "onYChanged"]

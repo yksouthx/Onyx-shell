@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WifiGlyph":
+    source: "lucidprefs/WifiGlyph.qml"
+    source_sha256: "83d3d3003181e0c6bc6122165b31d251a94ad0c12d4b26af9fe33a8a20412c72"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["strength", "off", "size", "color"]
+    qml_signals: []
+    qml_methods: []

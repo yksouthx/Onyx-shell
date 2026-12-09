@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockMediaTransport":
+    source: "lucidlock/LockMediaTransport.qml"
+    source_sha256: "6db25fa540bc2419308f3ad77c3b05dd690275524dacf3e049010deb8b498f8a"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["media", "big"]
+    qml_signals: []
+    qml_methods: []

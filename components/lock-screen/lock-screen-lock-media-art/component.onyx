@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockMediaArt":
+    source: "lucidlock/LockMediaArt.qml"
+    source_sha256: "c9eebacd17590fb11f4c879bf608da0a7fd0a089f554f6935f18623d00ad964e"
+    native_type: "ClippingRectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["media", "size"]
+    qml_signals: []
+    qml_methods: []

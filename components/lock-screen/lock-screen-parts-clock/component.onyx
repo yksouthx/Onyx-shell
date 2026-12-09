@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Clock":
+    source: "lucidlock/parts/Clock.qml"
+    source_sha256: "b7cca5b6aad46ff5085184e1e362ae9e8215fcd16c1687d38a79718c271acf45"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["secAngle", "lastSec", "digit", "shape", "fill", "ink", "turns"]
+    qml_signals: []
+    qml_methods: ["tickSeconds", "onSecsChanged"]

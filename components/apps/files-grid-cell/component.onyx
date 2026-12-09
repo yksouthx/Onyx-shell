@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/GridCell":
+    source: "lucidlumen/GridCell.qml"
+    source_sha256: "cd96ff0f4e17b71180f66d65a902ab579a895a75130cb22bfe8d90a5fde542e8"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dropping", "enter", "pop", "lastX", "lastY", "lastIndex", "placed", "point"]
+    qml_signals: []
+    qml_methods: ["arrive", "moved"]

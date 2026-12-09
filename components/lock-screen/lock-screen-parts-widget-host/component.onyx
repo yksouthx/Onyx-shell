@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/WidgetHost":
+    source: "lucidlock/parts/WidgetHost.qml"
+    source_sha256: "31e5080f72045dda7effab0eaf7aa8df673a6b7a7187129a3315bce57060163b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["slot", "ghost", "dimK", "settle", "breath", "point", "carrying", "travelled"]
+    qml_signals: []
+    qml_methods: ["dp"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "osd/ToastEvents":
+    source: "lucidosd/ToastEvents.qml"
+    source_sha256: "d5685b577d5c526f908a143885c307a429f5f906d85cce3f9a464b9fef534720"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["osd", "armed", "layoutName", "displayDescriptions", "gameModeState", "gameModeAt", "profile", "chargerState", "lowWarned", "fullAnnounced", "btLast", "btConnectAt", "btInfo", "usbKnown", "usbBatch", "usbFlushPending", "usbConnectAt", "camState", "camPending", "camPendingComms", "wifiName", "sinkName"]
+    qml_signals: []
+    qml_methods: ["send", "sound", "batterySymbol", "glyphPath", "seed", "announceDisplay", "onRawEvent", "setGameMode", "thresholdFor", "checkLow", "announceBt", "usbSymbol", "usbScanned", "usbEventIn", "usbFlush", "announceUsb", "camRewatch", "camApps", "camScanned", "wifiSymbol", "toggleEntry", "onToggled", "preview"]

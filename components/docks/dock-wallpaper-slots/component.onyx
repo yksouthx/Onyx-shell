@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/WallpaperSlots":
+    source: "luciddocks/WallpaperSlots.qml"
+    source_sha256: "a38c4b502a987b8dede4c60018955f648b9b2d4751e0c31ad3f33264068d338f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["model", "heroW", "heroH", "midW", "midH", "smallW", "smallH", "tinyW", "tinyH", "itemGap", "hoveredIndex", "currentIndex", "appliedPath", "live", "stableHeight", "previewInterval", "pendingPreviewPath", "syncing", "originX", "originY", "slotRect"]
+    qml_signals: ["chosen", "previewed"]
+    qml_methods: ["noteOrigin", "step", "stepVertical", "pathAt", "activateCurrent", "setIndexImmediate", "emitPreview"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/ThermalWidget":
+    source: "lucidwidgets/ThermalWidget.qml"
+    source_sha256: "89514ade0617d44b103a1306a1f40de3ce9ba037c5b8eacd10fe119fcde619df"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["gpuState", "gpuName", "gpuTemp", "gpuLoad", "vramUsed", "vramTotal", "gpuPower", "cpuTemp", "fans", "fanPeaks", "lastGpuRead", "polls", "gameModeOn", "gameModeBusy", "model", "icon", "label", "on", "busy"]
+    qml_signals: ["clicked"]
+    qml_methods: ["tempTint", "rpmShort", "poll", "take", "num", "pickFans", "setGameMode", "checkGameMode", "seedPreview"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/OwnTileEditor":
+    source: "lucidprefs/OwnTileEditor.qml"
+    source_sha256: "48bdbf180e806edeec411534235217457724de65f806530b842237194a169437"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tile"]
+    qml_signals: []
+    qml_methods: ["set", "flash"]

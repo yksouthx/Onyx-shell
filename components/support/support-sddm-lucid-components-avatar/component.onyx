@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Avatar":
+    source: "support/sddm/lucid/components/Avatar.qml"
+    source_sha256: "11329d693474da6f016863571c6f6dbfc96cbf2877eaf81cab304f333793cde1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["source", "initials", "spin", "textSize"]
+    qml_signals: []
+    qml_methods: []

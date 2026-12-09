@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/PinItem":
+    source: "lucidshot/PinItem.qml"
+    source_sha256: "581727eebc08091c6fcddad35dd902b05dd5d0ccd6180f5425881829053aa6cc"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "shown", "zoom", "see", "lastTap", "on"]
+    qml_signals: []
+    qml_methods: ["zoomAt", "flash"]

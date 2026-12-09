@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Icon":
+    source: "lucidui/Icon.qml"
+    source_sha256: "03dcd07d08b63a5de83e472f120d5793b8613d2507a46007b39628eb5dc68844"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "size", "fill", "color", "animateFill", "animateColor", "weight", "grade", "_fill"]
+    qml_signals: []
+    qml_methods: []

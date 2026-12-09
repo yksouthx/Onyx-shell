@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/LauncherFace":
+    source: "luciddocks/LauncherFace.qml"
+    source_sha256: "638641f32a8ad7bab370b0145bc93ca6cca4524e70bc02f9f7a4389bf8e95d46"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["mode", "model", "wallpaperModel", "pickerIndex", "pickerSettling", "pickerStyle", "appliedWallpaper", "wallHeroW", "wallHeroH", "wallMidW", "wallMidH", "wallSmallW", "wallSmallH", "wallTinyW", "wallTinyH", "wallCardGap", "alias", "highlightQuery", "resultCount", "targetWidth", "targetHeight", "displayMode", "kindRailWidth", "clearArmed", "resultsRevision", "justOpened", "holding", "showPowerChips", "powerButtons", "armedPower"]
+    qml_signals: ["powerChipTapped", "activated", "closeRequested", "pickerKindRequested", "wallpaperChosen", "wallpaperPreviewed", "backRequested", "modeRequested", "deleteRequested", "hideRequested", "clearRequested", "swapped"]
+    qml_methods: ["setWallpaperIndex", "restorePickerIndex", "resetSelection", "resultsChanged", "armOrClear", "syncDisplayMode", "holdFor", "swapNow", "requestModeTransition", "cycleMode", "submit", "onWallpaperPickerStyleChanged", "onChosen", "onPreviewed", "onCurrentIndexChanged"]

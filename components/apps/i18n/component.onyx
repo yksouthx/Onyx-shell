@@ -1,0 +1,11 @@
+import onyx-components
+
+component "I18n":
+    source: "I18n.qml"
+    source_sha256: "5ed35d11cd540acdd29fdfaf619fa6792339b95aa575e3bfb0fa9f2896ade642"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["catalogues", "strings", "meta", "report", "reportBad"]
+    qml_signals: []
+    qml_methods: ["tr", "trc", "trn", "nameOf", "pathOf", "rescan", "importFile", "exportCatalogue"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "update/SecretField":
+    source: "lucidupdate/SecretField.qml"
+    source_sha256: "4c414d1054fdf69404bf0138461c93eeb44f1a9d274c276bf2de8e475f9ccba5"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["error", "busy", "placeholder", "focusLift", "shakeOffset", "vacant", "revealed"]
+    qml_signals: ["accepted"]
+    qml_methods: ["focusInput", "clear", "shake", "pin"]

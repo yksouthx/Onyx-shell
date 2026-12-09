@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifCard":
+    source: "lucidnotif/NotifCard.qml"
+    source_sha256: "822b3a6048b59b5b25bff1e99630196eaa4441648e530956dd1320f0603c87ca"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["notification", "showClose", "showApp", "showAppName", "showAvatar", "indent", "indentWidth", "alias", "bodyLines", "interactive", "redacted", "avatarSize", "fresh", "tonalSurface", "baseColor", "appName", "summary", "body", "urgency", "actionList", "progress", "replyOpen"]
+    qml_signals: ["replyToggled", "activated"]
+    qml_methods: ["sync", "onSummaryChanged", "onBodyChanged", "onAppNameChanged", "onAppIconChanged", "onImageChanged", "onUrgencyChanged", "onActionsChanged", "onHintsChanged"]

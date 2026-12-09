@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LevelMeter":
+    source: "lucidprefs/LevelMeter.qml"
+    source_sha256: "5c7406a6d58a0fc3046066c94adaf75747c0f8eedcde9568198240ae2e4a9707"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["node", "running", "level", "held", "double"]
+    qml_signals: []
+    qml_methods: ["dbFraction"]

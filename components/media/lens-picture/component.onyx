@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Picture":
+    source: "lucidlens/Picture.qml"
+    source_sha256: "db352728a0f7e47bcd3119eb49ae1a94d98416bc2034c927d63d854b13d3d706"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["url", "animated", "vector", "full", "size", "edits", "showFrame", "original", "draft", "playing", "overlayKey", "overlayProps", "variant", "exposure", "contrast", "highlights", "shadows", "saturation", "vibrance", "warmth", "tint", "fade", "mono", "amount"]
+    qml_signals: []
+    qml_methods: ["adj", "loadOverlay"]

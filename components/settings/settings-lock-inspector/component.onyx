@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockInspector":
+    source: "lucidprefs/LockInspector.qml"
+    source_sha256: "469cdc6792b71ffa51eaf3b52b60ada6548159373af29bf697f18231a542ded1"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["editor", "optList", "icon", "shape"]
+    qml_signals: []
+    qml_methods: ["slotName", "onStringsChanged"]

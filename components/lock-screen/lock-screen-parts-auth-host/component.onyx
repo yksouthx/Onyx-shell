@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/AuthHost":
+    source: "lucidlock/parts/AuthHost.qml"
+    source_sha256: "084a3bbb3f0cc260d1b0fd0ae934ab3c0ecf3f0d77e618678cd4cb71bc80ce81"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "authStyle", "collapse", "quiet", "dimK", "settle"]
+    qml_signals: []
+    qml_methods: ["dp", "focusInput", "discard"]

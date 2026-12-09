@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/Main":
+    source: "support/sddm/lucid/Main.qml"
+    source_sha256: "ac55bb41f89b8894cedee942c3530ecccb8bd523a199d31975c939524f0852ec"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["t", "out", "focusK", "paperLayers", "paperLive"]
+    qml_signals: []
+    qml_methods: ["ease", "rv", "onPhaseChanged", "syncUsers", "syncSessions", "showPaper", "retirePaper", "onBackgroundChanged", "onBackgroundVideoChanged"]

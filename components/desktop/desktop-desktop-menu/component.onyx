@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/DesktopMenu":
+    source: "luciddesktop/DesktopMenu.qml"
+    source_sha256: "3dec1e0e2dc5ad7b43cf647b6db766df5b73e8227c250b483cad0362867df189"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["open", "originX", "originY", "fieldW", "fieldH", "monitor", "icons", "custom", "levels", "lit", "focusLevel", "cardItems", "level", "row", "pick", "want", "slide", "lastRow", "on", "cx", "cy"]
+    qml_signals: ["chosen"]
+    qml_methods: ["rowsAt", "openAt", "setLit", "openSub", "closeAfter", "usable", "step", "activate", "choose", "chooseLater", "key", "cardRect", "cardRadius", "rowY", "measure", "onLevelsChanged", "heightOf"]

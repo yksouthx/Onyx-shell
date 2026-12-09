@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Tabs":
+    source: "lucidui/Tabs.qml"
+    source_sha256: "1b22cef9cdc426052b70079afc21182a12eeaa0e9e85a556631dd3a5bff1ccc1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["options", "current", "secondary", "inline"]
+    qml_signals: ["picked"]
+    qml_methods: []

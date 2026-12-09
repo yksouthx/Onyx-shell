@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WeatherIcon":
+    source: "lucidwidgets/WeatherIcon.qml"
+    source_sha256: "ab01835994123317bc0b490c2a9164897bf0c9d4b4c5e92612de4373e1b388c5"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["kind", "size", "tint", "cloudColor", "animate", "shown", "clock"]
+    qml_signals: []
+    qml_methods: ["wave", "turn", "fall", "offsetX", "offsetY", "angle", "swell", "ink"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/HyprRow":
+    source: "lucidprefs/HyprRow.qml"
+    source_sha256: "2313484bcbc8994759548ca4d9a155e52d37e226e2191d6620cb21c7c6198411"
+    native_type: "SettingRow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["option", "extraKeys", "available", "unavailableReason"]
+    qml_signals: []
+    qml_methods: []

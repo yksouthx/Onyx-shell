@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Filmstrip":
+    source: "lucidlens/Filmstrip.qml"
+    source_sha256: "efd33bdb33bffddfb9538ff9ce483125956204e750d1f650e9399c7a125c452b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["point", "path"]
+    qml_signals: []
+    qml_methods: ["follow", "onIndexChanged", "onItemsChanged", "dragOut"]

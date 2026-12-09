@@ -1,0 +1,11 @@
+import onyx-components
+
+component "session/Session":
+    source: "lucidsession/Session.qml"
+    source_sha256: "7837691c4a6956d90e8dd9b8964352a3429cb64037785247d83fbf12d40083e4"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["open", "onScreen", "armed", "focusIndex", "armLeft", "reveal", "pending"]
+    qml_signals: []
+    qml_methods: ["show", "hide", "press", "toggle", "open", "close"]

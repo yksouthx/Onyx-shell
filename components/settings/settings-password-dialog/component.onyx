@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PasswordDialog":
+    source: "lucidprefs/PasswordDialog.qml"
+    source_sha256: "665391a6667e5d3df8c96111eda0c9e55d7f4bffabfe4e515962dc25aec2f741"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "headline", "body", "hint", "askHint", "uid", "pw", "confirm"]
+    qml_signals: ["submitted"]
+    qml_methods: ["open", "dismiss", "submit"]

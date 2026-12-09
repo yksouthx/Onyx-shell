@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/ListItem":
+    source: "lucidui/ListItem.qml"
+    source_sha256: "d8dc4aa805b1a8f0a1cbb96ff026fdcde812e661d5f8d60f750243e3e5838edb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["headline", "supporting", "overline", "icon", "iconFill", "iconColor", "containerColor", "first", "last", "clickable", "selected", "disabled", "supportingLines", "outerRadius", "innerRadius", "alias"]
+    qml_signals: ["clicked"]
+    qml_methods: []

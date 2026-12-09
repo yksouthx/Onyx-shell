@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockStyleRound":
+    source: "lucidprefs/LockStyleRound.qml"
+    source_sha256: "5f218eb87c532cee4209c3da8d4c80030c8df9ea03d3f4b7c196f831a1f9211c"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "on", "size"]
+    qml_signals: ["clicked"]
+    qml_methods: []

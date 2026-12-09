@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/TrayRow":
+    source: "lucidbar/TrayRow.qml"
+    source_sha256: "b1bc7cee637442a4e96334d9f9b823ddc471c10752bd5bcbddebadc63ae8ccc0"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tray", "keptName", "keptDetail", "reveal", "born", "gone", "flipArmed", "flipFrom"]
+    qml_signals: []
+    qml_methods: ["corner"]

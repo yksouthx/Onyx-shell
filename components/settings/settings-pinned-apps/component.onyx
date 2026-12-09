@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PinnedApps":
+    source: "lucidprefs/PinnedApps.qml"
+    source_sha256: "9732e731f91952a6aaca136b04988d73aa4485a3e66e6996648df2d99ddfff75"
+    native_type: "FileView"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["apps"]
+    qml_signals: []
+    qml_methods: []

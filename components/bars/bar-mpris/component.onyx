@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Mpris":
+    source: "lucidbar/Mpris.qml"
+    source_sha256: "1db2525b1724eb46bdf4babd8b85f4c0009cf39e5dc1dfa1820dedbd4ca5176d"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["page", "pinnedName", "localArt", "file", "superseded", "livePosSec", "posWanted", "posBase", "double", "jumpDuration", "snapNext", "showRemaining", "volumeFlash", "unmuteVolume", "bars", "shazamState", "shazamResult", "shazamLocalArt", "historyArt", "shazamError", "listenElapsed", "micLevel", "micHeard", "micPhase", "listenSource", "monitorDevice", "micDevice", "pageSwitching", "items", "hovering", "dragging", "dragProgress", "animatedProgress", "handleHeight", "amplitude", "turn", "entryT", "glyph", "source", "shapeRadius", "fallbackGlyph", "decode", "content", "textColor", "bold", "weight", "pixelSize", "scrolling", "currentX"]
+    qml_signals: ["activated"]
+    qml_methods: ["fetchCover", "shazamKey", "fetchHistoryArt", "fmt", "agoText", "volumeGlyphFor", "barLevel", "bandLevel", "openPanel", "setPage", "togglePlay", "skip", "seekTo", "nudgeVolume", "toggleMute", "raisePlayer", "cyclePlayer", "cycleLoop", "openUrl", "copyText", "searchOnline", "metaValue", "providerUri", "handleShazamLine", "handleShazamStderr", "micBar", "startListening", "stopListening", "cancelListening", "rememberMatch", "clearHistory", "onTrackChanged", "smoothstep", "envelope", "roundedBar", "onAccentChanged", "onBgHighChanged", "snapToLine", "onActiveChanged", "updateScroll"]

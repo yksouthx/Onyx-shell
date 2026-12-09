@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/BluetoothPanel":
+    source: "lucidbar/BluetoothPanel.qml"
+    source_sha256: "f452e29a242ce867f7846138e5dfe5c482df2848d4d26af707860ab8e944d3fa"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "expandedKey", "ownScan", "dotCount", "actionFailed", "wasBusy", "renaming", "renameText"]
+    qml_signals: ["closeRequested"]
+    qml_methods: ["getBatteryText", "isMacLike", "deviceIconKind", "computeGroups", "onStateChanged", "onPairingChanged", "onRenamingChanged"]

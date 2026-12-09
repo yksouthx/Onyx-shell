@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/MonitorMap":
+    source: "lucidprefs/MonitorMap.qml"
+    source_sha256: "0c4b2159bed8b747872c4b3cae597eb67c4cc17e28c90d8cfa2977bbf7799c00"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["held", "dragging", "byKeys", "point", "canLand", "Item", "selected", "hovered", "pressX", "pressY"]
+    qml_signals: ["picked", "opened"]
+    qml_methods: ["rectOf", "takeKeys", "giveKeysBack", "begin", "follow", "nudge", "finish", "commit"]

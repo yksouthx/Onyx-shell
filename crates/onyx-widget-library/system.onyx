@@ -1,0 +1,16 @@
+import onyx-widgets
+
+widget "system":
+    manifest: (
+        name: "System",
+        version: "1.0",
+        description: "Real CPU and memory usage",
+        refresh_ms: 2000,
+        dimensions: (
+            min_width: 160,
+            min_height: 64,
+            max_width: 1024,
+            max_height: 768
+        ),
+        permissions: ["host.system.read"]
+    )

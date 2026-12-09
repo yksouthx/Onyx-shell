@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AudioDeviceRow":
+    source: "lucidprefs/AudioDeviceRow.qml"
+    source_sha256: "9b231cd94ec025a1201f87c94590a07c5875b5566cb1b5eb14ab75862e59366f"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["expanded"]
+    qml_signals: ["expandRequested"]
+    qml_methods: []

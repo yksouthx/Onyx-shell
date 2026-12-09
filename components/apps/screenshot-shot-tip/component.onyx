@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotTip":
+    source: "lucidshot/ShotTip.qml"
+    source_sha256: "241e11ed8db078ec0a04df19b81d8335ca80d35e406cfd8ad6f1d328407ffdd5"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "hovered", "above", "ready"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/ModuleSheetTop":
+    source: "lucidedit/ModuleSheetTop.qml"
+    source_sha256: "930237dac79d1d64e2205b79ed3031a9e789047cfc42183a78ad7658dc5c9545"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleId"]
+    qml_signals: []
+    qml_methods: ["nameOf"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcStandingSlider":
+    source: "lucidcc/CcStandingSlider.qml"
+    source_sha256: "9a17751d295988aea68d6483df6479240fec71158405dedf1f4294e882cb63d0"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "value", "muted", "iconClickable", "footIcon", "easeValue", "look"]
+    qml_signals: ["moved", "iconClicked", "footClicked"]
+    qml_methods: []

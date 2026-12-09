@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetGallery":
+    source: "lucidlock/parts/PresetGallery.qml"
+    source_sha256: "3df12f804a8627976ed60476c9605feeab342950b51be8e165c38315925387e1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: ["dp"]

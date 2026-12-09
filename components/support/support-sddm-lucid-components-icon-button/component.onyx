@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/IconButton":
+    source: "support/sddm/lucid/components/IconButton.qml"
+    source_sha256: "525c622a5684d4fa9ee6352845ff9c3e618b216af3e6e10a1ad77c615587e7a7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["glyph", "diameter", "glyphSize", "glyphColor", "baseColor", "hoverColor"]
+    qml_signals: ["clicked"]
+    qml_methods: []

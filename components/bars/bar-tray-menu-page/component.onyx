@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/TrayMenuPage":
+    source: "lucidbar/TrayMenuPage.qml"
+    source_sha256: "ebb0473845762ace6399ca303e42ee8e0106b2496b2fc0441e733b2514d2fe46"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["menu", "wantWidth"]
+    qml_signals: []
+    qml_methods: ["measure"]

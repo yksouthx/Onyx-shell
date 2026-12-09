@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DockPage":
+    source: "lucidprefs/DockPage.qml"
+    source_sha256: "eac932046292fd605406e26d4a5931b1e33937e447409353a24aa6b7680cea6f"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["inSheet"]
+    qml_signals: []
+    qml_methods: []

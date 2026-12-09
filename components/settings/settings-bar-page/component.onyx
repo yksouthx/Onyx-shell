@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BarPage":
+    source: "lucidprefs/BarPage.qml"
+    source_sha256: "40a00f709c750ba38fae679d28da27784d97a3d87656742be4830e2906571e1a"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["inSheet"]
+    qml_signals: []
+    qml_methods: []

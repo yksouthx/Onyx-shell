@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/StateLayer":
+    source: "lucidui/StateLayer.qml"
+    source_sha256: "7ab280fa3a90e922f31b5fd61fe999bb79aa80b498ee1edaa8483fc8715ebf37"
+    native_type: "MouseArea"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["radius", "tint", "ripple", "disabled", "hoverOpacity", "pressOpacity", "cx", "cy", "grow", "fade"]
+    qml_signals: []
+    qml_methods: ["restart"]

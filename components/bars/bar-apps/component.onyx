@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Apps":
+    source: "lucidbar/Apps.qml"
+    source_sha256: "0f99b6561764adba34a4bf38d028b2ae65393e5b206073468483b762f925b8da"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dockMod", "chosen", "overflowOpen", "cellsReady", "dragApp", "settling", "Item", "dragDx", "dragDy", "cycleApp", "cycleAt", "cycleTarget", "tipShown", "tipAbove", "address", "label", "danger", "launching", "born", "pulse", "pressX", "pressY", "dragged"]
+    qml_signals: ["clicked"]
+    qml_methods: ["shiftOf", "pinIndex", "drop", "cycle", "onActiveToplevelChanged", "workspaceLabel", "iconOf", "classOf", "addressOf", "windowsOf", "closeAll", "launch", "focusNow", "activate", "openFor", "openOverflow", "choose", "pick", "hover", "launchNow"]

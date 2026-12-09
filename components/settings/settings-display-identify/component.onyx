@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DisplayIdentify":
+    source: "lucidprefs/DisplayIdentify.qml"
+    source_sha256: "b7c3a9030dea0bb8bc355dd1cdf0560307457b5a793dd94998533613646646f1"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "live", "up"]
+    qml_signals: []
+    qml_methods: ["onIdentifyRequested", "onPointedAtChanged"]

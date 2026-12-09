@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/MonthGrid":
+    source: "lucidclock/MonthGrid.qml"
+    source_sha256: "e72b019c6c433ddc3c24c5d16f7ce995378976ba7d675be7350a4965d9fe4405"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["year", "monthIndex", "selected", "today", "mondayFirst", "marked", "rev", "cell", "slideX", "acc"]
+    qml_signals: ["picked"]
+    qml_methods: ["page", "show", "goToday"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcNetwork":
+    source: "lucidcc/CcNetwork.qml"
+    source_sha256: "42d2f4faadd57b405e144af481dccf70d9783bfe42cc17ad0b6acd640277e741"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["look", "live"]
+    qml_signals: ["opened"]
+    qml_methods: ["scaled"]

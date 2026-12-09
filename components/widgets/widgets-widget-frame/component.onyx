@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetFrame":
+    source: "lucidwidgets/WidgetFrame.qml"
+    source_sha256: "b73a8255c2d1660529c9d90f4111d9bb4db513b2dfb6d184e46351ce467f95e0"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "dragging", "resizing", "hovered", "menuOpen", "menuAtX", "menuAtY", "dragX", "dragY", "grabX", "grabY", "guideX", "guideY", "crew", "homeX", "homeY", "gripH", "gripV", "pressBX", "pressBY", "startX", "startY", "startW", "startH", "resX", "resY", "resW", "resH", "appeared", "tucked", "pressX", "pressY", "moved"]
+    qml_signals: []
+    qml_methods: ["opt", "setOpt", "setOpts", "clampX", "clampY", "siblings", "snapTo", "wobble", "beginDrag", "moveDrag", "endDrag", "beginResize", "moveResize", "endResize", "fillWidth", "toggleMenu", "onMenuUidChanged"]

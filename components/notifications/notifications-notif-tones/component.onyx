@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifTones":
+    source: "lucidnotif/NotifTones.qml"
+    source_sha256: "439c2ace2fc0c1bda306ca60a84fac102a6c36d35182b0d7052767b42c94a10e"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["fresh", "critical", "tonalSurface", "base"]
+    qml_signals: []
+    qml_methods: []

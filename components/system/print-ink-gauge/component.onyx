@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/InkGauge":
+    source: "lucidprint/InkGauge.qml"
+    source_sha256: "02958dd21043f7a0596db73de975fdb3dfc5ca342788cdad5f95547b22d02ad1"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotStage":
+    source: "lucidshot/ShotStage.qml"
+    source_sha256: "cf9c8d7ad512526cee2245c3d77b50c8c59c05b0f7ce050709834c130f509eb8"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["engine", "cards", "pins", "screenName", "screenX", "screenY", "url", "basePath", "size", "editing", "windows", "rounding", "mode", "target", "phase", "selX", "selY", "selW", "selH", "selKind", "selWindow", "selRound", "hoverWin", "px", "py", "pointerIn", "spaceHeld", "busy", "markup", "timer", "countdown", "mic", "system", "format", "palette", "tool", "inkIndex", "sizeIndex", "sample", "ticks", "job", "flyX", "flyY", "flyW", "flyH", "flyR", "readFrom", "readId", "hintFresh", "leaving", "sized", "anchorX", "anchorY", "lastX", "lastY", "moving", "grabDX", "grabDY", "edge", "edgeFrom", "loaded", "fx", "fy", "hx", "hy", "hw", "hh", "lift", "toCard", "tx", "ty", "tw", "th", "tr"]
+    qml_signals: ["closeRequested", "finished", "notify", "swatch", "settingsRequested"]
+    qml_methods: ["reset", "markSized", "leave", "park", "clearSel", "setSel", "setMode", "setTarget", "cycleTimer", "openSettings", "close", "back", "roundOf", "windowAt", "inside", "snap", "pointerPress", "pointerMove", "dragTo", "pointerRelease", "startMove", "takeWindow", "takeScreen", "commit", "fabAction", "reshapeStart", "reshapeMove", "reshapeEnd", "nudge", "leaveMarkup", "undo", "redo", "finishMarkup", "readSelection", "textDone", "record", "startTimer", "cancelTimer", "fireTimer", "liveShot", "formatColour", "pick", "copyColour", "copyPalette", "ownerFor", "cutOut", "grabCut", "launch", "key", "onTextRead", "onReady", "onFailed", "prime", "request"]

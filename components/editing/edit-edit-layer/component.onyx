@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/EditLayer":
+    source: "lucidedit/EditLayer.qml"
+    source_sha256: "a737064d7de7509665c52d62a69561bf609e6746d25cbe1a3338458f7997fa92"
+    native_type: "Variants"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["register"]

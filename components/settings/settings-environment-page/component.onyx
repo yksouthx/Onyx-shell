@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/EnvironmentPage":
+    source: "lucidprefs/EnvironmentPage.qml"
+    source_sha256: "feb7c17a0b9daf92a9f70eb9f82c1f7c1b22f31f01e1eaa0deab675fbc6824b8"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["orUnset"]

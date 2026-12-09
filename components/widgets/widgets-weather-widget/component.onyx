@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WeatherWidget":
+    source: "lucidwidgets/WeatherWidget.qml"
+    source_sha256: "5275397662ae7675f653220cd45937a8daad9bc9b96f2f1510ec0daa9b25853c"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["t", "dayName", "hourName", "yAt"]

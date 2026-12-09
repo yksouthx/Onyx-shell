@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BarPreview":
+    source: "lucidprefs/BarPreview.qml"
+    source_sha256: "a259016f28b635b4e45e88ef8937daf5a61833dd6a84c164cbbe2094f938a40a"
+    native_type: "PreviewFrame"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["demoKey"]
+    qml_signals: []
+    qml_methods: ["demo", "onBarPopupModeChanged", "onBarPopupNotchedChanged", "onBarPopupGapChanged", "onBarAutoHideChanged"]

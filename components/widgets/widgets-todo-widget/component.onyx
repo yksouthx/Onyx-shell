@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/TodoWidget":
+    source: "lucidwidgets/TodoWidget.qml"
+    source_sha256: "3566fea05e0d2f604b2a0d848deea08372ac7c54c71e8d507751eb5bbd1b51b0"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["on"]
+    qml_signals: ["toggled"]
+    qml_methods: ["write", "addItem", "toggleAt", "removeAt", "later", "clearDone"]

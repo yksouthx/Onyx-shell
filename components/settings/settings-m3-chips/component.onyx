@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3Chips":
+    source: "lucidprefs/M3Chips.qml"
+    source_sha256: "f83d04fe1b134e4d84e4361af23a5997b133790e1e071c746ca6f19ecc6f3fcd"
+    native_type: "Flow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["options", "current", "multi", "selectedKeys", "enabled", "interactive"]
+    qml_signals: ["chosen"]
+    qml_methods: []

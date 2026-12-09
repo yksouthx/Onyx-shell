@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/LauncherList":
+    source: "luciddocks/LauncherList.qml"
+    source_sha256: "b4c910c54239e9ea17265077df10d4b1a94f4b35954df3c8fd4db65501a45681"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["model", "currentIndex", "query", "emptyLabel", "emptyHint", "showPrefixes", "stableHeight", "swapping", "slot", "slotHeight"]
+    qml_signals: ["activated", "deleteRequested", "hideRequested", "prefixChosen"]
+    qml_methods: ["ts", "mix", "rowAt", "rowHeight", "actionFor", "rowY", "isSelectable", "step", "firstSelectable", "resetSelection", "ensureSelectable", "clampScroll", "scrollToCurrent", "activateCurrent", "highlight", "askThumb"]

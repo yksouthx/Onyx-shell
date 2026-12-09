@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/ConfirmDialog":
+    source: "lucidprefs/ConfirmDialog.qml"
+    source_sha256: "b9092cf5ed678b7c96aecabc91b32afabfb8e721e6295f0abbcf102205ca660c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "title", "body", "action", "confirmLabel"]
+    qml_signals: ["confirmed"]
+    qml_methods: ["ask", "dismiss", "confirm"]

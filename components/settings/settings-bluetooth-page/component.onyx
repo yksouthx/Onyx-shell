@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BluetoothPage":
+    source: "lucidprefs/BluetoothPage.qml"
+    source_sha256: "291270b9c9a33726ec24841348108e2e7c58dc53bab23a49a2a4df48c47262c7"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["filter", "expandedBt", "agoTick", "ownScan", "n"]
+    qml_signals: []
+    qml_methods: ["ago"]

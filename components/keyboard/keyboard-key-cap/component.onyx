@@ -1,0 +1,11 @@
+import onyx-components
+
+component "keyboard/KeyCap":
+    source: "lucidkeys/KeyCap.qml"
+    source_sha256: "c7db1eb99351f37099546d63e83c86a3b41bf7a3cfecc695547855bdf5acc42d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["entry", "unit", "gap", "shifted", "level3", "modState", "pressedDown"]
+    qml_signals: ["fired"]
+    qml_methods: []

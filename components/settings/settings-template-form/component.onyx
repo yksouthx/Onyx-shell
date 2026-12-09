@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/TemplateForm":
+    source: "lucidprefs/TemplateForm.qml"
+    source_sha256: "58c026136893b1ba65671544fc7c6dc8103338f46811788c15f4d192c78e59a6"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "input", "output", "hook", "phase", "message", "preview"]
+    qml_signals: []
+    qml_methods: ["tryIt", "addIt"]

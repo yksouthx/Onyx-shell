@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/ThemeColourPicker":
+    source: "lucidprefs/ThemeColourPicker.qml"
+    source_sha256: "30c441220577705e5279818db50b3ee85140b106e6b705a6e8dacf88652b22a7"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["colour", "inUse", "invalid"]
+    qml_signals: ["picked", "useIt"]
+    qml_methods: ["accept", "choose"]

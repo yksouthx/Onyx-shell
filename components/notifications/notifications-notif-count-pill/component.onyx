@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifCountPill":
+    source: "lucidnotif/NotifCountPill.qml"
+    source_sha256: "12b45a47b34741b146ac58461491cc4a415c8bbf43310c1b827abb3ac5c01bde"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["count", "open", "NotifTones"]
+    qml_signals: ["clicked"]
+    qml_methods: []

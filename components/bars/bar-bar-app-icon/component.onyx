@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/BarAppIcon":
+    source: "lucidbar/BarAppIcon.qml"
+    source_sha256: "56a9d395d441eaed9670d847d6af570e21445aaac3f09fef1069abb8666c46d0"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "source", "size", "hovered"]
+    qml_signals: []
+    qml_methods: []

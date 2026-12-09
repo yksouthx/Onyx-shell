@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/MenuBlur":
+    source: "luciddesktop/MenuBlur.qml"
+    source_sha256: "46eb20d62735cf0ae668920b72322366db85c7ce662ea70d15d0e2a9430e23e9"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "level"]
+    qml_signals: []
+    qml_methods: []

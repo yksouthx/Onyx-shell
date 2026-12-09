@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/DrawPad":
+    source: "lucidlens/DrawPad.qml"
+    source_sha256: "d7ab60f49f85c33e03d2de1fca132500b499b1d23454ebee90b1591503445c6a"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "typing", "point", "_start", "_panning", "_panX", "_panY"]
+    qml_signals: []
+    qml_methods: ["toPic", "snapAngle", "box", "commit", "press", "move", "release", "startText", "finishText", "cancelText", "near", "hit", "erase"]

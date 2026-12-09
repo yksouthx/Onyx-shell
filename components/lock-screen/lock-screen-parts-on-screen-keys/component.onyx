@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/OnScreenKeys":
+    source: "lucidlock/parts/OnScreenKeys.qml"
+    source_sha256: "7367a34985c4c9f8968bfebcb83f4d3e06e0f251a1d4431e5ad317b38c1a4012"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "lock", "stage", "open", "rendered", "keyLayer", "shiftState", "ctrlState", "altState", "superState", "keySize", "liveX", "liveY", "autoX", "autoY", "k", "dragging", "grabX", "grabY"]
+    qml_signals: ["closeRequested", "focusWanted", "named"]
+    qml_methods: ["dp", "ms", "clampX", "clampY", "moveTo", "engage", "modState", "cycleMod", "consumeOneShots", "clearMods", "setLayer", "resize", "writable", "target", "erase", "step", "edit", "chord", "fire", "place", "ch", "nk", "mod"]

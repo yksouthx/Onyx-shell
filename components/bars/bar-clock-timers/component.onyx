@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ClockTimers":
+    source: "lucidbar/ClockTimers.qml"
+    source_sha256: "24dcdb4161dd3eb9e048d5bafb7b7c2e2eb1d36edfbc5597560c0b674f5456cc"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "focusId", "setup", "label", "value", "from", "to", "step", "zeroText", "tuning"]
+    qml_signals: ["moved"]
+    qml_methods: ["spanText", "nudgeSetup", "start", "nudge"]

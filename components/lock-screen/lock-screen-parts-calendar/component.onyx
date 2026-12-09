@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Calendar":
+    source: "lucidlock/parts/Calendar.qml"
+    source_sha256: "02fd4b72e237e6ba0553f210fb7bfd279d427f3dad92a2adb2576ac8bfc27038"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["upper"]

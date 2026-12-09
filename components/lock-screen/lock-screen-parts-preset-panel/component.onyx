@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetPanel":
+    source: "lucidlock/parts/PresetPanel.qml"
+    source_sha256: "8316440a82c9ca910c41964423b5c5912535f4a30265da6c95798fd3372d22d5"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "enter"]
+    qml_signals: []
+    qml_methods: ["dp"]

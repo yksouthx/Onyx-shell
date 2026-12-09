@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockIconButton":
+    source: "lucidlock/LockIconButton.qml"
+    source_sha256: "086b2511c520027e94abc49836a8c9c56c0f8b2cdff62880d2cf6b1fafa4797e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["glyph", "diameter", "glyphSize", "glyphColor", "baseColor", "hoverColor", "actionable", "tooltip"]
+    qml_signals: ["clicked"]
+    qml_methods: []

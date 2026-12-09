@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Greeting":
+    source: "lucidlock/parts/Greeting.qml"
+    source_sha256: "bb3ac6fd6dace02924dc22267fd439613dfd0b119e39245d0dcc55463d11eca9"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

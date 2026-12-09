@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DesktopBackdrop":
+    source: "lucidprefs/DesktopBackdrop.qml"
+    source_sha256: "bf310d0013d254129978197f7eea46112eeda4e2516d92a453a346ff11faf0b5"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["wallpaper", "_applied"]
+    qml_signals: []
+    qml_methods: []

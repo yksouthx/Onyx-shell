@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DesktopKeyRow":
+    source: "lucidprefs/DesktopKeyRow.qml"
+    source_sha256: "1162b19035ccd0da705814c004d1b9fa27f58a2071b1dd35678875f70420ff8f"
+    native_type: "SettingRow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["recordingId", "awaitingRelease"]
+    qml_signals: ["startRecording", "stopRecording"]
+    qml_methods: ["finish"]

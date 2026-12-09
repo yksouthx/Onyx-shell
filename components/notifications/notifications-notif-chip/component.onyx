@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifChip":
+    source: "lucidnotif/NotifChip.qml"
+    source_sha256: "e9b85402a84322449bfa7c36a3621cf4979e4d5e5c1d80e85b685f55d3712b87"
+    native_type: "NotifPillButton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["NotifTones"]
+    qml_signals: []
+    qml_methods: []

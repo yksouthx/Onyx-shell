@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/RecordPill":
+    source: "lucidshot/RecordPill.qml"
+    source_sha256: "deb218cc1c139360861163c41904ace04289c8ac8c790720583c6006055f651e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tipAbove"]
+    qml_signals: []
+    qml_methods: ["kick"]

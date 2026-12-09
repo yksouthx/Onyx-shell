@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Power":
+    source: "Power.qml"
+    source_sha256: "6a475e96e77270ba17bd78b4a3e684d95773466e49a24dfc07e2f3b1e220c7b7"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["run", "name", "description", "symbol", "degradationText", "set", "cycle"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/IconBoard":
+    source: "luciddesktop/IconBoard.qml"
+    source_sha256: "a4869d35f4e6ff11fefe781bcd6a6ad46f2e661fa55abcb2c019b630eea6629c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["key", "keep"]
+    qml_signals: []
+    qml_methods: ["step", "first", "last", "syncTiles", "dispose", "handleKey", "onItemsChanged", "show", "onHoverKeyChanged", "onLookKeyChanged", "onClosed", "onInfoKeyChanged"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifProgress":
+    source: "lucidnotif/NotifProgress.qml"
+    source_sha256: "5146de59c9ceb371b8e257879b6a0bbe09ddefce7590f5c4b762bccf557950ff"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "color", "trackColor"]
+    qml_signals: []
+    qml_methods: []

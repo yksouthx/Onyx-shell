@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/StartButton":
+    source: "lucidbar/StartButton.qml"
+    source_sha256: "b3407e7615ed3d8130e8e40d6485012d2b13a781b6f5e73693e4b178d78ce2c3"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dockMod", "osReleaseText"]
+    qml_signals: []
+    qml_methods: []

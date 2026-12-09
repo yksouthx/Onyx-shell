@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/DeskDialog":
+    source: "luciddesktop/DeskDialog.qml"
+    source_sha256: "61d2479e1ffb29d7ca7e6e4b7975eb159dd8aebeac0ae7c934c57a6014f11de8"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "up"]
+    qml_signals: []
+    qml_methods: []

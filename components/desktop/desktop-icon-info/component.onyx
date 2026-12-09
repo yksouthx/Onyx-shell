@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/IconInfo":
+    source: "luciddesktop/IconInfo.qml"
+    source_sha256: "c3105f95fbd180f00d794bf47691787652116587aa6fc5fda5d8cb166b85742f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "t"]
+    qml_signals: ["closed"]
+    qml_methods: ["lerp", "take"]

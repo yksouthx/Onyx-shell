@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DockSketch":
+    source: "lucidprefs/DockSketch.qml"
+    source_sha256: "19fd5322515d3316418089f331fd6083b1a746d67668bafa88f9f00cf68264a1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["fit", "detail", "apps", "away", "demoHover"]
+    qml_signals: []
+    qml_methods: ["boostAt"]

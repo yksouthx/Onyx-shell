@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/RemindersPage":
+    source: "lucidclock/RemindersPage.qml"
+    source_sha256: "7f9b14dd410e7c2f0f4c1a858605bf5ca58c511f2ce3335a0ab29eb17a3c5e89"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "win", "shown", "nowMs", "selected"]
+    qml_signals: []
+    qml_methods: ["primaryAction", "handleKey", "pickDay", "remove", "dayTitle"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ClockLink":
+    source: "ClockLink.qml"
+    source_sha256: "8d4bfab00b091233fb35ebfae08511f42ff739684fc27bd3ed352260765bfb6a"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["peers", "rev", "queued"]
+    qml_signals: []
+    qml_methods: ["queue", "line", "snapshot", "send", "pushAll", "join", "leave", "handle", "run"]

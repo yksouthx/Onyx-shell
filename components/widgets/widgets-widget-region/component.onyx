@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetRegion":
+    source: "lucidwidgets/WidgetRegion.qml"
+    source_sha256: "0fd2bf1f9a20a1254e6f39257b7afe32b51ecd3ed0d0ca1dea1b51a36d302e15"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["frame", "panel", "blur", "part"]
+    qml_signals: []
+    qml_methods: ["lo", "hi"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "aod/AodMedia":
+    source: "lucidaod/AodMedia.qml"
+    source_sha256: "6e24b3ad0d7c38e42012eef0eeb44785eae584bcbc288ea88e5a9141785853d7"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tokens"]
+    qml_signals: []
+    qml_methods: []

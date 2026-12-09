@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/FetchWidget":
+    source: "lucidwidgets/FetchWidget.qml"
+    source_sha256: "c524e57e78af4c2f2b8c502e8c4af3a4861d3c321a089607c077d6290ccbcb44"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["add"]

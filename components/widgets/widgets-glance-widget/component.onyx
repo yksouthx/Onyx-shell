@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/GlanceWidget":
+    source: "lucidwidgets/GlanceWidget.qml"
+    source_sha256: "7b81bb5480eb51c5ac6ce9cb71c58809050b1963096f0ed2e9840f65f81c36bf"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["date"]
+    qml_signals: []
+    qml_methods: ["clock"]

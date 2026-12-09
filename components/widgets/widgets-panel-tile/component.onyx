@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/PanelTile":
+    source: "lucidwidgets/PanelTile.qml"
+    source_sha256: "3382dee3d5bf5399dd4b3a9a7d994fb5e77d1355dfe616ec9ec76f6d1697db35"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "wtype", "variant", "pressX", "pressY", "carrying"]
+    qml_signals: []
+    qml_methods: ["previewRect"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AvatarPicker":
+    source: "lucidprefs/AvatarPicker.qml"
+    source_sha256: "f541b8bc47a316ddf64bd3c3b58d742b47d6c695f87f32f8fa4ea811256a33de"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "user"]
+    qml_signals: ["chosen"]
+    qml_methods: ["open", "dismiss", "pick"]

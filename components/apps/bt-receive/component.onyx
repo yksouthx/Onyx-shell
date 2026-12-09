@@ -1,0 +1,11 @@
+import onyx-components
+
+component "BtReceive":
+    source: "BtReceive.qml"
+    source_sha256: "0b3ba2548ae57f466bd7ed23199f6b0ae0eac529f035229bb5081a46111b65de"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["status", "detail", "defaultFolder", "recent", "restarts"]
+    qml_signals: []
+    qml_methods: ["pretty", "send", "sendConfig", "openFile", "showInFolder", "openFolder", "forget", "onBtReceiveFolderChanged", "onBtReceiveAutoPairedChanged"]

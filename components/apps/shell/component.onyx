@@ -1,0 +1,11 @@
+import onyx-components
+
+component "shell":
+    source: "shell.qml"
+    source_sha256: "ca926512d2db429833771803583f469b8fe25ecacadf85adf7a1105f18e51155"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["laidOut", "editT", "dragKey", "dragShift", "dragLift", "dragGroups", "dragHeld", "wsCollapse", "shuffling", "slidingAway", "heldByPointer", "exclusionTick", "barUp", "barIn", "rowY"]
+    qml_signals: []
+    qml_methods: ["announceShot", "mainBar", "open", "app", "toggle", "close", "identify", "lyrics", "playPause", "next", "previous", "on", "off", "isEnabled", "xOf", "liftOf", "editModule", "onModuleOpenRequested", "placeGroup", "joinedAfter", "joinedLeftOf", "joinedRightOf", "surfaceSpan", "underAt", "onBarAutoHideChanged", "notchFlareOf", "notchDepthOf", "panelFlareSize", "planHangs", "zoneKeys", "realWidthOf", "widthOf", "widthsOf", "placesOf", "alignFor", "placeFor", "alignOf", "onBarEnabledChanged", "shutPanels", "capped", "overlapped", "covers", "adjacent", "onExpandedChanged", "onMenuOpenChanged", "onSaved", "onFailed", "onSettingsRequested", "onKeyboardRequested", "onDesktopActionRequested"]

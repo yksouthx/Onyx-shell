@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/ScanPage":
+    source: "lucidprint/ScanPage.qml"
+    source_sha256: "6a44d35fd6365493f1c2fe8109505f4b84edce2bf02b326448e6982636574a53"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "scanners", "trouble", "which", "mode", "resolution", "size", "format", "scanning", "progress", "pages", "showing", "cropping", "cx", "cy", "cw", "ch", "ox", "oy"]
+    qml_signals: []
+    qml_methods: ["look", "scan", "move", "startCrop", "applyCrop", "drop", "save", "onScanProgress"]

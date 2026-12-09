@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/PreviewPane":
+    source: "lucidlumen/PreviewPane.qml"
+    source_sha256: "43f9ee53dee4a39c513000a2c80c0c891fe8d5f69a600888e0b84339c822c5fe"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["info", "pages", "duration", "playing", "started"]
+    qml_signals: []
+    qml_methods: ["when", "rows", "onSubjectChanged"]

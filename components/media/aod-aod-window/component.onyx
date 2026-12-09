@@ -1,0 +1,11 @@
+import onyx-components
+
+component "aod/AodWindow":
+    source: "lucidaod/AodWindow.qml"
+    source_sha256: "d390413075b5b1994f5aad5bd2e3276c2c1b1c5c95504df20187bda5dcfdc937"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

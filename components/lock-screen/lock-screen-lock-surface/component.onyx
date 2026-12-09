@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockSurface":
+    source: "lucidlock/LockSurface.qml"
+    source_sha256: "250251e08375d1da0ebf94d1ca9e4f103cb0e31931cfb11aecf851ee24f86827"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["primary", "capture", "size", "preview", "previewFocus", "greeterLook", "editing", "selected", "chromeScale", "layoutOverride", "alias", "t", "u", "focusK", "waitingForFrame"]
+    qml_signals: ["picked", "slotPicked", "dropped", "dragMoved"]
+    qml_methods: ["ease", "clamp01", "smooth", "bez", "rv", "focusInput", "replay", "onLeavingChanged", "arrive", "onFrameSwapped"]

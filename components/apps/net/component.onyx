@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Net":
+    source: "Net.qml"
+    source_sha256: "794a66d7e02d9285720183f2791e3a98811f98120e42bcf226488e89ade3ea2f"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["connectivity", "devices", "connections", "detail", "detailUuid", "lastError", "busy", "shared", "sharedSsid"]
+    qml_signals: []
+    qml_methods: ["deviceInfo", "securityLabel", "isSecured", "strengthPct", "strengthLabel", "forgetSsid", "hotspotFromToken", "refresh", "loadDetail", "run", "up", "down", "forget", "setAutoconnect", "setMetered", "setPriority", "setDhcp", "setManual", "setDns", "connectHidden", "startHotspot", "loadShare", "clearShare", "copyShared", "status", "list", "rescan"]

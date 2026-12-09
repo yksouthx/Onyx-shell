@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/GlassPage":
+    source: "lucidprefs/GlassPage.qml"
+    source_sha256: "5a87bffaf7064867ccaef5d271ab4a1b82eb213e9cd85a3ab4d3c355dfe527c2"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["pct"]

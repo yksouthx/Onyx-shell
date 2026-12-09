@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/EditToolbar":
+    source: "lucidedit/EditToolbar.qml"
+    source_sha256: "b8035a8dcb7165fe09c0c7a47d9eace6b16b893b9a0d28f42bf1bbdcd85d3987"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hosted", "screenName", "reveal"]
+    qml_signals: []
+    qml_methods: []

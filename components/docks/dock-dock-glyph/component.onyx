@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockGlyph":
+    source: "luciddocks/DockGlyph.qml"
+    source_sha256: "0cc65484f4cdc89aea73ae870b623d9f1e172d0b971ad60776644ff328898b0e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pathData", "glyphColor", "fill", "animateColor"]
+    qml_signals: []
+    qml_methods: []

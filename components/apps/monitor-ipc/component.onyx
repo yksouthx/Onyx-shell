@@ -1,0 +1,11 @@
+import onyx-components
+
+component "MonitorIpc":
+    source: "MonitorIpc.qml"
+    source_sha256: "a47c3ca5448ad20e80f74c4dc61a3f566d006f2d5a54b73aa095670b27c0f9b4"
+    native_type: "IpcHandler"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["shell", "bar", "dock", "identify", "list", "settings"]

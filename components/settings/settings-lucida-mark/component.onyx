@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LucidaMark":
+    source: "lucidprefs/LucidaMark.qml"
+    source_sha256: "59f76c3989c5feafb0c1cb8a42429b1932b1c3c47bdf3d093f90848dd902e837"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["ringColor", "starColor", "strokeWidth", "ringT", "starT", "dotT"]
+    qml_signals: []
+    qml_methods: ["play", "arcPath", "sparklePath", "circlePath"]

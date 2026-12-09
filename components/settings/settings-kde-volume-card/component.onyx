@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeVolumeCard":
+    source: "lucidprefs/KdeVolumeCard.qml"
+    source_sha256: "c4d738d3d1d6f68b3680faa2c77a122d4d171cf435f971d222123de33b34a88e"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

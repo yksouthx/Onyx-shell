@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/Meter":
+    source: "lucidwidgets/Meter.qml"
+    source_sha256: "517e06d693fe60ebcc3211f78ec489e89aac7ecfceaa93d4ab91c40796041b01"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "fillColor", "trackColor", "thickness", "animated"]
+    qml_signals: []
+    qml_methods: []

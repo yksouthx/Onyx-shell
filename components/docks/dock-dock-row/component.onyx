@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockRow":
+    source: "luciddocks/DockRow.qml"
+    source_sha256: "59984ce8d451f036b332055b19723d76c3bd0065275328b1f1a839740b8f4174"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["model", "dragMode", "clients", "activeWorkspaceId", "focusedAddress", "ready", "pointerInside", "dropIndex", "dropActive", "reserveSlot", "pinArmed", "originX", "heldOriginX", "landFrom", "dragging", "Item", "pinDragCenter", "desktopDrop", "sending", "dragOffsetY", "outward", "entranceScale", "entranceOpacity", "landShift", "landing"]
+    qml_signals: ["stackPopupRequested", "contextMenuRequested", "launchRecorded", "orderChanged", "removeRequested", "pinRequested"]
+    qml_methods: ["bump", "boostFor", "sendOut", "land", "settled", "publishCenter"]

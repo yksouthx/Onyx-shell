@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetColumns":
+    source: "lucidlock/parts/PresetColumns.qml"
+    source_sha256: "5f046f9498f4fdd5a98448500dc0baf9137805efadcdef3df454b6922b8b7113"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: ["dp", "colY"]

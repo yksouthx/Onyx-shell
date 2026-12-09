@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Glyph":
+    source: "lucidlock/parts/Glyph.qml"
+    source_sha256: "1a86ad599060bb8d2a0c843e45ab884b862aaa554546c908fe15499e9f3986a2"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "color", "size"]
+    qml_signals: []
+    qml_methods: []

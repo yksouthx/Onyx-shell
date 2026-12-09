@@ -1,0 +1,11 @@
+import onyx-components
+
+component "switcher/Switcher":
+    source: "lucidswitch/Switcher.qml"
+    source_sha256: "0acc62eeaab20f9d88858585fcb6f58734b8fcfbd051307dc5a211f5295385df"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dockMod", "open", "onScreen", "index", "openedBack", "moved", "point", "pointerLive", "glide", "reveal", "stamps", "tick", "address", "seen"]
+    qml_signals: []
+    qml_methods: ["thumbHeight", "tileHeight", "cellX", "cellY", "norm", "addr", "toplevelOf", "history", "ranked", "rowOf", "selected", "startIndex", "show", "hide", "step", "move", "moveLine", "jump", "commit", "closeAt", "reorder", "prune", "pointerMoved", "appClass", "appName", "iconFor", "ensureVisible", "onRawEvent", "onValuesChanged", "next", "prev", "toggle", "open", "close", "status"]

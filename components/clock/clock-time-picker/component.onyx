@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/TimePicker":
+    source: "lucidclock/TimePicker.qml"
+    source_sha256: "5a54904dab4ee3880af3304ad0a90d307b53dcbdfca2c42b1f723bbc0d0db2f7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "shown", "title", "hour", "minute", "mode", "typing", "callback", "dragging", "shownAngle", "len", "on", "text", "hint"]
+    qml_signals: ["picked", "typed", "done"]
+    qml_methods: ["ask", "finish", "hourSlot", "setPm", "pointTo", "typedHour", "go"]

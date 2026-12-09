@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StorageOverview":
+    source: "lucidprefs/StorageOverview.qml"
+    source_sha256: "e9a30740e5ea1996cae6d090ea4ac6d5084d4eb0be996c76b3efc31a9a1fd3a1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["groupFirst", "groupLast", "pal", "vol", "scan", "drive"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/GroupRow":
+    source: "lucidclock/GroupRow.qml"
+    source_sha256: "6a7eb3605f611270d07c83a549bec04bee44801389ca1276adf7e24065f26fa8"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["first", "last", "hoverable", "raised"]
+    qml_signals: []
+    qml_methods: []

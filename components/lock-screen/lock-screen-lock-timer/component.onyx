@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockTimer":
+    source: "lucidlock/LockTimer.qml"
+    source_sha256: "832fbdf9f10c5d6eb04a6eefc91dc97882a09a4d3a18508a933f211346db9fde"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

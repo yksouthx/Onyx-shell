@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotMark":
+    source: "lucidshot/ShotMark.qml"
+    source_sha256: "7d2b396cd3e772b7ca3d016898abee90b0c24a0691fb7ba3ffd9f8d9c0d7d275"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["m", "Item"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetButton":
+    source: "lucidwidgets/WidgetButton.qml"
+    source_sha256: "d952623e742444219c3dc9613dd22b6aa14f52ccbee64b5d78f2749c980669c9"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "diameter", "iconSize", "iconColor", "activeColor", "active", "filled", "surface", "surfaceColor", "stateColor", "hoverGrow", "enabled", "tip"]
+    qml_signals: ["clicked"]
+    qml_methods: []

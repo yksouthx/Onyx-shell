@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Loc":
+    source: "Loc.qml"
+    source_sha256: "34612f4308acc0e08f5075d4e3146c35dc3c172f010477ecba1827b41b1fb17b"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["busy", "lastError", "fixedAt", "zone", "zoneRead", "trueOffsetMin", "candidateOffsetMin", "zoneTick", "zoneBusy", "zoneError"]
+    qml_signals: []
+    qml_methods: ["now", "nowMs", "utcText", "apply", "detect", "lookup", "refresh", "setZone", "useLocationZone", "onTimeZoneAutoChanged", "onGpsEnabledChanged"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockEditOutline":
+    source: "luciddocks/DockEditOutline.qml"
+    source_sha256: "c3021d8d868ceb60591d4b7f3173be841057659851052c47b0d8444923a14167"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dock", "Item", "islands", "hot"]
+    qml_signals: []
+    qml_methods: []

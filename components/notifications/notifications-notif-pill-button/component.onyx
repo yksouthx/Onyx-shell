@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifPillButton":
+    source: "lucidnotif/NotifPillButton.qml"
+    source_sha256: "6a09ee42208b0f28c9001cd676dadfa08944fbc33241fcf578d03f7a33633f29"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["label", "iconPath", "container", "ink", "pillHeight", "fontSize", "enabled"]
+    qml_signals: ["clicked"]
+    qml_methods: []

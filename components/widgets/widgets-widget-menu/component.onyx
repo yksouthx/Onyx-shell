@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetMenu":
+    source: "lucidwidgets/WidgetMenu.qml"
+    source_sha256: "97766d0a2357e3d5b88a63a7b7614b2cb7641a03a4beba56cf294254cfb60f4a"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "fieldW", "fieldH", "reveal", "title"]
+    qml_signals: []
+    qml_methods: ["clampY", "close"]

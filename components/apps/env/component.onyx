@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Env":
+    source: "Env.qml"
+    source_sha256: "38532a449c02bcbf0e7c421773882aa4b8236ec6fe871612e360f448b7e0b14e"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["probed", "cursorThemes", "iconThemes", "gtkThemes", "qtStyles", "targets", "lastTouched", "lastError", "busy", "shadowThemes", "shadowProbed", "shadowBuilding", "shadowError", "applied", "adopting", "iconPreviews", "previewsLoaded"]
+    qml_signals: []
+    qml_methods: ["sizeIndex", "sizeAt", "has", "variantOf", "onColorModeApplied", "apply", "adopt", "rescan", "buildShadowless", "markBuilt", "loadPreviews", "onLoadedChanged", "onEnvAdoptedChanged"]

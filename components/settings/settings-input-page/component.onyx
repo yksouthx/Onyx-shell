@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/InputPage":
+    source: "lucidprefs/InputPage.qml"
+    source_sha256: "aeca83351afee97c70596d9864fdd1b80b4cdcdbd950f285ea8041d4180035f4"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hasTouchpad"]
+    qml_signals: []
+    qml_methods: ["moveLayout", "removeAt"]

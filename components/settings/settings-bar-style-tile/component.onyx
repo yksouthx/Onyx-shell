@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BarStyleTile":
+    source: "lucidprefs/BarStyleTile.qml"
+    source_sha256: "5b8ee8f54d0446cbe6c62d357337521c5ee8f82432842395299b2a6b6bdcfcc8"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleId", "prefKey", "style", "panel", "minWidth"]
+    qml_signals: []
+    qml_methods: []

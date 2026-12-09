@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/ShadowText":
+    source: "lucidwidgets/ShadowText.qml"
+    source_sha256: "ec53fff06095baf4b64d8971a85da6f5cc46fbb45dd04c26cb4fb9b9beb19227"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "color", "pixelSize", "bold", "weight", "rounded", "letterSpacing", "shadow", "horizontalAlignment", "elide"]
+    qml_signals: []
+    qml_methods: []

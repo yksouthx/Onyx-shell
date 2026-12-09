@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/FontPicker":
+    source: "lucidprefs/FontPicker.qml"
+    source_sha256: "2ded6fc1ace13110ad74181d757551b6f54e94a316921f6ace0b703b8c78d77d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "filter"]
+    qml_signals: []
+    qml_methods: ["open", "dismiss", "choose"]

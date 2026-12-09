@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/WallpaperStrip":
+    source: "luciddocks/WallpaperStrip.qml"
+    source_sha256: "099d121539fbcc424c686d90f7205558b0eb2fc8d83c7a9d1a2437c92cb83b05"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["model", "heroW", "heroH", "midW", "midH", "smallW", "smallH", "tinyW", "tinyH", "itemGap", "hoveredIndex", "alias", "appliedPath", "live", "stableHeight", "previewInterval", "pendingPreviewPath", "syncing", "pendingCenterIndex", "originX", "originY"]
+    qml_signals: ["chosen", "previewed"]
+    qml_methods: ["noteOrigin", "step", "stepVertical", "activateCurrent", "setIndexImmediate", "relayout", "centerPending", "emitPreview"]

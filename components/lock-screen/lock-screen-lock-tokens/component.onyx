@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockTokens":
+    source: "lucidlock/LockTokens.qml"
+    source_sha256: "8a4f38c3822f9f26c9ad734cd699a34400fdf50ed0f15d71e67dbda61bd344e2"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["dp", "rad", "pill", "ms", "fs", "axes", "alpha", "mix"]

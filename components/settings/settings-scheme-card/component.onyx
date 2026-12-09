@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SchemeCard":
+    source: "lucidprefs/SchemeCard.qml"
+    source_sha256: "5ba1e55fde7d59727c1ebb840fb9882aa0f462fe3488ab8278cea27fc06d3898"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["scheme", "added", "busy"]
+    qml_signals: ["addRequested", "useRequested"]
+    qml_methods: []

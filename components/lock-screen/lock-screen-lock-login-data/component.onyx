@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockLoginData":
+    source: "lucidlock/LockLoginData.qml"
+    source_sha256: "dd33987e7ea3c2da1af512f4895f359e273348d485efed73a273a8ff4ef814e6"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "FileView"]
+    qml_signals: []
+    qml_methods: ["tr", "activateStatus", "runPower"]

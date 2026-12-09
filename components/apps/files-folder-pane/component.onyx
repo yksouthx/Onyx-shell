@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/FolderPane":
+    source: "lucidlumen/FolderPane.qml"
+    source_sha256: "aeb2caf1dd328ff79662f9a9679864b2dbdda467d2f451a790c45b076e96aa5c"
+    native_type: "FocusScope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tab", "iconSize", "cascading", "cascadeAt", "quiet", "widthDelta", "banding", "point", "bandAdd", "padSpeed", "padAt", "shownFade", "placeOf", "dragList", "url", "dragGrab", "dragStarting", "dy", "pane", "grabY"]
+    qml_signals: []
+    qml_methods: ["takeFocus", "coastOn", "beatsFor", "pushFrom", "restorePlace", "onClearingChanged", "onNavigated", "onSearchingChanged", "isCut", "startDrag", "liftDrag", "outUri", "dragUris", "itemClicked", "itemActivated", "dropInto", "show", "moveCurrent", "bandSelect"]

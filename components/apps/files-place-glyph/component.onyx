@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/PlaceGlyph":
+    source: "lucidlumen/PlaceGlyph.qml"
+    source_sha256: "4442cb1a268b44ff365100c1801745db5812ec372e766f487480a7e2041de085"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["slot", "fallback", "size", "fill", "color", "animateColor", "_fill"]
+    qml_signals: []
+    qml_methods: []

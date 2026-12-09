@@ -1,0 +1,16 @@
+import onyx-widgets
+
+widget "clock":
+    manifest: (
+        name: "Clock",
+        version: "1.0",
+        description: "Real local system time",
+        refresh_ms: 30000,
+        dimensions: (
+            min_width: 160,
+            min_height: 64,
+            max_width: 1024,
+            max_height: 768
+        ),
+        permissions: ["host.system.read"]
+    )

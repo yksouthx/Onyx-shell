@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/FilletRegions":
+    source: "lucidbar/FilletRegions.qml"
+    source_sha256: "c58d3a692c2abf3467a3ea9fc5856ba3f1a968918502d7d17cdc0a086ea598d1"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "keyboard/Keyboard":
+    source: "lucidkeys/Keyboard.qml"
+    source_sha256: "a6dd37843011567b2b3f4370ab8d7807708bf20348a383c38003a09b4ce73e0e"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["open", "rendered", "shiftState", "ctrlState", "altState", "superState", "altGrState", "deadKey", "targetToplevel", "queue", "liveX", "liveY", "layouts", "layoutIndex", "mainKeyboard", "keymapArgs", "layoutAgain", "panelX", "panelY", "keySize", "keyLayer"]
+    qml_signals: []
+    qml_methods: ["clampX", "clampY", "moveTo", "dragEnd", "recentre", "show", "readLayout", "modState", "cycleMod", "consumeOneShots", "clearMods", "reclaimFocus", "levelOf", "withDead", "fire", "run", "pump", "setLayer", "resize", "onRawEvent", "onActiveToplevelChanged", "toggle", "open", "close", "letters", "fnkeys", "center", "bigger", "smaller"]

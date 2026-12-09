@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/PrinterDrawing":
+    source: "lucidprint/PrinterDrawing.qml"
+    source_sha256: "93fe074c4393f8629f123644a173c433c4598b46274a08c41cc1b477f1719ba1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["scene", "flashes", "alternate", "beat", "lampStep"]
+    qml_signals: []
+    qml_methods: []

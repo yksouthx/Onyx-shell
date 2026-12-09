@@ -1,0 +1,11 @@
+import onyx-components
+
+component "OwnApps":
+    source: "OwnApps.qml"
+    source_sha256: "06ef5e656b468fe0a7932a5229300c8d49de84cd2254c41cd64137ba2118de8e"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["shown", "isOwn"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcLyingSlider":
+    source: "lucidcc/CcLyingSlider.qml"
+    source_sha256: "cfe8c8ef25d55a371cc47db6ab6f4cf758a8b5ca084fa779600e250ed18cec09"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "value", "muted", "iconClickable", "footIcon", "easeValue", "look"]
+    qml_signals: ["moved", "iconClicked", "footClicked"]
+    qml_methods: []

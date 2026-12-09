@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeInputCard":
+    source: "lucidprefs/KdeInputCard.qml"
+    source_sha256: "4110af3cd50a152b60a5ce52760306c1412674332da1c9f42d31a8e52d3c68df"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pendingX", "pendingY", "lastX", "lastY", "tracking", "moved", "typing"]
+    qml_signals: []
+    qml_methods: ["special"]

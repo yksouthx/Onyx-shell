@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Keybinds":
+    source: "Keybinds.qml"
+    source_sha256: "bc065f1aa61afd1d4deecd093ed35f5b7e33aa2e0ecd9fd244d950905a453875"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["binds", "loaded", "missing", "parseError", "status", "hyprCount", "capturing"]
+    qml_signals: ["editRequested", "newRequested", "sheetRequested"]
+    qml_methods: ["categoryOf", "find", "indexOf", "normCombo", "combosOf", "tokens", "summary", "displayDesc", "matches", "clean", "serialize", "parse", "save", "newId", "upsert", "remove", "setEnabled", "reloadHyprland", "refreshCount", "openFile", "startCapture", "stopCapture", "modsOf", "keyName", "comboFromEvent", "onRawEvent"]

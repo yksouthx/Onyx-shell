@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StoragePartRow":
+    source: "lucidprefs/StoragePartRow.qml"
+    source_sha256: "9bb4d5b248500217e012d4988e5762ec7665da400ed9b61b1155efe635fdee71"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["part"]
+    qml_signals: []
+    qml_methods: []

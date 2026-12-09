@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/ContextMenu":
+    source: "luciddocks/ContextMenu.qml"
+    source_sha256: "5180b1ce1669310e6e5c711a9d06239504299aff084998f8240b5a1d3cce218b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["grabWindow", "originX", "originY", "menuVisible", "appId", "command", "isPinned", "windowCount", "hostWindow", "anchorLocalX", "anchorLocalY", "fadeDuration", "fadeEasing"]
+    qml_signals: ["actionChosen"]
+    qml_methods: ["openFor"]

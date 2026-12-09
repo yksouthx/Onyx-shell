@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/EditSheet":
+    source: "lucidedit/EditSheet.qml"
+    source_sha256: "251ae093352716471e1295267aa5ebbb8cdbe3fe810e28fa608e86aecd99348f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hosted", "kind", "moduleId", "side", "swapping", "reveal"]
+    qml_signals: []
+    qml_methods: ["latch", "follow", "onSheetChanged", "onModuleChanged", "onSideChanged"]

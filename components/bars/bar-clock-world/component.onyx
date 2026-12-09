@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ClockWorld":
+    source: "lucidbar/ClockWorld.qml"
+    source_sha256: "e21a3d5af04d9d7e53413d13644465bda12836679e4b26c562ba22e403a2b394"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "date"]
+    qml_signals: []
+    qml_methods: ["pick"]

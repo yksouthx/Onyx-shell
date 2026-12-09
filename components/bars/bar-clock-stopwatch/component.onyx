@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ClockStopwatch":
+    source: "lucidbar/ClockStopwatch.qml"
+    source_sha256: "ab1251b5882537f83c5e8c840d0d198dc69ac3867b267a329df4f0a7bf4b5a84"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "frameNow"]
+    qml_signals: []
+    qml_methods: []

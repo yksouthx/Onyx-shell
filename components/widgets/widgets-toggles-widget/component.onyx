@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/TogglesWidget":
+    source: "lucidwidgets/TogglesWidget.qml"
+    source_sha256: "c6e2f5fbc8550805c52188432da67310083e427b12cf5250f0ee98d9fc29ffd5"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["info", "toggle"]

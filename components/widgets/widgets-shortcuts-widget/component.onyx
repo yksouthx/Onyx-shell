@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/ShortcutsWidget":
+    source: "lucidwidgets/ShortcutsWidget.qml"
+    source_sha256: "58e6286c3f612c1e03af2424eb0885632a6522ac26317330579fbd627a054ec4"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pinned", "source", "letter", "ink", "size"]
+    qml_signals: []
+    qml_methods: ["iconFor", "letterOf", "launch"]

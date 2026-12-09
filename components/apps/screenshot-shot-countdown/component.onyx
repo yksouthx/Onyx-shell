@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotCountdown":
+    source: "lucidshot/ShotCountdown.qml"
+    source_sha256: "a782c19fb790b3e6990d53af0063b6f8571394fd27972f7dede2d5fe6ef98f93"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "fill", "ink", "caption", "fromShape", "toShape", "morph", "spin", "pop"]
+    qml_signals: ["tapped"]
+    qml_methods: ["tick"]

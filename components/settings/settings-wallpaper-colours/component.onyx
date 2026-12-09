@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WallpaperColours":
+    source: "lucidprefs/WallpaperColours.qml"
+    source_sha256: "bdd69371b9c2fd23f012b98f1b3faaf835a98c5e0e750a628a5498989286214e"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["image", "current", "active", "candidates", "loading"]
+    qml_signals: ["chosen"]
+    qml_methods: ["refresh", "onMatugenSchemeChanged", "onMatugenContrastChanged", "onColorModeChanged"]

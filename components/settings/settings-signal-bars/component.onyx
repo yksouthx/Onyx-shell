@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SignalBars":
+    source: "lucidprefs/SignalBars.qml"
+    source_sha256: "057235ae1016f57448fea43e82375db72e28629b15f82243c4d0913c20332eb0"
+    native_type: "Icon"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["strength"]
+    qml_signals: []
+    qml_methods: []

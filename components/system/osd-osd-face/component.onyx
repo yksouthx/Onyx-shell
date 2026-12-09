@@ -1,0 +1,11 @@
+import onyx-components
+
+component "osd/OsdFace":
+    source: "lucidosd/OsdFace.qml"
+    source_sha256: "b543ef730413ea7475173ff252795b72edc4961a13b15ab80942ce6e8a48aa64"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["live"]
+    qml_signals: []
+    qml_methods: ["pulse"]

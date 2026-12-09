@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/LauncherHead":
+    source: "luciddocks/LauncherHead.qml"
+    source_sha256: "b8cd157485bf13540f1e20f1d1241bf330c79140cdcb51aeae433c291861ca62"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["modes", "current", "countLabel", "entrance", "slot", "span"]
+    qml_signals: ["chosen", "homeRequested"]
+    qml_methods: ["mix", "playEntrance", "onEntranceChanged"]

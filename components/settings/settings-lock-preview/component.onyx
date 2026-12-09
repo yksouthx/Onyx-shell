@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockPreview":
+    source: "lucidprefs/LockPreview.qml"
+    source_sha256: "d9714e3445fa50a40f966bbe5f09d1924a7e2d822e32054bcec310ff777d4940"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["greeterLook", "previewFocus", "layout", "editing", "selected", "radius"]
+    qml_signals: ["opened", "picked", "slotPicked", "dropped", "dragMoved"]
+    qml_methods: ["replay"]

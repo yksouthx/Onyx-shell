@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Polkit":
+    source: "Polkit.qml"
+    source_sha256: "cadca9e8a5bc7a78c77dc06f13e753db6deade6bbda09a2550f3ca5f5eb611f9"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["flowRef", "open", "granted", "preview", "message", "actionId", "iconHint", "identities", "identityIndex", "errorText", "infoText", "checking", "submitted", "restarting", "metaCache", "title", "vendor", "wanted"]
+    qml_signals: ["failed"]
+    qml_methods: ["humanise", "glyphFor", "nameFor", "userFor", "lookupMeta", "begin", "pick", "submit", "cancel", "close", "onIsResponseRequiredChanged", "onSupplementaryMessageChanged", "onAuthenticationFailed", "onAuthenticationRequestCancelled", "onIsCompletedChanged", "onFlowChanged", "demo", "fail", "grant", "status"]

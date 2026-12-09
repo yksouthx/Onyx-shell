@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Movie":
+    source: "lucidlens/Movie.qml"
+    source_sha256: "db8f057198b6f9d040ee563720ada5ae0804d03865d96205117ccecfd9db6ec8"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["framed", "scrubbing", "loopFrom", "loopTo", "_started"]
+    qml_signals: ["ended"]
+    qml_methods: ["play", "toggle", "seek", "skip", "step"]

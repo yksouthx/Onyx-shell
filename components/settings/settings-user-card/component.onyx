@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/UserCard":
+    source: "lucidprefs/UserCard.qml"
+    source_sha256: "2ff5309fb68d82696d49a0fab27b325f4739640cd05d1edc8ad437eef77f2304"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["railT", "selected"]
+    qml_signals: ["clicked"]
+    qml_methods: []

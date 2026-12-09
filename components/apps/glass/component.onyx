@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Glass":
+    source: "Glass.qml"
+    source_sha256: "5efcd0e4bb7b7f1be5376afa7c8060951d5380ea4f7bbf46df9cc7c88d76ef55"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["ready", "current", "moduleInstalled", "moduleProbed", "openClasses", "probed", "present", "linked", "onDisk", "applied"]
+    qml_signals: []
+    qml_methods: ["round2", "isSelfManaged", "appById", "entryOf", "isCustom", "classesOf", "nameOf", "iconOf", "isChosen", "setChosen", "hasOwnValue", "followFor", "opacityOf", "setOpacity", "luaStr", "writeRules", "onLoadedChanged", "syncBorders", "onRecoloured", "scan", "apply"]

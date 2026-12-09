@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KeybindSheet":
+    source: "lucidprefs/KeybindSheet.qml"
+    source_sha256: "d1b7ef9ad49b603e16eb4bff251b059dcc79072620873c330687dc3fe409b8c6"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["open", "query"]
+    qml_signals: []
+    qml_methods: ["show", "hide", "edit", "editBind", "toggle", "open", "close", "onSheetRequested"]

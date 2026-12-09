@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/OrderedPicker":
+    source: "lucidprefs/OrderedPicker.qml"
+    source_sha256: "5216a6b261d272fa54c7911a21fbfd0c20b1600de6d0efe5ab4b676d782afc25"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["catalogue", "value", "minimum"]
+    qml_signals: ["picked"]
+    qml_methods: ["move"]

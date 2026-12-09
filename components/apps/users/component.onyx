@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Users":
+    source: "Users.qml"
+    source_sha256: "a9f9ccf08a6b6910007c6d6cee9e1bf25293f9f0859147bda9486569230d9b73"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["probed", "busy", "users", "shells", "groupNames", "faces", "facesLoaded", "avatarHistory", "historyUid", "myUid", "canAdmin", "lastError", "lastErrorKind", "avatarRev", "pending", "mode", "label", "touchedAvatar"]
+    qml_signals: ["refreshed", "failed", "applied", "avatarRequested", "passwordRequested", "newUserRequested", "deleteRequested"]
+    qml_methods: ["userFor", "displayName", "initials", "avatarUrl", "typeLabel", "isOnlyAdmin", "shellName", "probe", "loadHistory", "clearHistory", "loadFaces", "send", "set", "create", "remove"]

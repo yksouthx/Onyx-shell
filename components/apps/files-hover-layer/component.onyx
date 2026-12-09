@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/HoverLayer":
+    source: "lucidlumen/HoverLayer.qml"
+    source_sha256: "c5124bc57a94ba38f6bd4c09ce8c8cae1272b79c0ac6fa5cf55570ffe4ab6daa"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["area", "tint"]
+    qml_signals: []
+    qml_methods: []

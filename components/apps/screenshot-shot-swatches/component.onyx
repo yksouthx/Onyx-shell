@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotSwatches":
+    source: "lucidshot/ShotSwatches.qml"
+    source_sha256: "41f182990982e911d0c53394d116d70c1ed114f8924eb1165b22b93e82abeab0"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "shown"]
+    qml_signals: ["done"]
+    qml_methods: []

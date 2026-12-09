@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3Dropdown":
+    source: "lucidprefs/M3Dropdown.qml"
+    source_sha256: "195b0be203df00434ec63f62e5d2bad6206774a120c9276d5d1cb098974756b8"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["options", "current", "Item", "shown", "below", "keyed", "hot", "ax", "aw", "fy", "room"]
+    qml_signals: ["chosen"]
+    qml_methods: ["openMenu", "closeMenu", "choose", "onWidthChanged", "onHeightChanged", "onVisibleChanged", "reveal"]

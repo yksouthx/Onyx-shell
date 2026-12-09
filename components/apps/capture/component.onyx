@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Capture":
+    source: "Capture.qml"
+    source_sha256: "d037785d74ce93d37743a9d7c5f026bea20a3a61bbe657d85e5f97a3a13c73a2"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["state", "seconds", "countdown", "hidden", "output", "region", "mic", "system", "file", "lastError", "segments", "token", "part", "banked", "partStart", "now", "encoder", "device", "sinkModule", "micModule", "systemModule", "expect", "restored", "_queue", "job", "handled"]
+    qml_signals: ["showRequested", "saved", "failed"]
+    qml_methods: ["clock", "expand", "stamp", "arm", "cancel", "start", "pause", "resume", "togglePause", "stop", "toggle", "setMic", "setSystem", "partPath", "geometry", "launch", "interrupt", "audioScript", "loopbackScript", "unloadScript", "finish", "reset", "exited", "persist", "restore", "pulse", "_next", "status"]

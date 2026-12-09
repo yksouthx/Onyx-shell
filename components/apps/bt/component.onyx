@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Bt":
+    source: "Bt.qml"
+    source_sha256: "e172c1d043c0e4182bb1f6e48a31b52d4dac101897acf0e945d22220b8bcc7dd"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["address", "alias", "softBlocked", "hardBlocked", "aliasError", "aliasBusy", "powerPending", "audioCards", "pushTargets", "lastSendTarget", "pairQueue", "trustAfterPair", "pairableHeld"]
+    qml_signals: []
+    qml_methods: ["deviceAt", "forgetAddress", "pair", "startQueuedPairs", "cardFor", "glyphKind", "profileLabel", "setProfile", "setEnabled", "finishPowerOn", "setAlias", "sendFiles", "canReceiveFiles", "probePush", "refresh", "onStateChanged", "onValuesChanged", "forget", "onPairedChanged", "onPairingChanged", "send"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StoragePage":
+    source: "lucidprefs/StoragePage.qml"
+    source_sha256: "aa47f1faa56e6d227493c486c2f7505d7d79335277c50e2a8d6482985d4bfeb7"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pageShown", "mount", "pendingPath", "allLarge", "allDupes", "notice", "noticeBad", "autoScanned"]
+    qml_signals: []
+    qml_methods: ["hue", "kindColor", "kindInk", "kindIcon", "kindName", "low", "ago", "tilde", "baseName", "dirName", "count", "listOf", "about", "act", "askTrash", "showInMap", "autoScan", "wake", "onCleaned", "onTrashed"]

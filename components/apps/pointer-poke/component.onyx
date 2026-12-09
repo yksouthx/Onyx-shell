@@ -1,0 +1,11 @@
+import onyx-components
+
+component "PointerPoke":
+    source: "PointerPoke.qml"
+    source_sha256: "0b48f0c6e0d586a799ed1b5e9230e86dc345719beaa2348d1146c764f32f54db"
+    native_type: "MouseArea"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["onPoked"]

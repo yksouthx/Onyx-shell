@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/PageHead":
+    source: "lucidclock/PageHead.qml"
+    source_sha256: "c5e37b6a1450b28ed1be948dd2c6ce53ac021d25297e08b1b63cc3487c3bb956"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["title", "subtitle", "subtitleColor"]
+    qml_signals: []
+    qml_methods: []

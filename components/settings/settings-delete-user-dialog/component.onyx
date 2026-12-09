@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DeleteUserDialog":
+    source: "lucidprefs/DeleteUserDialog.qml"
+    source_sha256: "ef207efe581d5b84433c2bbba79e84f25bcda8ee0bf1241b4f74229f826c5445"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "user", "removeFiles"]
+    qml_signals: ["submitted"]
+    qml_methods: ["open", "dismiss", "submit"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/Tab":
+    source: "lucidlumen/Tab.qml"
+    source_sha256: "d5ec8ce096a12f45c77515a5e52c45a8c879aba1b95c8152d80583b1e0690c38"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["path", "back", "forward", "loading", "error", "raw", "_incoming", "free", "writable", "filter", "searching", "searchQuery", "searchDone", "searchTruncated", "_folderRaw", "sel", "selCount", "rev", "anchorUri", "current", "scrollY", "index", "ListModel", "lastMove", "clearing", "rules", "pinned", "pinKey", "colour", "_sortSpec", "connectUri", "connecting", "wantConnect", "rememberNext", "lockedOwner"]
+    qml_signals: ["navigated"]
+    qml_methods: ["go", "goBack", "goForward", "goUp", "reload", "load", "onList", "onListDone", "onSearch", "onSearchDone", "onThumb", "search", "endSearch", "natural", "sortSpec", "resort", "typeOf", "sorted", "matches", "visibleItems", "row", "apply", "isSelected", "clearSelection", "selectOnly", "toggle", "selectRange", "selectSet", "selectAll", "selectedItems", "selectByName"]

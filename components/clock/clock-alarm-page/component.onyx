@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/AlarmPage":
+    source: "lucidclock/AlarmPage.qml"
+    source_sha256: "3bb2d44324c7a44151da96eb9c5794b8eaa98a6bea2d6829685887850cd91d84"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "win", "shown", "expandedId", "tick"]
+    qml_signals: []
+    qml_methods: ["primaryAction", "handleKey", "say", "byId", "sync", "remove", "quick", "napMenu", "onAlarmsChanged"]

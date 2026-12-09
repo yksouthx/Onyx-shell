@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/BarFlare":
+    source: "lucidbar/BarFlare.qml"
+    source_sha256: "5abeb60a084f24e3ee6a9c075d64ffae77b5917ff1dbbfd2a7c874249969c526"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["mirrored", "flipped", "size", "depth", "fillColor", "hovered", "tint"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ModuleRegion":
+    source: "lucidbar/ModuleRegion.qml"
+    source_sha256: "7f1ca4165bf3a7c24b1d3628557ef64845d6e28c1d94aedcbae8be29f8af145f"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["mod", "blur"]
+    qml_signals: []
+    qml_methods: ["flipY", "corner", "lo", "hi"]

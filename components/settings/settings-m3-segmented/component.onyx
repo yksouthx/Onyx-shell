@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3Segmented":
+    source: "lucidprefs/M3Segmented.qml"
+    source_sha256: "6b4ad322a63c187c9800c0e6622bf8d33269721d71328e4cd2622e43c5e4d3ff"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["trackColor", "options", "current", "enabled", "gap", "padding"]
+    qml_signals: ["chosen"]
+    qml_methods: []

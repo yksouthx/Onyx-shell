@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/OnScreenKey":
+    source: "lucidlock/parts/OnScreenKey.qml"
+    source_sha256: "2090c28509e390752bbf9eb2c5439e11fd92636981136373bf7f68e0cd190f0c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "entry", "unit", "gap", "shifted", "modState"]
+    qml_signals: ["fired"]
+    qml_methods: ["ms"]

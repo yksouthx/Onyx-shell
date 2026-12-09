@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3Switch":
+    source: "lucidprefs/M3Switch.qml"
+    source_sha256: "bb1ec756a6c58aa9a9f60087ffdbb965318120fff5701505324c29487e1b65d4"
+    native_type: "Switch"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["enabled"]
+    qml_signals: []
+    qml_methods: []

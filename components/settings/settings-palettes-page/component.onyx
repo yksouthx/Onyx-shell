@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PalettesPage":
+    source: "lucidprefs/PalettesPage.qml"
+    source_sha256: "c60c13beba0ebfd3680cab5c1ebd085dbbed93ba04b09bb0e845e88f0e3702bf"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["schemes", "galleryUpdated", "galleryState", "galleryError", "query", "variant", "shown", "busyScheme", "useAfter", "addState", "addMessage", "addResult", "repoUrl", "filePath", "exportFormat", "exportState", "exportMessage", "errText"]
+    qml_signals: []
+    qml_methods: ["applyTheme", "importFrom", "addScheme", "updateGallery"]

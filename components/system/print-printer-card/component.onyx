@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/PrinterCard":
+    source: "lucidprint/PrinterCard.qml"
+    source_sha256: "79e7b510c331f2f57ad66dcd34822fbbd6a90af496fc37d1e0ce3bc1d0bc9e0f"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["big"]
+    qml_signals: []
+    qml_methods: ["statusOf", "where"]

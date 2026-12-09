@@ -1,0 +1,11 @@
+import onyx-components
+
+component "PointerPictures":
+    source: "PointerPictures.qml"
+    source_sha256: "36784354b35f1d2ee4d02d0595bf517eefdb63bf2a3fc81e61e6b20ce36db137"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stamp", "stampText", "live", "revision", "hypr", "zoom"]
+    qml_signals: []
+    qml_methods: ["cssName", "pictureOf", "refresh", "openAt", "onRawEvent"]

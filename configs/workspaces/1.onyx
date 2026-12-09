@@ -1,0 +1,15 @@
+import onyx-workspaces
+
+workspace "1":
+    id: 1
+    name: "Desktop"
+    components: (
+    )
+    execution: (
+        strategy: "parallel",
+        suspend_on_window: true,
+        max_concurrent_starts: 4,
+        start_timeout_ms: 10000,
+        safety_margin_ms: 70,
+        maximum_wait_ms: 1200
+    )

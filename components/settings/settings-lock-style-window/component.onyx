@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockStyleWindow":
+    source: "lucidprefs/LockStyleWindow.qml"
+    source_sha256: "757d4c01825b0d56a12553129d4b0c2edcbc61a308eac70d749f86ef6a2ef828"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["k", "shotUp", "regrab"]
+    qml_signals: []
+    qml_methods: ["onEditorOpenChanged"]

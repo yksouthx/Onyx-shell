@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/SwapIcon":
+    source: "lucidui/SwapIcon.qml"
+    source_sha256: "382b7026c7dc52b39ad2d4341a9e9cc6e7bdd06e0ccd7a0e3609509e6ee5b6cb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "size", "fill", "color", "animateFill", "animate", "turns", "_from", "_to", "_k"]
+    qml_signals: []
+    qml_methods: ["_clamp", "_ease", "_back", "_turns"]

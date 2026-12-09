@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeNotifyCard":
+    source: "lucidprefs/KdeNotifyCard.qml"
+    source_sha256: "6752bd70e45d500ef90d7d366170b4e3fa1f86b58587c52ef084457605c10689"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["replyingTo"]
+    qml_signals: []
+    qml_methods: []

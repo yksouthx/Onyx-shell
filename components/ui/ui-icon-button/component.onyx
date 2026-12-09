@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/IconButton":
+    source: "lucidui/IconButton.qml"
+    source_sha256: "4fc63113709b52ce8a38227c8bfc7fb2847a56e749ad7af4e7a18f5e4b6ab5dd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["variant", "size", "widthKind", "icon", "checkable", "checked", "disabled", "iconFill", "tintOverride", "containerOverride", "tooltip"]
+    qml_signals: ["clicked", "rightClicked", "toggled"]
+    qml_methods: []

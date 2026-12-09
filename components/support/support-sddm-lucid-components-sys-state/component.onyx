@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/SysState":
+    source: "support/sddm/lucid/components/SysState.qml"
+    source_sha256: "2c85240b2151093edc17743b0f5948b0750bf1465e6943504e3903fb6f72e7e3"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["readable", "batPath", "acPath", "hasBattery", "batteryPercent", "charging", "netKnown", "ethernet", "wifiUp", "btState"]
+    qml_signals: []
+    qml_methods: ["read", "poll"]

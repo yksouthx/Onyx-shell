@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BarStyleSample":
+    source: "lucidprefs/BarStyleSample.qml"
+    source_sha256: "6409b584df8a524061a94c0d294bbd905bbee2ea89e8135a4d80a2e9a6de904d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleId", "styleKey", "panel", "ink", "values", "name"]
+    qml_signals: []
+    qml_methods: []

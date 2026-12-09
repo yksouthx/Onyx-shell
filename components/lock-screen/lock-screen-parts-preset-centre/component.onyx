@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetCentre":
+    source: "lucidlock/parts/PresetCentre.qml"
+    source_sha256: "42e9b28d11619811ebe2e8fb62bca4be99ddcc1e208654aae98afad2b3bd34f3"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: ["dp"]

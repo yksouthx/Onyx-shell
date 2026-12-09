@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DockPreview":
+    source: "lucidprefs/DockPreview.qml"
+    source_sha256: "9440f0cbe728efc3179c76afb09605652a70391ea0e7aff1dd775915c7621cc5"
+    native_type: "PreviewFrame"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["demo", "onDockMagnifyChanged", "onDockHoverEffectChanged", "onDockShowTooltipsChanged", "onDockAutoHideChanged"]

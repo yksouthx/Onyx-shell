@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockSpinner":
+    source: "lucidlock/LockSpinner.qml"
+    source_sha256: "0f7e936d5fa8e51f150a667d6b827c8c11ce2337263eef81a9d721be70d445ee"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["diameter", "thickness", "color", "running", "sweep"]
+    qml_signals: []
+    qml_methods: []

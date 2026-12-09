@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Flip":
+    source: "lucidlock/parts/Flip.qml"
+    source_sha256: "452ee83be24a0fd6f24b1d7222435722d6ab34adbed3ee98a2ee1773f1450e82"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "key", "Item", "live", "dx", "dy", "ds", "ps", "fade", "dur", "curve"]
+    qml_signals: []
+    qml_methods: ["place", "repop", "onMeasured"]

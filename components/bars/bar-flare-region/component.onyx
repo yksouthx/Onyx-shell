@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/FlareRegion":
+    source: "lucidbar/FlareRegion.qml"
+    source_sha256: "569de11a2be9de1fda4d11d3db4386bbf5eeb43f9d9272e89a5a37cd8b0bfbe2"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "on", "fx", "fy", "size", "depth", "mirrored", "flipped"]
+    qml_signals: []
+    qml_methods: []

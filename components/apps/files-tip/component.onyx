@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/Tip":
+    source: "lucidlumen/Tip.qml"
+    source_sha256: "098c5a281557dc4b4b8db750381cfa45476c4e22b0d6a2c82c4badbf228322dd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "shown"]
+    qml_signals: []
+    qml_methods: ["onClicked", "place"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SearchPage":
+    source: "lucidprefs/SearchPage.qml"
+    source_sha256: "0b128e146416ac51a005d4e44969c4840a30971ae90d762b88486c86904bb044"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["paneFlick", "follow", "mark", "onSearchSelChanged"]

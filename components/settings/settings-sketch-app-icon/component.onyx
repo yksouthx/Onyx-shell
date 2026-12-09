@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SketchAppIcon":
+    source: "lucidprefs/SketchAppIcon.qml"
+    source_sha256: "a757e84479fd8fd27e28e2c296b1ede47201fbebdf222fa9e9dd4148ad906e70"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["appId", "iconName", "name", "size", "inset", "radius", "tile"]
+    qml_signals: []
+    qml_methods: []

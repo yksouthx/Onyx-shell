@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/LiveBackdrop":
+    source: "support/sddm/lucid/components/LiveBackdrop.qml"
+    source_sha256: "ac17723b2757cedce48d4760fb9fab667811e8f3665d99ac13cb9606c2baf9ac"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["url"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Message":
+    source: "lucidlock/parts/Message.qml"
+    source_sha256: "38e4a6470f243a74013e7ad8896220e0e23060840ffc1a928c67748e49de711c"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

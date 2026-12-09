@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/BarSheetTop":
+    source: "lucidedit/BarSheetTop.qml"
+    source_sha256: "6bbeefcf58f81fb311af587d6cfa432df1fe6b5aa3cabd7c897fb6d76675ac8f"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["placeOf"]

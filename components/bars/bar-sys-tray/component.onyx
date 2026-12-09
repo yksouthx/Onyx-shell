@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/SysTray":
+    source: "lucidbar/SysTray.qml"
+    source_sha256: "cf11538c29da2f738e1c1b3e4ab23b73ebda44bf140dc72ad08c205f258f4203"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["registry", "serials", "nextSerial", "slotsReady", "openSerial", "menuSerial", "menuShown", "menuAtX", "menuFromY", "Item", "tipShown", "tipAbove", "point", "tipName", "tipDetail", "tipWants", "pulse"]
+    qml_signals: []
+    qml_methods: ["itemOf", "rankOf", "sync", "toggleRow", "chosen", "openSheet", "barClicked", "toggleMenu", "closeMenu", "hover", "unhover", "appear", "vanish", "popIn"]

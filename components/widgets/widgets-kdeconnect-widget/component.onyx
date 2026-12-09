@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/KdeconnectWidget":
+    source: "lucidwidgets/KdeconnectWidget.qml"
+    source_sha256: "bb2bfbd1eebbbb81f47fbfa275e7881ccb26fbd34e62262d3a6429314ed5cf18"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["flash", "d", "btn"]
+    qml_signals: []
+    qml_methods: ["can", "say", "nextDevice", "run"]

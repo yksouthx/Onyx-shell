@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/DesktopIcon":
+    source: "luciddesktop/DesktopIcon.qml"
+    source_sha256: "b87979ca77d85986b1771e634512361c893e4475f4ea92d9d56fd62dc659d88e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "held", "heldSpot", "appeared", "flyX", "flyY", "pop", "gulpK", "delay", "duration", "narrow"]
+    qml_signals: []
+    qml_methods: ["slotOf", "openIt", "wakeUp", "onLiveChanged", "onArrivalsChanged", "onLaunchTickChanged", "onReceiveTickChanged"]

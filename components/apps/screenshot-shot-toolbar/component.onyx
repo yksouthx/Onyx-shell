@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotToolbar":
+    source: "lucidshot/ShotToolbar.qml"
+    source_sha256: "000a4192d61bfb491e3778e649f94c957993c7350a9cb460b984c4f4a05a651b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "tipAbove", "stylesOpen"]
+    qml_signals: []
+    qml_methods: []

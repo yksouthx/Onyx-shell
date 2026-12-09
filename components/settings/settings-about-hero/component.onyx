@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AboutHero":
+    source: "lucidprefs/AboutHero.qml"
+    source_sha256: "73570091e7c7faf2c389c028999624cdcf82d6ac1d02138216bac86bef15dcc5"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["live", "intro", "px", "py", "copied", "rr"]
+    qml_signals: []
+    qml_methods: ["enter", "burst", "phase", "outCubic", "outBack", "tone"]

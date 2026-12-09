@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/ClockApp":
+    source: "lucidclock/ClockApp.qml"
+    source_sha256: "9cecb4bfa745bc43c7673766a69d36f12838a7751cf7dd1dfb765c8d1b7f0c6e"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["home", "st", "away", "_rid", "_pending", "_queue", "alias", "stateReady", "windowOpen", "startPage", "page", "width", "height", "face", "recentTimers"]
+    qml_signals: ["replied"]
+    qml_methods: ["nowMs", "now", "time", "send", "receive", "alarmNext", "nextAlarm", "soundLabel", "open", "closeWindow", "count", "close"]

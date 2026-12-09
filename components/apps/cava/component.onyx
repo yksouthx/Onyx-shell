@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Cava":
+    source: "Cava.qml"
+    source_sha256: "7df2e0737b2646d9dbaea7185033ac38c3b40e6014f8b07f1960e9441648858b"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["demands", "levels", "liveBands", "double", "active"]
+    qml_signals: []
+    qml_methods: ["want", "drop", "confText", "apply"]

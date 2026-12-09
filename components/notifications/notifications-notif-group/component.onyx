@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifGroup":
+    source: "lucidnotif/NotifGroup.qml"
+    source_sha256: "bd75fb65b865e48a4536c02ce6aa0339127e795da2e960dc6fa853477fdadddd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["row", "interactive", "redacted", "freshTint"]
+    qml_signals: []
+    qml_methods: []

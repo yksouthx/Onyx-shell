@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/StackPopup":
+    source: "luciddocks/StackPopup.qml"
+    source_sha256: "3ae5a6cfb89be9942ec9872f2cb104c94d43ab31d484e7b1c699cb993c9770ce"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["grabWindow", "originX", "originY", "popupVisible", "appId", "iconName", "launchCommand", "groups", "activeWorkspaceId", "hostWindow", "anchorLocalX", "anchorLocalY", "fadeDuration", "fadeEasing"]
+    qml_signals: []
+    qml_methods: ["normalizeAddress", "workspaceLabel"]

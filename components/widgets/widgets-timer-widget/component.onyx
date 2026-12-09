@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/TimerWidget":
+    source: "lucidwidgets/TimerWidget.qml"
+    source_sha256: "493a8143ea98d9eb58a1860c1774407b03cd7c999a081305384063f4e3078f04"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["frameNow", "icon", "d", "quiet"]
+    qml_signals: ["tapped"]
+    qml_methods: []

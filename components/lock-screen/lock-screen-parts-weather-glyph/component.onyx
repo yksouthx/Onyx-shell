@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/WeatherGlyph":
+    source: "lucidlock/parts/WeatherGlyph.qml"
+    source_sha256: "fa16f5dcdfa7098fb8693e0d73d0c553b4aaf698354defe4899bfcd2526862ec"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["kind", "size", "tint", "cloudColor", "animate", "motionScale", "shown", "clock"]
+    qml_signals: []
+    qml_methods: ["wave", "turn", "fall", "offsetX", "offsetY", "angle", "swell", "ink"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/OtherScreen":
+    source: "lucidlock/parts/OtherScreen.qml"
+    source_sha256: "a037436abd7e1df1ab0e44cebe28121e0376368a030ce1d564f6ec36cd06cdc6"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: []

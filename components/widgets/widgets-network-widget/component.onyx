@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/NetworkWidget":
+    source: "lucidwidgets/NetworkWidget.qml"
+    source_sha256: "23656daecff6b2efec21c80b578ca25ee987e20736b28982dd4ca543100cbef3"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["down", "up", "downHistory", "upHistory", "iface", "prevRx", "prevTx", "prevAt", "icon", "label", "value", "tint", "big"]
+    qml_signals: []
+    qml_methods: ["rate", "push", "take", "seedPreview"]

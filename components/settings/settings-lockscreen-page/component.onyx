@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockscreenPage":
+    source: "lucidprefs/LockscreenPage.qml"
+    source_sha256: "d3394c118958abebfc7d28ed8987bc4dc2fd5e450fab4f6f5cffa5b2b5e2dda7"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pageShown"]
+    qml_signals: []
+    qml_methods: []

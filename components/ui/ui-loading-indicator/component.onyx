@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/LoadingIndicator":
+    source: "lucidui/LoadingIndicator.qml"
+    source_sha256: "1802d7df0515138cdeaa412d8de97330e5c8ed9f6026d80a3360766d0b8436fe"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["running", "contained", "color", "t"]
+    qml_signals: []
+    qml_methods: []

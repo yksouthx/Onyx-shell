@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetLayer":
+    source: "lucidwidgets/WidgetLayer.qml"
+    source_sha256: "86dc4e51942d723058e18dfe1fc3582c1540f31947a10680e1b35c94580a2000"
+    native_type: "Variants"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["armed", "regrab", "rev", "Item", "stowing"]
+    qml_signals: []
+    qml_methods: ["arm", "onRawEvent", "onActiveToplevelChanged", "orderOf", "frameAt", "frameFor", "frameUnder", "report"]

@@ -1572,6 +1572,7 @@ dependencies = [
 name = "onyx-core"
 version = "0.1.0"
 dependencies = [
+ "onyx-language",
  "serde",
  "tempfile",
  "thiserror 2.0.21",
@@ -1587,6 +1588,7 @@ version = "0.1.0"
 dependencies = [
  "onyx-core",
  "onyx-fast-exec",
+ "onyx-language",
  "onyx-pulse",
  "serde",
  "serde_json",
@@ -1610,6 +1612,7 @@ dependencies = [
  "async-trait",
  "nix",
  "onyx-core",
+ "onyx-language",
  "serde",
  "serde_json",
  "tempfile",
@@ -1635,8 +1638,10 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
  "toml 0.9.12+spec-1.1.0",
+ "walkdir",
 ]
 
 [[package]]
@@ -1693,6 +1698,7 @@ dependencies = [
 name = "onyx-wallpaper"
 version = "0.1.0"
 dependencies = [
+ "onyx-language",
  "rand",
  "serde",
  "sha2",

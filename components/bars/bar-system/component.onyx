@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/System":
+    source: "lucidbar/System.qml"
+    source_sha256: "027bd0dc1dbd3b60bb4757341ed649fbbd82aeb361509f161793876e94ece08b"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["mprisMod", "view", "viewSwitching", "backlightDevice", "maxBrightness", "airplaneMode", "_preAirplaneWifi", "_preAirplaneBt", "pendingBrightness", "_lsblkDisks", "diskList", "selectedDisk", "diskDropdownOpen", "ramHistory", "cpuHistory", "ramPercent", "cpuPercent", "ramUsedGB", "ramTotalGB", "cpuTemp", "uptimeSecs", "_prevCpuTotal", "_prevCpuIdle", "tipKind", "Item", "tipViewKind", "tipShown", "tipOverPill", "tipOverCard", "tipAnimMs", "tipAnimEase", "tipDragging", "tipOnIcon", "sinkAvailable", "kbLayout", "kbLayoutName", "kbLayoutTries", "kbLayoutAgain", "gameModeOn", "gameModeBusy", "gameModeFailed", "ownOn", "ownBusy", "ownFailed", "key", "check", "date", "powerArmed"]
+    qml_signals: []
+    qml_methods: ["showView", "screenRect", "onStudioRequested", "setVolume", "toggleVolMute", "volumeIcon", "toggleAirplane", "pushSample", "setBrightness", "tipPick", "tipAim", "tipApplyView", "aimedView", "tipClose", "tipSetVolume", "deviceLabel", "nodeName", "readKbLayout", "onRawEvent", "onShowKbLayoutChanged", "setGameMode", "refreshGameMode", "ownSet", "ownRun", "ownAct", "ownDone", "refreshOwnTiles", "onSystemOwnTilesChanged", "onGameModeStatusCmdChanged", "powerPick", "toggleMicMute", "tileIcon", "tileLabel", "tileChecked", "tileAct", "picked", "blockPieces", "blockOpen", "blockShown", "gridSpan", "gridUsed", "gridExtra", "gridBox", "blockWidth", "blockItem", "blockStart", "sliderIcon", "sliderValue", "sliderMuted", "sliderMove", "sliderIconClick", "mediaSeek", "mediaPrev", "mediaToggle", "mediaNext", "mediaOpen", "gauge", "gaugeClick", "setMicVolume", "bigName", "bigSub", "headerAct", "hitBy"]

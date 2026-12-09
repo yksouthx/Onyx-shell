@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotSegments":
+    source: "lucidshot/ShotSegments.qml"
+    source_sha256: "7fe458a4f0b710544aab9fb19f9191923b480bce3b401a6402752a0ad4b64477"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["options", "current", "tipAbove", "disabled"]
+    qml_signals: ["picked"]
+    qml_methods: []

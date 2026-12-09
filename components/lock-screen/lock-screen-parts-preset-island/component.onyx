@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetIsland":
+    source: "lucidlock/parts/PresetIsland.qml"
+    source_sha256: "072d810f641e99a532507bb3fc084b7a7515ca1767e0f3279e6720f15763a584"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: ["dp"]

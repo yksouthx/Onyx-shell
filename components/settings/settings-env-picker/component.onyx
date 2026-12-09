@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/EnvPicker":
+    source: "lucidprefs/EnvPicker.qml"
+    source_sha256: "5399ce72e8487d81c272f9c5aa6721eb901ada2344798690701fd7d30fbbc76e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "heading", "noun", "items", "current", "previews", "showPreviews", "tonal", "setKind", "tonalSets", "filter"]
+    qml_signals: ["chosen"]
+    qml_methods: ["open", "openSets", "setNamed", "dismiss", "choose"]

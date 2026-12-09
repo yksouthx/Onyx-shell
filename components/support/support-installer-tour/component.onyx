@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/installer/Tour":
+    source: "support/installer/Tour.qml"
+    source_sha256: "72f6d9169d2dbadb660fbbca455c860de17bff27d3207d8451160c016646758b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["index", "seed"]
+    qml_signals: []
+    qml_methods: ["source", "go", "pick"]

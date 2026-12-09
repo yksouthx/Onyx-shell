@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BatteryPip":
+    source: "lucidprefs/BatteryPip.qml"
+    source_sha256: "01bed4b775ae1c544cbedc0e3e6cc0da4e2c1f2afe9f9b8bf44bc86ff5d3dfdb"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["charge", "charging"]
+    qml_signals: []
+    qml_methods: []

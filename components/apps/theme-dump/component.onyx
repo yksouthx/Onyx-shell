@@ -1,0 +1,11 @@
+import onyx-components
+
+component "theme-dump":
+    source: "theme-dump.qml"
+    source_sha256: "1921ba63e66a722f311c138890c7c21de68ea214b495d11464d09a49536ce723"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tries"]
+    qml_signals: []
+    qml_methods: []

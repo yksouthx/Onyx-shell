@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SpeedSlider":
+    source: "lucidprefs/SpeedSlider.qml"
+    source_sha256: "9c76304feba12bfa9ddb8f6c13efa9d6fe8515e51ef15f4819af3709188a7013"
+    native_type: "M3Slider"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["lengths", "length"]
+    qml_signals: ["picked"]
+    qml_methods: ["stopOf"]

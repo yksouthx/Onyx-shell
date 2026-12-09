@@ -1,0 +1,11 @@
+import onyx-components
+
+component "aod/AodNotifs":
+    source: "lucidaod/AodNotifs.qml"
+    source_sha256: "bf4947edbbd7e1db170729fa774032c9c10e39c0fedaf84c24b8c68731bdfd85"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tokens"]
+    qml_signals: []
+    qml_methods: []

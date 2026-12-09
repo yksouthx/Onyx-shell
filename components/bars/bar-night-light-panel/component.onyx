@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/NightLightPanel":
+    source: "lucidbar/NightLightPanel.qml"
+    source_sha256: "289df2404ac56af6a76a2eda1b19d0cb224566cce0a085961112f6e0c3b032dd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: ["settingsRequested"]
+    qml_methods: ["kelvinColor", "setAt"]

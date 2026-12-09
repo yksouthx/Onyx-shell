@@ -1,0 +1,11 @@
+import onyx-components
+
+component "emoji/MojiFace":
+    source: "lucidmoji/MojiFace.qml"
+    source_sha256: "91265c6781d7d80b54a50e64a6a27ee46b29bc7ed2d8db3a871d1282ed5306b6"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "query", "catIndex", "selIndex", "hoverIndex", "grabX", "grabY"]
+    qml_signals: ["closeRequested", "dragged"]
+    qml_methods: ["makeEntry", "listEntries", "searchEntries", "isFav", "toggleFav", "activate", "moveSel", "defaultCat", "setTab"]

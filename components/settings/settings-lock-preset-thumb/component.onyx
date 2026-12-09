@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockPresetThumb":
+    source: "lucidprefs/LockPresetThumb.qml"
+    source_sha256: "b9ab185005b82b8a6bfed34fbb4ae8d9bac99acb3b2d7d314b742b9e770529bb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["preset", "name", "current", "s"]
+    qml_signals: ["chosen"]
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/ListRow":
+    source: "lucidlumen/ListRow.qml"
+    source_sha256: "f7448ea97b41f921ec839900383acbdd37e680c04e0c07b631fac3f016540527"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dropping", "enter", "pop", "point"]
+    qml_signals: []
+    qml_methods: ["neighbourSelected"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/TextField":
+    source: "lucidui/TextField.qml"
+    source_sha256: "35ceb905893a90b4d7d6cfa56f82fb43eb1e0cc28d02b5c0021e286676b0696d"
+    native_type: "FocusScope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["variant", "alias", "label", "placeholder", "icon", "supporting", "error", "clearable", "password", "containerColor"]
+    qml_signals: ["accepted", "textEdited", "escaped"]
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Status":
+    source: "lucidlock/parts/Status.qml"
+    source_sha256: "85ddab057ec15d596045903081dcfe6a0221c6e3eb668a17374d6ba767f4e468"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["toneOf"]

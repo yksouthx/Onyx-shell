@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/ThemePage":
+    source: "lucidprefs/ThemePage.qml"
+    source_sha256: "ddaaea7fed7d5ce1b3c876dacf2d30ab8fe9d1c504ae96d75dd70f84daccf01d"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["inSheet", "appliedWallpaper", "again", "tries", "dragging"]
+    qml_signals: []
+    qml_methods: ["applyTheme", "applyWallpaper", "tileWidth", "tileHeight", "onThemeDeleteRequested", "restart", "fill", "onWallpaperDeleteRequested", "onLiveWallpapersChanged", "onWallpapersChanged", "syncThemeTiles", "onThemeCatalogueChanged", "commitOrder", "reindex"]

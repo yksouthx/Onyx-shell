@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AppPicker":
+    source: "lucidprefs/AppPicker.qml"
+    source_sha256: "52375df5f789684c21d033d5d2bd0ce731bbf491dd3598e4e79b50fd2309583a"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "workspace", "heading", "items", "filter"]
+    qml_signals: ["chosen"]
+    qml_methods: ["open", "dismiss", "choose"]

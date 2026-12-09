@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/ButtonGroup":
+    source: "lucidui/ButtonGroup.qml"
+    source_sha256: "863dc37c9aa25f99b2262a623b6043f156852b6d70039f351a294ad946550183"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["options", "current", "size", "equalWidth", "showCheck", "widest"]
+    qml_signals: ["picked"]
+    qml_methods: []

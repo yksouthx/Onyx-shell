@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SettingRow":
+    source: "lucidprefs/SettingRow.qml"
+    source_sha256: "46cbe1040719d319de54ce45909d1317260289ea87dbb281cee3c1afd6e10a29"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["groupFirst", "groupLast", "title", "description", "enabled", "disabledReason", "stacked", "showDivider", "monoTitle", "resetKey", "resetAction", "resetVisible", "resetTitle", "resetBody", "warning"]
+    qml_signals: []
+    qml_methods: ["flash"]

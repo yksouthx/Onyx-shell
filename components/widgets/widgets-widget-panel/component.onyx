@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetPanel":
+    source: "lucidwidgets/WidgetPanel.qml"
+    source_sha256: "cedd1467675219b6958d6d5de087e8ac02d2793e252a4233f28764439e9c6d29"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "reveal", "slidingIn", "tab", "category", "query", "layoutsWanted", "clearArmed", "cardsRev", "uid", "wtype", "wvariant", "carried", "natW", "natH", "grabX", "grabY", "fromScale", "lift", "fade", "guideX", "guideY", "landing", "doomed", "wallpaper"]
+    qml_signals: []
+    qml_methods: ["matches", "cardMatches", "presetMatches", "close", "addCard", "flash", "openCardMenu", "cardsHere", "pickUp", "carry", "letGo", "drop", "abandon", "wheel", "stepTab", "onCountChanged", "onDataChanged", "inView"]

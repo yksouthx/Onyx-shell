@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Startup":
+    source: "Startup.qml"
+    source_sha256: "1db9e3ddd457c47eff7cf800eb3bdde827e8e5ebebef887bf9c4dae8b9a0ac7a"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleInstalled", "moduleProbed", "session", "configApps", "configVars", "facts", "configProbed", "xdgEntries", "xdgTarget", "xdgProbed", "xdgBusy", "ready", "current", "moved", "lines"]
+    qml_signals: []
+    qml_methods: ["parseList", "saveApps", "entryCommand", "installedApps", "addApp", "addCommand", "setApp", "removeApp", "runApp", "iconOf", "programOf", "ownCommand", "saveVars", "nameProblem", "adviceFor", "addVar", "setVar", "removeVar", "varState", "refreshConfig", "take", "adopt", "refresh", "setXdg", "xdgTwin", "luaStr", "write", "onLoadedChanged"]

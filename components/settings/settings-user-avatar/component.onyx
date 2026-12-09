@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/UserAvatar":
+    source: "lucidprefs/UserAvatar.qml"
+    source_sha256: "f14df301bf2bbb69965ee814ec4f53a7e5bbcdda143718e5186b8e511a57a16f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["user", "size", "editable", "showAdmin"]
+    qml_signals: ["clicked"]
+    qml_methods: ["onAvatarRevChanged"]

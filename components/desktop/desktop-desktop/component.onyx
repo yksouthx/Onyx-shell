@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/Desktop":
+    source: "luciddesktop/Desktop.qml"
+    source_sha256: "1ddb163d3e9b83280b5cc6e3ee3451ad0ca35a7f7c5bb5b1652e5d134384a404"
+    native_type: "Variants"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["lifting", "grabbing", "ax", "ay", "bx", "by", "dragging", "armed", "lift", "additive"]
+    qml_signals: []
+    qml_methods: ["run", "onRawEvent", "onActiveChanged", "onMenuRequested", "onGrabTickChanged", "begin", "publish", "track", "finish"]

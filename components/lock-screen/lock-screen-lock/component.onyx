@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/Lock":
+    source: "lucidlock/Lock.qml"
+    source_sha256: "84f9730dbe4340a2b8e484e8003d399db840dfeb23ccaaca6d8bc75c8f02f446"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["onLockedChanged"]

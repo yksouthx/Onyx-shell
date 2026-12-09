@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/TrayPileIcon":
+    source: "lucidbar/TrayPileIcon.qml"
+    source_sha256: "c6bf34786d9103b4cb5d4b5cc669829fcc21eef19835d01a7db57dccada558e4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tray", "present"]
+    qml_signals: []
+    qml_methods: []

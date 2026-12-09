@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DeviceGlyph":
+    source: "lucidprefs/DeviceGlyph.qml"
+    source_sha256: "dc159c6c9c2131461a7bbcf80515d92d119ba613c404651cc29c0756556a3b4b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["kind", "color", "size"]
+    qml_signals: []
+    qml_methods: []

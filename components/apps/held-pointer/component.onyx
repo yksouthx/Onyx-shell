@@ -1,0 +1,11 @@
+import onyx-components
+
+component "HeldPointer":
+    source: "HeldPointer.qml"
+    source_sha256: "7b9af2e47869c5f5a0aa4fea02dea0fbe7a209cc8d3f88351d485807c6afb2d7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["held", "cursor", "surface", "Item"]
+    qml_signals: []
+    qml_methods: []

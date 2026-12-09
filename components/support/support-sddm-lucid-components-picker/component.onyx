@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Picker":
+    source: "support/sddm/lucid/components/Picker.qml"
+    source_sha256: "dd9a4ca5f33245945a36af25649f130e81176d5c5711b2fd6cdb6e4bd45e3d3c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["live", "kind", "rect", "above", "k", "f", "hi", "kbd"]
+    qml_signals: ["closed"]
+    qml_methods: ["groupH", "rowTop", "track", "split", "titleOf", "subOf", "trailOf", "labelW", "choose", "show", "move", "seek", "onSheetChanged"]

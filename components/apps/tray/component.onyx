@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Tray":
+    source: "Tray.qml"
+    source_sha256: "1d9a523d1367e88b2bfab8780470ef1416f2f092a73c5164621a6fc41a87ad4f"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["isElectron", "keyOf", "isBuiltin", "isHidden", "setHidden", "nameOf", "plain", "detailOf", "wantsYou", "rankOf", "ordered", "iconSource", "slotOf", "label"]

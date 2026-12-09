@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/Snackbar":
+    source: "lucidlumen/Snackbar.qml"
+    source_sha256: "4cba7a6e6e5d316ffe094eb75051ea93c021bd243210c341341992dad7940234"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["message", "action", "payload", "shown"]
+    qml_signals: ["acted"]
+    qml_methods: ["show"]

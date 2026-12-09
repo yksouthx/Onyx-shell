@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Peek":
+    source: "lucidlens/Peek.qml"
+    source_sha256: "f16ef4539fcde58b4355c7cd206a9356d26ba9c10663153aa1d237cb090cfd44"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

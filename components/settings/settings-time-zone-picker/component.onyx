@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/TimeZonePicker":
+    source: "lucidprefs/TimeZonePicker.qml"
+    source_sha256: "97ddf0e40c058d6a34c3cc2055eca29fbc68fce49729c7112c6945eb5f8f0c38"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "zones", "filter"]
+    qml_signals: []
+    qml_methods: ["open", "scrollToCurrent", "dismiss", "choose"]

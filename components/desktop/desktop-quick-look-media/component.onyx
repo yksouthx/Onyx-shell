@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/QuickLookMedia":
+    source: "luciddesktop/QuickLookMedia.qml"
+    source_sha256: "fe77399479eb7fc86954aba82432cd9ee0f0cef2a7444ed2f4afe38ef57e2992"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["source", "video"]
+    qml_signals: []
+    qml_methods: []

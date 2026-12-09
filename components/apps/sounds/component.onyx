@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Sounds":
+    source: "Sounds.qml"
+    source_sha256: "f7fa3705d2181992c76ed5a62076c2063ffaa959766d6319eade87d8970c981c"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["lastPlayed", "pending", "pendingVolume"]
+    qml_signals: []
+    qml_methods: ["notifKey", "paVolume", "play", "event", "feedback", "sequence", "list"]

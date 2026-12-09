@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/StatusBar":
+    source: "lucidlumen/StatusBar.qml"
+    source_sha256: "2610d3b6447fe411ede025161fd1dd70c197b612ac1ee25c3c305876e814607a"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

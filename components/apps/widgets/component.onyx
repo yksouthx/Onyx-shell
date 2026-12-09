@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Widgets":
+    source: "Widgets.qml"
+    source_sha256: "4880b9276ba2e2b117aa546c35389436a36b9874901a51d93904142c96f8a2e7"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["loaded", "needsLift", "nextId", "topZ", "canvasW", "canvasH", "editUid", "dragUid", "menuUid", "liveUid", "rect", "marquee", "selection", "presetId", "userPresets", "lastLayout", "laidScale", "stash", "desktopLayout", "panelScreen", "spotUid", "landingUid"]
+    qml_signals: ["spawned"]
+    qml_methods: ["typeAt", "variantAt", "resizable", "sizeScale", "freshSize", "sizeLimits", "allOptions", "optionsFor", "defaultOptions", "indexOf", "countOfType", "countOfVariant", "freeSpot", "setLive", "isOnScreen", "snapBox", "nearestSnap", "spawn", "spawnAt", "openPanel", "closePanel", "togglePanel", "close", "purge", "closeAll", "closeType", "setPos", "setPinned", "togglePinned", "setVariant", "cycleVariant", "setSize", "resetSize", "setScale", "setScreen", "setOption", "setOptions", "select", "clearSelection", "raise", "readOption", "edited", "touched", "refreshDesktop", "primaryScreen", "onPrimary", "liveCount", "entryOf", "snapshot", "presetAt", "userPresetNamed", "presetLayout", "layoutOf", "clusterExtents", "rescaled", "screenNamed", "fitToScale", "presetFromDesktop", "savePreset", "deletePreset", "isContentKey", "holdsContent", "mergeOpts", "arrange", "applyPreset", "restoreLast", "liftOntoFullBoard", "save", "serialise", "restore", "onLoadedChanged", "onInterfaceScaleChanged", "onActiveChanged"]

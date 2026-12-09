@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LauncherPage":
+    source: "lucidprefs/LauncherPage.qml"
+    source_sha256: "28843c96af278bf22dae451335183d501be79022bac9c52a83d259445ca38243"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

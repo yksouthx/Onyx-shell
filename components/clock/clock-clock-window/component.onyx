@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/ClockWindow":
+    source: "lucidclock/ClockWindow.qml"
+    source_sha256: "2b781d4b2f936260970fd9a87dbeac3fb7e38239920545b53be4181283eaecd3"
+    native_type: "FloatingWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["page", "switching", "Item", "upper", "lower", "settled", "visited", "entry", "slot", "rowTop", "swell"]
+    qml_signals: []
+    qml_methods: ["indexOf", "go", "present", "toast", "pickTime", "openMenu", "editReminder", "letGo", "follow", "onActiveRowChanged", "onRowTopChanged", "primaryAction", "handleKey"]

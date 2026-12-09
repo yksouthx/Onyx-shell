@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/InfoPanel":
+    source: "lucidlens/InfoPanel.qml"
+    source_sha256: "927353e7eaeb994754e8ab7f001b802c13f96c9045fcac50276f1c9b243abcee"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["title", "rows"]
+    qml_signals: []
+    qml_methods: ["row", "videoRows", "path"]

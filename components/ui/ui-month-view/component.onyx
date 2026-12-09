@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/MonthView":
+    source: "lucidui/MonthView.qml"
+    source_sha256: "7da7335a473cf0d914bae408a02d5d4c7b2720c1407e53e8f7d53c1446954d7d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["year", "monthIndex", "selected", "cell", "slideX", "mondayFirst", "showHeader", "showNav", "ink", "inkDim", "accent", "fgAccent", "pickFill", "pickInk", "markColor", "thisMonth"]
+    qml_signals: ["picked"]
+    qml_methods: ["page", "goToday", "onCheckedDayChanged"]

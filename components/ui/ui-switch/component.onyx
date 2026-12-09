@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Switch":
+    source: "lucidui/Switch.qml"
+    source_sha256: "2f795e8375032221796a1de1f7d8e34c332773b25ad1045a0779415098504133"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["checked", "disabled", "icons", "d", "pos"]
+    qml_signals: ["toggled"]
+    qml_methods: []

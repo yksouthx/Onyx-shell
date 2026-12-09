@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/WallpaperSheetTop":
+    source: "lucidedit/WallpaperSheetTop.qml"
+    source_sha256: "5fb81324228a3b597a3c4077f6c01921f39198a4e47a99a2ee5487b3f746e6a0"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

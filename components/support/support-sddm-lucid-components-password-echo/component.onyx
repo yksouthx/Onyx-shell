@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/PasswordEcho":
+    source: "support/sddm/lucid/components/PasswordEcho.qml"
+    source_sha256: "27193dbf3b07204d0637f1717e79a37576b453a178d1a6dc12f4837483c72e1e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "reveal", "busy", "selectionStart", "selectionEnd", "color", "band", "picked", "edge", "font", "dot", "gap", "tint", "wave", "swell", "bag", "last", "was", "serial", "grow", "pop", "lit", "melt", "settle", "twist", "gone", "shut", "pick", "shown"]
+    qml_signals: []
+    qml_methods: ["draw", "sync", "bury"]

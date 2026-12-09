@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/AdjustSlider":
+    source: "lucidlens/AdjustSlider.qml"
+    source_sha256: "6bd5e57f9014bcab20d3c58067adaceafdb63abae404256c7d452f459bd0c6e2"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["label", "from", "to", "origin", "value", "stepSize", "unit", "decimals", "disabled", "valueText", "live"]
+    qml_signals: ["changing", "changed"]
+    qml_methods: ["snap", "at"]

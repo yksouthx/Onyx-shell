@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/NotificationsPage":
+    source: "lucidprefs/NotificationsPage.qml"
+    source_sha256: "36577cad1eccf2d1cc832dc7c34c6d4f069fb6155827026b295ef7fdfd62a1cb"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tick"]
+    qml_signals: []
+    qml_methods: []

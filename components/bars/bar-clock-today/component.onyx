@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ClockToday":
+    source: "lucidbar/ClockToday.qml"
+    source_sha256: "f0413f119897729518f7c09568145801f8d4c8068a3025c7bfd90a2af964aefa"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "date"]
+    qml_signals: ["addRequested"]
+    qml_methods: []

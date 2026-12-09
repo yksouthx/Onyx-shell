@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DisplayTrial":
+    source: "lucidprefs/DisplayTrial.qml"
+    source_sha256: "c5e6433ba7e8c0e78a5f54b03290b83b576acd81c1706038f32d0a5f8aff634b"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["live", "up"]
+    qml_signals: []
+    qml_methods: ["onOnTrialChanged"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/ReminderEditor":
+    source: "lucidclock/ReminderEditor.qml"
+    source_sha256: "62779c5171e4db85800b6b4df58ff796c6e8f43db1b96c995b6a8cf539f23157"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "win", "shown", "item", "year", "month", "day", "hour", "minute", "repeat", "calendarOpen"]
+    qml_signals: []
+    qml_methods: ["ask", "close", "stepDay", "save"]

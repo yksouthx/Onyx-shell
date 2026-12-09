@@ -1,0 +1,11 @@
+import onyx-components
+
+component "icons/TonalIcon":
+    source: "lucidicons/TonalIcon.qml"
+    source_sha256: "17b3bdcdd007987b697d04d14436d7f0d6cfa87826102f51f26c5d443b9b2f69"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["slot", "set", "size", "hovered", "scaleHint"]
+    qml_signals: []
+    qml_methods: []

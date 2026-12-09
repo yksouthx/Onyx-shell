@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AudioStreamRow":
+    source: "lucidprefs/AudioStreamRow.qml"
+    source_sha256: "afb33e32aa4cf23cb7529cfedef65d55affb5b745d731c476a7794139d0fb0c8"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["expanded"]
+    qml_signals: ["expandRequested"]
+    qml_methods: []

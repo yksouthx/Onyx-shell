@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/PasswordEcho":
+    source: "lucidui/PasswordEcho.qml"
+    source_sha256: "8bd5e576a9b7080367a6f4f36a3a869919de6a1dc2618a3346dbcaeb4160e585"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "reveal", "busy", "selectionStart", "selectionEnd", "color", "band", "picked", "edge", "font", "dot", "gap", "tint", "wave", "swell", "bag", "last", "was", "serial", "grow", "pop", "lit", "melt", "settle", "twist", "gone", "shut", "pick", "shown"]
+    qml_signals: []
+    qml_methods: ["draw", "sync", "bury"]

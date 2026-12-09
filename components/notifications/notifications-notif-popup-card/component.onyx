@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifPopupCard":
+    source: "lucidnotif/NotifPopupCard.qml"
+    source_sha256: "e805d2da866cff515862ffd8bfec4116422712ba507e49388adcceae4dd252e5"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["notification", "surfaceColor", "borderColor", "radius", "sidePadding", "throwSide", "swapOffset", "moved"]
+    qml_signals: []
+    qml_methods: ["defaultAction", "activate"]

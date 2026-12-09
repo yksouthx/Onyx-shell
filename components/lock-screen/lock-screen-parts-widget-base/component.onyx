@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/WidgetBase":
+    source: "lucidlock/parts/WidgetBase.qml"
+    source_sha256: "a0e09f22e371f0667ef64fc3d3813a768d3bfb9b3e252d0c96b1bc965575d668"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "lock", "opts", "align", "avail", "availH", "screenH", "focusK", "shrinkTo", "carded", "tonal", "onCard", "greeter", "preview", "editing", "hasContent"]
+    qml_signals: []
+    qml_methods: ["dp", "kp", "xFor"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KeybindsPage":
+    source: "lucidprefs/KeybindsPage.qml"
+    source_sha256: "60dcb27eef63be87dfae3647bff7c11016f8335fff95bff03b9660eeedcb6edf"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["query", "deskRecording"]
+    qml_signals: []
+    qml_methods: ["onCapturingChanged"]

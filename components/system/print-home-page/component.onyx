@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/HomePage":
+    source: "lucidprint/HomePage.qml"
+    source_sha256: "ab83d034aa226e165171b3fa67ef821a9e75e7cb60200a8f5c71307fe3fe9339"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["working"]
+    qml_signals: []
+    qml_methods: []

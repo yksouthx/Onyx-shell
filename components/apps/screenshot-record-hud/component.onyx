@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/RecordHud":
+    source: "lucidshot/RecordHud.qml"
+    source_sha256: "924e0e5f793112adc7962798cfbc492c31a6d71a90f881b2c273565a51c76899"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dragX", "dragY", "point"]
+    qml_signals: []
+    qml_methods: ["onEditorSettledChanged", "onShowRequested"]

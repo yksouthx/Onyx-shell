@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/LauncherGrid":
+    source: "lucidui/LauncherGrid.qml"
+    source_sha256: "e262727b9089430d4ad3a29139002060e927f7142e770e945f1497f266968e9d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["lit"]
+    qml_signals: []
+    qml_methods: []

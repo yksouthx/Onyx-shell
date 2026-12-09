@@ -1,0 +1,11 @@
+import onyx-components
+
+component "installer":
+    source: "installer.qml"
+    source_sha256: "2bd202f39b05a144e01259f6670a4f93f5c525890290d964d85d8779f026a142"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["off", "sddmThere", "dm", "hyprNow", "mode", "seed"]
+    qml_signals: []
+    qml_methods: ["toggle", "locked", "subOf", "isOn", "install", "leave", "logOut", "windowClosed"]

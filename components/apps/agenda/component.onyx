@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Agenda":
+    source: "Agenda.qml"
+    source_sha256: "2e168f71dd6ee69b013965bc861a69c25e3c31519be5aabc9b5be96437cb6f6c"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["alias", "feedsBusy", "tick", "ringing", "snoozedUntil", "dismissedAt", "checkedDay", "minuteKey", "items", "feeds", "events", "status"]
+    qml_signals: []
+    qml_methods: ["dayStart", "occursOn", "nextAt", "upcoming", "forDay", "hasOn", "add", "update", "remove", "timeText", "untilText", "repeatText", "addFeed", "removeFeed", "refreshFeeds", "snooze", "dismiss", "prune", "check"]

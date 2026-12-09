@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Lens":
+    source: "lucidlens/Lens.qml"
+    source_sha256: "0750b77e31f2068d503b4cf2b46d9219cd0832e2b27aa3892fefaa0f614040b5"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["home", "ready", "caps", "_nextId", "_pending", "_queue", "_nextWin", "focusedWindow", "alias", "stateReady", "_whenReady", "lumen", "lumenRev", "width", "height", "filmstrip", "background", "checker", "wheel", "wrap", "slideSecs", "shuffle", "escCloses", "confirmTrash", "tool", "ink", "inkSize", "fillShapes", "cropRatio", "videos", "autoplay", "loopVideos", "volume", "muted", "exactTrim"]
+    qml_signals: ["folderEvent", "thumbEvent", "progressEvent"]
+    qml_methods: ["call", "receive", "normalise", "parentOf", "nameOf", "extOf", "uriOf", "titleOf", "placeOf", "qtShows", "animatedKind", "vectorKind", "videoKind", "liveKind", "turnableKind", "sortOf", "naturalKey", "natural", "sorted", "sortLabel", "sizeText", "dateText", "whenText", "timeText", "takenText", "whenReady", "openPaths", "closeWindow", "quitWhenIdle", "open", "count"]

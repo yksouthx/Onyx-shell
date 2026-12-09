@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/QuickLook":
+    source: "luciddesktop/QuickLook.qml"
+    source_sha256: "e69df28ff1327601fcc1bfa34c0dc88dab27fdddbe678ac6dc0767de44dcb608"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "t", "body"]
+    qml_signals: ["closed"]
+    qml_methods: ["lerp", "take"]

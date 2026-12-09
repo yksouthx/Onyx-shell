@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/AlarmCard":
+    source: "lucidclock/AlarmCard.qml"
+    source_sha256: "a76e722c431dca4ef21d40b2447939db3e429a3b0677adf709c3589aa976835a"
+    native_type: "GroupRow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "win", "alarm", "expanded", "tick"]
+    qml_signals: ["expandRequested", "removeRequested"]
+    qml_methods: ["send", "setDays", "toggleDay", "commitLabel", "soundMenu", "onActiveFocusChanged"]

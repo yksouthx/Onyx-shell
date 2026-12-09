@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/MaterialShape":
+    source: "lucidui/MaterialShape.qml"
+    source_sha256: "1346f6949b04a994b6ee11c15e5f5919ca54a74ff867c09050cf550bc5cc98d7"
+    native_type: "Shape"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shape", "to", "morph", "held", "hold", "color", "spin"]
+    qml_signals: []
+    qml_methods: ["_radii"]

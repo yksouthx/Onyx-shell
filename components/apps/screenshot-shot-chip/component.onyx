@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotChip":
+    source: "lucidshot/ShotChip.qml"
+    source_sha256: "bdcac8dd90787470760804ac2e609a145b98b9398f7cb6a8362adf752d5d9edb"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "icon", "strong", "tabular"]
+    qml_signals: []
+    qml_methods: []

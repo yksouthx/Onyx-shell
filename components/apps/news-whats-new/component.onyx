@@ -1,0 +1,11 @@
+import onyx-components
+
+component "news/WhatsNew":
+    source: "lucidnews/WhatsNew.qml"
+    source_sha256: "50818c13a8d4aff69a2c68ed9e43e33904c11776178dc30b639a1c8cb805531e"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["open", "markup", "size", "path", "alt"]
+    qml_signals: []
+    qml_methods: ["shotWidth", "show", "hide", "maybeAnnounce", "onLockedChanged", "open", "close", "status", "onWhatsNewRequested", "css"]

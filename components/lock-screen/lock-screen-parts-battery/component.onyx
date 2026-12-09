@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Battery":
+    source: "lucidlock/parts/Battery.qml"
+    source_sha256: "0e42052d428f11027e6eeb5381c5f9e1f2ff43c594833de9c87c20ab22f7dab6"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

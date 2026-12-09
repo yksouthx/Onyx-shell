@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcBlock":
+    source: "lucidcc/CcBlock.qml"
+    source_sha256: "31962e5192c5652164cd4647af7805c63f37ed0edc13889ecd121117972230be"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["kind", "keys", "host", "cols", "bigCols", "gap", "standing", "look", "cards", "classic", "tipKey"]
+    qml_signals: []
+    qml_methods: ["gaugeCols", "shapeOf", "pieceBox", "pieceAt"]

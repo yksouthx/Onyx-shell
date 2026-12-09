@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StorageCleanRow":
+    source: "lucidprefs/StorageCleanRow.qml"
+    source_sha256: "83e7f730e2a2addd77bb8500cb74fb79b18ebe35589489280fd223a10fd4f33c"
+    native_type: "SettingRow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pal"]
+    qml_signals: []
+    qml_methods: []

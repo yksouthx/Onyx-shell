@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetDeck":
+    source: "lucidlock/parts/PresetDeck.qml"
+    source_sha256: "3fa23ad861450a6e7bd1dd10d2278ada4657a2382e393cb65b6c7346719a1ccc"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "soloK"]
+    qml_signals: []
+    qml_methods: ["dp", "midY"]

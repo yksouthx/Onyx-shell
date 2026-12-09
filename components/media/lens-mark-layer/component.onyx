@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/MarkLayer":
+    source: "lucidlens/MarkLayer.qml"
+    source_sha256: "8b2111176977dab4d991d763d09e5fc94671ed7c3f3e9bee9bcc2ebd5f444b5b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["marks", "draft", "Item", "longSide", "m"]
+    qml_signals: []
+    qml_methods: ["smooth", "bounds", "head", "componentFor"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/KeysChip":
+    source: "lucidlock/parts/KeysChip.qml"
+    source_sha256: "a3fd8922538d90f5468ab5f70877419ddee4683f77df5eb85fb720c334989a11"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "on", "base"]
+    qml_signals: ["toggled"]
+    qml_methods: ["dp"]

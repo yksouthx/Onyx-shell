@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/WallpaperPills":
+    source: "luciddocks/WallpaperPills.qml"
+    source_sha256: "742ad9b054ccbf29b4b2038d83f0681e6e038cbe38420b8015ff27499e86478c"
+    native_type: "WallpaperSlots"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["pillX"]

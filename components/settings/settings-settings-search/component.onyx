@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SettingsSearch":
+    source: "lucidprefs/SettingsSearch.qml"
+    source_sha256: "57d4dbac385be101c5a4d36068e5c73371a9115ed0e280c63fa5243a5f29fa30"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["railT", "alias"]
+    qml_signals: ["moved", "accepted", "escaped"]
+    qml_methods: ["focusInput", "clear"]

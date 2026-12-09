@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/LampPage":
+    source: "lucidprint/LampPage.qml"
+    source_sha256: "2545e65fb809944ef9ac9c534f7e9abc6965d645724b7ee086b1fbd7963420f5"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["printer", "shown", "pick"]
+    qml_signals: []
+    qml_methods: ["codeLink"]

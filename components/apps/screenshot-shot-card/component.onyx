@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotCard":
+    source: "lucidshot/ShotCard.qml"
+    source_sha256: "f35651dbe1badbad9fa9ec41903734740078b79c0263250471ed7775f00ad020"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stack", "entry", "life", "armed", "done"]
+    qml_signals: []
+    qml_methods: ["sizeText", "say", "act"]

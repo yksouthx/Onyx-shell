@@ -1,0 +1,11 @@
+import onyx-components
+
+component "WeatherSource":
+    source: "WeatherSource.qml"
+    source_sha256: "ea048738d4615ac1001d1db3741faba303d10e9d51bba8998228351c705089e4"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["report", "fetchedAt", "fetchedKey", "lastError", "busy"]
+    qml_signals: []
+    qml_methods: ["kindFor", "descFor", "toF", "ensure", "refresh", "compass", "store"]

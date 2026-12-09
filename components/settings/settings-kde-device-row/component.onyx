@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeDeviceRow":
+    source: "lucidprefs/KdeDeviceRow.qml"
+    source_sha256: "d1e5b38d2a44f25504ba485040147b6c1d46c43d6bd91409b4723035641ff8ac"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["expanded"]
+    qml_signals: ["opened", "expandRequested"]
+    qml_methods: []

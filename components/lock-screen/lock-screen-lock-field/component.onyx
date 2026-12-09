@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockField":
+    source: "lucidlock/LockField.qml"
+    source_sha256: "e04e4eddcdf212f2bf8be4dd7c3438ab1cf1d16352f65579eba90b63dbe4242b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["reveal", "vacant", "collapse", "ringK", "swell", "rattle", "glow", "hop", "pop", "shownK"]
+    qml_signals: []
+    qml_methods: ["span", "focusInput", "pin", "clear", "submit", "onFailed"]

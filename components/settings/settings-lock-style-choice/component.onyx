@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockStyleChoice":
+    source: "lucidprefs/LockStyleChoice.qml"
+    source_sha256: "2db0f081b41258485b4a505c0c7bde5335b4d7d2b55b6b38016ba2318478b14c"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "label", "on"]
+    qml_signals: ["clicked"]
+    qml_methods: []

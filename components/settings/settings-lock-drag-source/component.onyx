@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockDragSource":
+    source: "lucidprefs/LockDragSource.qml"
+    source_sha256: "0b8b9a0a73e2b12232c5dcd385fabb2755e02a02a594932640a6c53d7d7ef481"
+    native_type: "MouseArea"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["type", "editor", "point", "carrying", "travelled"]
+    qml_signals: ["tapped"]
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcGauge":
+    source: "lucidcc/CcGauge.qml"
+    source_sha256: "eab1462586bc1c44bee026983bfa93d72db843c37650fefb36987e815d44e4bd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "center", "centerIcon", "label", "detail", "tone", "clickable", "look", "icon", "history", "grows"]
+    qml_signals: ["clicked"]
+    qml_methods: []

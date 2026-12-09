@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockAuthCard":
+    source: "lucidlock/LockAuthCard.qml"
+    source_sha256: "7cfccea6f2fe637fb3c59952f23f023e023132d99bd79f7014d129933443441b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["authStyle", "collapse", "quiet", "greeterLook", "keyTokens"]
+    qml_signals: []
+    qml_methods: ["focusInput", "discard"]

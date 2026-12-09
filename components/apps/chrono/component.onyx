@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Chrono":
+    source: "Chrono.qml"
+    source_sha256: "f1e9829a20859bdb8dfb24ad6733bc515ae34617a2af370264e13f0072760768"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["now", "alias", "today", "timers", "swRunning", "swStart", "swBank", "laps", "pomoPhase", "pomoRound", "pomoRunning", "pomoEndsAt", "pomoLeft", "pomoSpan", "pomoQuiet", "pomoDay", "pomoDone", "pomoFocusMs"]
+    qml_signals: ["finished"]
+    qml_methods: ["remaining", "clock", "countdown", "phaseMinutes", "phaseLabel", "uid", "label", "update", "addTimer", "pause", "resume", "toggle", "reset", "extend", "rename", "remove", "clearFinished", "swToggle", "swLap", "swReset", "dayKey", "rollDay", "pomoUsePreset", "pomoLog", "pomoSyncQuiet", "pomoResync", "pomoBegin", "pomoStart", "pomoToggle", "pomoExtend", "pomoAdvance", "pomoSkip", "pomoStop", "check", "onPomodoroFocusChanged", "onPomodoroShortChanged", "onPomodoroLongChanged", "onDoNotDisturbChanged", "onLoadedChanged", "start", "stopwatch", "pomodoro", "pomodoroSkip", "pomodoroStop", "pomodoroAdd", "status"]

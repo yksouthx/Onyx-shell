@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Xkb":
+    source: "Xkb.qml"
+    source_sha256: "38834eac97405ed74368a7bf0f6ea109a1ad1bdff9f25f75ca5195d9cb73edeb"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["loaded", "layoutNames", "variantNames", "optionNames", "entries"]
+    qml_signals: []
+    qml_methods: ["parse", "nameOf", "optionName"]

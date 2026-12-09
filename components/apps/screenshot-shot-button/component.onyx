@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotButton":
+    source: "lucidshot/ShotButton.qml"
+    source_sha256: "c87f05e9ced5e8356ad7c1de22207f40b8fa0bf20c759bc4715dfd8047c3d472"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "tip", "checked", "disabled", "badge", "tipAbove", "activeFill", "activeInk", "ink", "size", "dot"]
+    qml_signals: ["clicked"]
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifSurface":
+    source: "lucidnotif/NotifSurface.qml"
+    source_sha256: "1de9e6f8de71ff1530143dea12309ba4e5a796321c03b7005abcef77246ae190"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["notification", "topRadius", "bottomRadius", "groupCount", "groupKey", "inGroup", "fresh", "interactive", "redacted", "arrivalGlow", "moved"]
+    qml_signals: []
+    qml_methods: []

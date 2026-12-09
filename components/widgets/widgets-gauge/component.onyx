@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/Gauge":
+    source: "lucidwidgets/Gauge.qml"
+    source_sha256: "313a5d4b72e2e7800be648e88114846e02c18daca328cf1fc5f3a745d4da9d13"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "thickness", "trackColor", "fillColor", "startAngle", "sweep", "animated"]
+    qml_signals: []
+    qml_methods: []

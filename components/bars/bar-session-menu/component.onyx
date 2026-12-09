@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/SessionMenu":
+    source: "lucidbar/SessionMenu.qml"
+    source_sha256: "563eb5efe106a6e5df059940c5129576c24b285fc54c21d998eb4de0184e4fa4"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["canHibernate", "armed", "uptime"]
+    qml_signals: []
+    qml_methods: ["run"]

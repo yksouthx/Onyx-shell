@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Ring":
+    source: "lucidlock/parts/Ring.qml"
+    source_sha256: "2b37a6018fad32e97e67c6b11b57c7e1efaa0aadff659f27ecb16e321d060e20"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "value", "thickness", "color", "trackColor", "wavy", "animated", "_v"]
+    qml_signals: []
+    qml_methods: ["_wavePoints"]

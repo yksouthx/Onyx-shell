@@ -32,7 +32,7 @@ attribute it to a particular implementation sequence.
 | --- | --- |
 | Rust workspace | Nine members: `onyx-core`, `onyx-pulse`, `onyx-fast-exec`, `onyx-wallpaper`, `onyx-core-daemon`, `onyxctl`, `onyx-wallpaper-cli`, `onyx-shell`, `onyx-land` |
 | C application | `apps/onyx-term`, built independently with CMake; not a Cargo workspace member |
-| Configuration | `configs/core.toml`, `components.toml`, `shell.toml`, `widgets.toml`, `wallpaper.toml`, and a workspace manifest |
+| Configuration | `configs/core.onyx`, `components.onyx`, `desktop.onyx`, `widgets.onyx`, `wallpaper.onyx`, and `workspaces/1.onyx` |
 | Documentation | Architecture, configuration, core, Pulse, Fast Execute, Land/Shell, integration, widgets, performance, and terminal docs |
 | Tests | Rust unit tests and daemon E2E tests; C test executable with 48 test functions |
 | Build artifacts | The initial archive contained generated `target/` and `build/` outputs; `target/` and two target-only archives were removed, and no live `build/` directory remains |

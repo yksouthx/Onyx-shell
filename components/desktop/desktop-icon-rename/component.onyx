@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/IconRename":
+    source: "luciddesktop/IconRename.qml"
+    source_sha256: "a921a881f45ea2494a5ceb660e1a81808c8c55dbe2006a4edff490a31d019027"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["begin", "commit", "leave", "cancel", "onCursorPositionChanged"]

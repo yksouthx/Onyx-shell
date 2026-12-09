@@ -4,11 +4,14 @@ use thiserror::Error;
 
 mod config;
 pub use config::{
-    ConfigArgument, ConfigBlock, ConfigDocument, ConfigValue, compile_config, format_config,
-    parse_config, parse_config_file, validate_config,
+    ConfigArgument, ConfigBlock, ConfigDocument, ConfigValue, apply_profile, compile_config,
+    export_lucid_keybind_json, format_config, parse_config, parse_config_file,
+    resolve_import_paths, resolve_variables, validate_config,
 };
 mod migration;
 pub use migration::{MigrationReport, MigrationStatus, migrate_toml_directory};
+mod resource;
+pub use resource::{ResourceEntry, ResourceKind, ResourceManager, ResourceManifest};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SourceSpan {

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print":
+    source: "print.qml"
+    source_sha256: "2b3c47c789964baabf24a0ec0c4d4e893acd3c2a382a18b1480cf2187e379d6b"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

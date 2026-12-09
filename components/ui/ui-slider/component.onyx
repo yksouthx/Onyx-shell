@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Slider":
+    source: "lucidui/Slider.qml"
+    source_sha256: "6032865a89c3054a17de589ef19283d14abc26ccb5e97fc9d704ba74c3a1e4b6"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["from", "to", "value", "stepSize", "size", "icon", "disabled", "showValue", "inlineValue", "valueText", "activeColor", "inactiveColor", "live", "easeValue", "held", "iconClickable", "iconTurn", "wavy", "waveFlow", "waveAmp", "wavePhase", "trackH", "handleH", "outerR", "iconSize", "hoverGrow"]
+    qml_signals: ["moved", "released", "iconClicked"]
+    qml_methods: ["snap", "valueAt"]

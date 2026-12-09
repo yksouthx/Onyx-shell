@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/ColoursPage":
+    source: "lucidprefs/ColoursPage.qml"
+    source_sha256: "a66de97ecb6e138607d17855388fcc703b4575d98b5f4e9bf43707cf7d9509c3"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["appliedWallpaper", "now"]
+    qml_signals: []
+    qml_methods: ["setGenerator", "setThemeColour", "applyTheme"]

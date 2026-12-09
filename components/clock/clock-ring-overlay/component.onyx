@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/RingOverlay":
+    source: "lucidclock/RingOverlay.qml"
+    source_sha256: "d7031fe15989c5a4767d67ff3bd6ddb276b41c3c8ad6b7a489ce8dd6e866f0a5"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "lastRing"]
+    qml_signals: []
+    qml_methods: []

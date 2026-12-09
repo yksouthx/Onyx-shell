@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeDetail":
+    source: "lucidprefs/KdeDetail.qml"
+    source_sha256: "34da288677b59cf641df7dc9dac72e62edeb6de80d25cac108b6cfc8dd119c17"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["draft"]
+    qml_signals: ["back"]
+    qml_methods: ["has"]

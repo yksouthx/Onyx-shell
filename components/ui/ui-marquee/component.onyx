@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Marquee":
+    source: "lucidui/Marquee.qml"
+    source_sha256: "b1281e11a2287dbe51c524e6c981b740fe2672b0461117964aa61c986209b9c7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "role", "weight", "color", "scrolling", "speed", "offset"]
+    qml_signals: []
+    qml_methods: []

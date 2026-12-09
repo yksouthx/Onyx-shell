@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/LumenMenu":
+    source: "lucidlumen/LumenMenu.qml"
+    source_sha256: "9e0e294991ffdfcc11c8d9e7f081bf548abec017e5bf3692cb74d5d1db9d20b1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["handler", "hot", "depth", "store", "keep", "level"]
+    qml_signals: []
+    qml_methods: ["open", "push", "trim", "close", "selectable", "choose", "pick", "press", "rowHeight", "heightOf", "widthOf", "openSub", "leave"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/Dropdown":
+    source: "lucidlumen/Dropdown.qml"
+    source_sha256: "e9ec850990bbfb64751f9c5dda6fd1978a324f826b5cce543889d5239a56a25f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["label", "options", "current", "Item", "shown", "below", "keyed", "hot", "ax", "aw", "fy", "room"]
+    qml_signals: ["picked", "dismissed"]
+    qml_methods: ["openMenu", "closeMenu", "choose", "reveal"]

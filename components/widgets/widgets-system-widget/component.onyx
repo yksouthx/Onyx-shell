@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/SystemWidget":
+    source: "lucidwidgets/SystemWidget.qml"
+    source_sha256: "c7a7d196eaf96158c99a04a248bdfdcfef1e204baa6be349de62563018425155"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["gbOf", "tint"]

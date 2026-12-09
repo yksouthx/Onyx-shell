@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/IdleSequence":
+    source: "lucidprefs/IdleSequence.qml"
+    source_sha256: "a3a6d335d1dced25f7df8e7b8d1c471f84460befd197ef7b6a7350c6f361cb91"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

@@ -108,7 +108,7 @@ impl CoreConfig {
     }
 }
 
-/// Atomically replaces the active configuration only after every TOML file parses and validates.
+/// Atomically replaces the active configuration only after its native or legacy files validate.
 #[derive(Debug, Default)]
 pub struct ConfigStore {
     active: CoreConfig,
@@ -135,6 +135,88 @@ impl ConfigStore {
     /// Missing directories are treated as empty. Read, parse, or validation errors leave the
     /// active configuration unchanged.
     pub fn reload_dir(&mut self, root: &Path) -> Result<bool> {
+        let native = root.join("core.onyx");
+        if native.is_file() {
+            let document = onyx_language::parse_config_file(&native).map_err(|error| {
+                OnyxError::InvalidConfiguration(format!("{}: {error}", native.display()))
+            })?;
+            onyx_language::validate_config(&document, &native.display().to_string()).map_err(
+                |error| OnyxError::InvalidConfiguration(format!("{}: {error}", native.display())),
+            )?;
+            let resolved =
+                onyx_language::resolve_variables(&document, &native.display().to_string())
+                    .map_err(|error| {
+                        OnyxError::InvalidConfiguration(format!("{}: {error}", native.display()))
+                    })?;
+            let mut core_declarations = resolved
+                .declarations
+                .iter()
+                .filter(|block| block.kind == "core");
+            let core = core_declarations.next().ok_or_else(|| {
+                OnyxError::InvalidConfiguration(format!(
+                    "{}: missing core declaration",
+                    native.display()
+                ))
+            })?;
+            if core_declarations.next().is_some() {
+                return Err(OnyxError::InvalidConfiguration(format!(
+                    "{}: multiple core declarations are not supported",
+                    native.display()
+                )));
+            }
+            let mut candidate = CoreConfig::default();
+            if let Some(onyx_language::ConfigValue::Number(version)) =
+                core.properties.get("version")
+            {
+                candidate.core.version = *version as u32;
+            }
+            if let Some(onyx_language::ConfigValue::String(level)) =
+                core.properties.get("log_level")
+            {
+                candidate.core.log_level = level.clone();
+            }
+            if let Some(onyx_language::ConfigValue::Object(performance)) =
+                core.properties.get("performance")
+            {
+                if let Some(onyx_language::ConfigValue::String(profile)) =
+                    performance.get("profile")
+                {
+                    candidate.performance.profile = profile.clone();
+                }
+                if let Some(onyx_language::ConfigValue::Number(limit)) =
+                    performance.get("max_concurrent_starts")
+                {
+                    candidate.performance.max_concurrent_starts = *limit as usize;
+                }
+            }
+            if let Some(onyx_language::ConfigValue::Object(workspace)) =
+                core.properties.get("workspace")
+            {
+                if let Some(onyx_language::ConfigValue::Number(value)) =
+                    workspace.get("default_transition_ms")
+                {
+                    candidate.workspace.default_transition_ms = *value as u64;
+                }
+                if let Some(onyx_language::ConfigValue::Number(value)) =
+                    workspace.get("maximum_transition_ms")
+                {
+                    candidate.workspace.maximum_transition_ms = *value as u64;
+                }
+            }
+            if let Some(onyx_language::ConfigValue::Object(communication)) =
+                core.properties.get("communication")
+                && let Some(onyx_language::ConfigValue::String(transport)) =
+                    communication.get("transport")
+            {
+                candidate.communication.transport = transport.clone();
+            }
+            candidate.validate()?;
+            let changed = candidate != self.active;
+            if changed {
+                self.active = candidate;
+            }
+            return Ok(changed);
+        }
         let mut files = read_toml_files(root, Some("core.toml"))?;
         files.extend(read_toml_files(&root.join("core.d"), None)?);
         files.sort();
@@ -252,6 +334,50 @@ mod tests {
     #[test]
     fn defaults_validate() {
         CoreConfig::default().validate().unwrap();
+    }
+    #[test]
+    fn loads_native_onyx_config_and_prefers_it_to_legacy_toml() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(
+            dir.path().join("core.onyx"),
+            include_str!("../../../configs/core.onyx")
+                .replace("log_level: \"info\"", "log_level: \"debug\""),
+        )
+        .unwrap();
+        fs::write(dir.path().join("core.toml"), "[core]\nversion = 99\n").unwrap();
+
+        let mut store = ConfigStore::new();
+        assert!(store.reload_dir(dir.path()).unwrap());
+        assert_eq!(store.active().core.log_level, "debug");
+        assert_eq!(store.active().performance.max_concurrent_starts, 4);
+    }
+    #[test]
+    fn invalid_native_config_does_not_fall_back_to_legacy_toml() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(
+            dir.path().join("core.toml"),
+            "[core]\nversion = 1\nlog_level = 'debug'\n",
+        )
+        .unwrap();
+        fs::write(
+            dir.path().join("core.onyx"),
+            "core \"main\":\n    log_level: 10\n",
+        )
+        .unwrap();
+
+        let mut store = ConfigStore::new();
+        assert!(store.reload_dir(dir.path()).is_err());
+        assert_eq!(store.active(), &CoreConfig::default());
+    }
+    #[test]
+    fn rejects_multiple_core_declarations() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(
+            dir.path().join("core.onyx"),
+            "core \"main\":\n    log_level: \"info\"\ncore \"override\":\n    log_level: \"debug\"\n",
+        )
+        .unwrap();
+        assert!(ConfigStore::new().reload_dir(dir.path()).is_err());
     }
     #[test]
     fn migration_upgrades_missing_and_zero_core_versions() {

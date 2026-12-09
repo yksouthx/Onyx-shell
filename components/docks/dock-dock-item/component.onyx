@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockItem":
+    source: "luciddocks/DockItem.qml"
+    source_sha256: "bccb714c3dc6cb0911ef66eff94f4c7c8b95aa04ef410a1f2bf84ddc2e59f5a6"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["iconName", "Component", "command", "appId", "isToggle", "toggleActive", "displayName", "clients", "activeWorkspaceId", "focusedAddress", "magnifyBoost", "pointerInside", "hovered", "pressed", "tooltipReady", "cycleAnchor"]
+    qml_signals: ["requestToggle", "requestStackPopup", "requestContextMenu", "launched"]
+    qml_methods: ["sc", "cycleWindows", "launch"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Updates":
+    source: "Updates.qml"
+    source_sha256: "1094434a55fa54242d4a4fd0139ad404904e0235b87d29502903ffce45241676"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["current", "latest", "latestTag", "latestName", "latestUrl", "notified", "seen", "checkedAt", "busy", "problem", "gotResponse", "betaSha", "betaTitle", "betaDate", "betaBusy", "betaProblem", "installedSha", "installedChannel", "flow", "sheetOpen", "flowChannel", "flowLabel", "run", "runClosed", "remindAt", "runPid", "runShell", "phase", "phaseText", "progress", "progressKnown", "stepText", "stepN", "stepOf", "bytes", "liveLine", "ask", "askSent", "authOk", "result", "missed", "attached", "pending"]
+    qml_signals: ["whatsNewRequested"]
+    qml_methods: ["numbers", "isNewer", "ago", "check", "checkBeta", "maybeCheck", "openLatest", "showWhatsNew", "markSeen", "announce", "take", "takeBeta", "save", "startUpdate", "confirmUpdate", "installHere", "launch", "resetRun", "follow", "send", "flush", "answer", "cancel", "hide", "show", "closeEnd", "remindLater", "retry", "openLog", "restartNow", "event", "settle", "onUpdateBetaChanged", "status", "probe", "whatsnew", "update", "beta"]

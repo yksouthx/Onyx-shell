@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetGlyph":
+    source: "lucidwidgets/WidgetGlyph.qml"
+    source_sha256: "2f35a665d3e336a6222cdd6fc2ba17764ca7b18384fc91fe7958a25f8f814143"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "color", "size"]
+    qml_signals: []
+    qml_methods: []

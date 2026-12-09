@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LockStyleEditor":
+    source: "lucidprefs/LockStyleEditor.qml"
+    source_sha256: "402ad0c0aa0080d1877cd067053776483e3e75b86da26c772964c3f17ed990c4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["k", "selected", "adding", "login", "typing", "widgetsOpen", "stylesOpen", "confirming", "useK", "sideK", "stylesK", "outType", "point", "dragK", "lift"]
+    qml_signals: []
+    qml_methods: ["step", "requestClose", "stagePoint", "overPreview", "removeWidget", "beginOutside", "moveOutside", "endOutside", "cancelOutside", "onOpened", "onPicked", "onSlotPicked", "onDropped", "onDragMoved", "onDismissRequested"]

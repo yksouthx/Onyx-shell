@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/ColourTokens":
+    source: "lucidprefs/ColourTokens.qml"
+    source_sha256: "95e861763de77c2f6788f161e201ad866bae17251bd23f5ef0951158a30537f5"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["format", "copied"]
+    qml_signals: []
+    qml_methods: ["variable"]

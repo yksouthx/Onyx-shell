@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/LumenWindow":
+    source: "lucidlumen/LumenWindow.qml"
+    source_sha256: "2b642b46e3b9101d3602fd054be7f87f750a3188a14fb37ea365fb9c8f727ef8"
+    native_type: "FloatingWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["morePaths", "carryData", "chipItems", "Item", "url", "_prevTab", "chooserData", "chooserFilter", "answered", "tabs", "currentIndex", "cutSet", "cutRev", "pendingSelect", "templates", "alias", "drawer", "previewW", "closedTabs", "infoReq", "rowW", "ready", "dropAt", "shiftX", "shiftW", "title", "slot", "tint", "pinned", "dropping", "enter", "keep", "base", "slotX", "shift", "placed"]
+    qml_signals: []
+    qml_methods: ["answer", "acceptChooser", "fileUri", "cancelChooser", "ruleHint", "syncTabs", "liveRow", "dropTabRow", "exportTab", "adoptTab", "releaseTab", "tearOffTab", "chipOf", "newTab", "openStart", "closeTab", "switchTab", "moveTab", "pinTab", "unpinTab", "colourTab", "closeOtherTabs", "closeTabsRight", "reopenTab", "colourRow", "tabMenu", "eachTab", "tabFor", "go", "goTyped", "openIndex", "openSelection", "say", "selectionUris", "namesHere", "freeName", "trashUris", "trashSelection", "deleteUris", "deleteSelection", "restoreSelection", "emptyTrash", "copySelection", "paste", "renameSelection", "newFolder", "newDocument", "openWith", "properties", "summary", "copyPath", "unmount", "connectServer", "reach", "reconnect", "opened", "mount", "sortBy", "resortAll", "sortEverywhere", "zoom", "startFilter", "clearFilter", "endSearch", "syncSearch", "clean", "itemMenu", "runItem", "sortChoices", "sortLabel", "sortItems", "backgroundMenu", "runBackground", "keyMenu", "trashMenu", "bookmarkMenu", "renameBookmark", "removeBookmark", "toggleBookmark", "wallpaperable", "warmWallpaper", "setWallpaper", "driveMenu", "shareMenu", "moreMenu", "onChooserClosed", "onListEvent", "onListDoneEvent", "onSearchEvent", "onSearchDoneEvent", "onThumbEvent", "onAskEvent", "onAskCloseEvent", "onVolumeGone", "onInfoSizeEvent", "onIconsChanged", "onNotice", "onNavigated", "onSearchingChanged", "onSortKeyChanged", "onSortDescChanged", "onFolderSortsChanged", "onFoldersFirstChanged", "onHiddenChanged", "relayout", "track", "markerX", "glideTo", "settle"]

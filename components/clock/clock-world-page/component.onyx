@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/WorldPage":
+    source: "lucidclock/WorldPage.qml"
+    source_sha256: "b67931b7cd120087db4db5b9f25f605116443a2dcf92b57cbd30f52b824a47a2"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "win", "shown", "nowMs", "scrub", "searching", "allZones", "probed"]
+    qml_signals: []
+    qml_methods: ["primaryAction", "handleKey", "search", "pick", "offsetOf", "cityMenu"]

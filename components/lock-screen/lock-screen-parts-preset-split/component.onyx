@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetSplit":
+    source: "lucidlock/parts/PresetSplit.qml"
+    source_sha256: "cc4954ad1ee9d350a9d96b652b12203b8fa58372f1c1fa327e21ace472540f1f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: ["dp"]

@@ -248,19 +248,19 @@ async fn run_config_command(
                 return Err("usage: onyxctl config show [NAME]".into());
             }
             let files = match name.as_deref() {
-                Some(name) => vec![root.join(format!("{name}.toml"))],
+                Some(name) => vec![root.join(format!("{name}.onyx"))],
                 None => vec![
-                    root.join("core.toml"),
-                    root.join("components.toml"),
-                    root.join("shell.toml"),
-                    root.join("widgets.toml"),
-                    root.join("wallpaper.toml"),
+                    root.join("core.onyx"),
+                    root.join("components.onyx"),
+                    root.join("desktop.onyx"),
+                    root.join("widgets.onyx"),
+                    root.join("wallpaper.onyx"),
                 ],
             };
             for path in files {
                 match fs::read_to_string(&path) {
                     Ok(contents) => {
-                        toml::from_str::<toml::Value>(&contents)
+                        onyx_language::parse_config_file(&path)
                             .map_err(|error| format!("{}: {error}", path.display()))?;
                         println!("## {}", path.display());
                         print!("{contents}");
@@ -368,13 +368,38 @@ fn run_config_language_action(
             println!("generated {}", output.display());
         }
         "export" => {
-            let output = args.next().map(PathBuf::from);
-            if args.next().is_some() {
-                return Err("usage: onyxctl config export FILE [OUTPUT]".into());
+            let mut output = None;
+            let mut format = "json";
+            for arg in args {
+                match arg.as_str() {
+                    "--json" => format = "json",
+                    "--lucid-keybinds" => format = "lucid-keybinds",
+                    other if other.starts_with("--") => {
+                        return Err(format!("unsupported export option '{other}'").into());
+                    }
+                    other => {
+                        if output.is_some() {
+                            return Err(
+                                "usage: onyxctl config export FILE [OUTPUT] [--json|--lucid-keybinds]".into(),
+                            );
+                        }
+                        output = Some(PathBuf::from(other));
+                    }
+                }
             }
-            let compiled = onyx_language::compile_config(&first_document)
-                .map_err(|error| error.to_string())?;
-            let bytes = serde_json::to_vec_pretty(&compiled)?;
+            let bytes = match format {
+                "lucid-keybinds" => onyx_language::export_lucid_keybind_json(
+                    &first_document,
+                    &first_path.display().to_string(),
+                )
+                .map_err(|error| error.to_string())?
+                .into_bytes(),
+                "json" => serde_json::to_vec_pretty(
+                    &onyx_language::compile_config(&first_document)
+                        .map_err(|error| error.to_string())?,
+                )?,
+                _ => unreachable!("format is constrained above"),
+            };
             if let Some(output) = output {
                 if output == first_path {
                     return Err("export output must not overwrite its ONYX source".into());
@@ -483,13 +508,17 @@ fn run_doctor() -> Result<(), Box<dyn std::error::Error>> {
             root.display()
         ));
     }
-    for name in ["core.toml", "components.toml", "shell.toml", "widgets.toml"] {
+    for name in [
+        "core.onyx",
+        "components.onyx",
+        "desktop.onyx",
+        "widgets.onyx",
+        "wallpaper.onyx",
+    ] {
         let path = root.join(name);
         if path.exists() {
-            let source = fs::read_to_string(&path)
-                .map_err(|error| format!("{}: {error}", path.display()))?;
-            if let Err(error) = toml::from_str::<toml::Value>(&source) {
-                issues.push(format!("invalid TOML at {}: {error}", path.display()));
+            if let Err(error) = onyx_language::parse_config_file(&path) {
+                issues.push(format!("invalid ONYX at {}: {error}", path.display()));
             }
         }
     }
@@ -526,25 +555,26 @@ fn run_widgets(mut args: impl Iterator<Item = String>) -> Result<(), Box<dyn std
     if let Some(extra) = args.next() {
         return Err(format!("usage: onyxctl widgets (unexpected '{extra}')").into());
     }
-    let path = onyx_core::config::config_dir().join("widgets.toml");
-    match fs::read_to_string(&path) {
-        Ok(source) => {
-            let document: toml::Value =
-                toml::from_str(&source).map_err(|error| format!("{}: {error}", path.display()))?;
-            let widgets = document
-                .get("widgets")
-                .and_then(toml::Value::as_array)
-                .cloned()
-                .unwrap_or_default();
+    let root = onyx_core::config::config_dir();
+    let path = if root.join("widgets.onyx").exists() {
+        root.join("widgets.onyx")
+    } else {
+        root.join("widgets.toml")
+    };
+    match onyx_shell::load_widgets_from(&path) {
+        Ok(widgets) => {
             println!(
                 "{}",
                 serde_json::to_string_pretty(&serde_json::to_value(widgets)?)?
             );
         }
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            println!("[]");
+        Err(error) => {
+            if error.kind() == std::io::ErrorKind::NotFound {
+                println!("[]");
+            } else {
+                return Err(format!("{}: {error}", path.display()).into());
+            }
         }
-        Err(error) => return Err(format!("{}: {error}", path.display()).into()),
     }
     Ok(())
 }
@@ -690,10 +720,16 @@ mod tests {
 
     #[test]
     fn strict_widget_document_is_parseable() {
-        let source = include_str!("../../../configs/widgets.toml");
-        let document: toml::Value = toml::from_str(source).unwrap();
-        assert_eq!(document["version"].as_integer(), Some(1));
-        assert_eq!(document["widgets"].as_array().unwrap().len(), 2);
+        let source = include_str!("../../../configs/widgets.onyx");
+        let document = onyx_language::parse_config(source, "widgets.onyx").unwrap();
+        assert_eq!(
+            document
+                .declarations
+                .iter()
+                .filter(|block| block.kind == "widget")
+                .count(),
+            3
+        );
     }
 
     #[test]

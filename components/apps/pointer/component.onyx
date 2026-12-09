@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Pointer":
+    source: "Pointer.qml"
+    source_sha256: "749fd26ddedeccc21cb42b37c15f38aa2293eca0119e44f424b5e38261ba99a3"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["probed", "stamp", "design", "live", "busy", "error", "shown", "revision", "_again", "_retiring"]
+    qml_signals: ["poked"]
+    qml_methods: ["poke", "setOf", "nameOf", "idOf", "toned", "hex", "sync", "retire", "onLoadedChanged"]

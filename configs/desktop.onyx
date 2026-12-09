@@ -4,6 +4,9 @@ import onyx-theme
 
 desktop "main":
     theme: "classic-mono"
+    workspaces: 6
+    app_catalog_limit: 12
+    accent: [100, 158, 255]
     appearance: (
         transparency: true,
         blur: true,

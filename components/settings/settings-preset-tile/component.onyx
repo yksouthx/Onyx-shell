@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PresetTile":
+    source: "lucidprefs/PresetTile.qml"
+    source_sha256: "7eec8ba83dd793c280f6a6777a899ebd6d4b72a3f0e562b38ef5acad89e1c23c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["title", "blurb", "cards", "wallpaper", "selected", "removable", "mark"]
+    qml_signals: ["chosen", "removeRequested"]
+    qml_methods: []

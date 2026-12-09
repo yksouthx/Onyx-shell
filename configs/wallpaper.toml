@@ -1,6 +1,0 @@
-version = 1
-backend = "swww"
-
-[collections]
-# Add collection names mapped to directories, for example:
-# nature = "~/Pictures/Wallpapers/Nature"

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/TemplateRow":
+    source: "lucidprefs/TemplateRow.qml"
+    source_sha256: "327802b595c8fa5c6fda7af2f991dc35c0dc3b48b4cf7b802a98b9fae4e56f19"
+    native_type: "SettingRow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["armed"]
+    qml_signals: []
+    qml_methods: ["short"]

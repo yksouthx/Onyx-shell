@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Weather":
+    source: "lucidlock/parts/Weather.qml"
+    source_sha256: "da4570afff171f14d103da657c76df8e5aeacc7c558b7452b46c67b0ba5f6848"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

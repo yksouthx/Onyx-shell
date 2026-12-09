@@ -1,0 +1,11 @@
+import onyx-components
+
+component "keyboard/KeyGlyph":
+    source: "lucidkeys/KeyGlyph.qml"
+    source_sha256: "bca4dc6cb17991c312848445e584215a0ccb7ef8cd4656800cfaaa0950d584b7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "glyphColor"]
+    qml_signals: []
+    qml_methods: []

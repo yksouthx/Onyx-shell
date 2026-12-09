@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Overview":
+    source: "lucidlens/Overview.qml"
+    source_sha256: "3ff9913c13d4efd25c72101570448033ca3e1158f64a5f28f01aabdfce9d2d55"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hits", "cursor", "padSpeed", "padAt"]
+    qml_signals: []
+    qml_methods: ["coastOn", "refilter", "open", "onCountChanged"]

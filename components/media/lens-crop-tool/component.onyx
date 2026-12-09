@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/CropTool":
+    source: "lucidlens/CropTool.qml"
+    source_sha256: "848e51fc37a97c5bf5c0314e9de6c20ca25497643fc58e7d1a68e0a5b8979732"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "dragging", "keepShape", "_start", "point"]
+    qml_signals: []
+    qml_methods: ["conform", "put", "begin", "drag", "end"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockTooltip":
+    source: "luciddocks/DockTooltip.qml"
+    source_sha256: "aeb467024cfd8c329adec8ad9d47c2b6089c21852d461b74535040a61f4920d3"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["label", "detail", "open", "gap", "lift", "fadeDuration"]
+    qml_signals: []
+    qml_methods: []

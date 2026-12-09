@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/DashedBox":
+    source: "lucidlock/parts/DashedBox.qml"
+    source_sha256: "3b42e8a658992d151d28bae001f48b68d60da8f8055f36961a54bd9f7adfdc36"
+    native_type: "Shape"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["color", "line", "radius", "dash"]
+    qml_signals: []
+    qml_methods: []

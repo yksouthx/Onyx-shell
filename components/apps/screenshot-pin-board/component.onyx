@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/PinBoard":
+    source: "lucidshot/PinBoard.qml"
+    source_sha256: "1e2951201236b0460e8630f7fd307fb4168d9b973ab03e6646c94ec0d8e26476"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["engine", "serial", "rev"]
+    qml_signals: []
+    qml_methods: ["fileUrl", "add", "remove", "clear", "copy", "slot"]

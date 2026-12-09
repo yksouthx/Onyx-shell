@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockLive":
+    source: "lucidlock/LockLive.qml"
+    source_sha256: "60bc5144ea1f4eb87c5915cba91becb635327c1c4e269a75c4e78b7bf006fb1c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["url"]
+    qml_signals: []
+    qml_methods: []

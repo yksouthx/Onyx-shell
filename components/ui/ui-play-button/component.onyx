@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/PlayButton":
+    source: "lucidui/PlayButton.qml"
+    source_sha256: "d86a1c60e0c93f6e710114269a7d6baf921ade54966f79eabd1083d75b451477"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["playing", "actionable", "swallowDisabled", "pausedShape", "playingShape", "heldShape", "spin", "pausedRadius", "playingRadius", "heldRadius", "color", "glyphColor", "glyphSize", "glyphFill", "playGlyph", "pauseGlyph", "glyph", "hoverScale", "playK", "holdK", "hoverK", "_base"]
+    qml_signals: ["clicked"]
+    qml_methods: ["_hold"]

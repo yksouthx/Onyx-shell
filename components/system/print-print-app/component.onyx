@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/PrintApp":
+    source: "lucidprint/PrintApp.qml"
+    source_sha256: "40f390166156b3e4273c284bdfe2c6b1aee665338a522dc17d14c0d2288fb90f"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["ready", "watching", "windowOpen", "startPage", "printers", "jobs", "done", "sharing", "keepJobs", "trouble", "heard", "legacyIcons", "_nextId", "_pending", "_queue"]
+    qml_signals: ["failed", "scanProgress"]
+    qml_methods: ["call", "receive", "printer", "jobsOf", "testPage", "open", "closeWindow", "count", "close"]

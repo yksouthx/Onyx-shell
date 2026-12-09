@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/LText":
+    source: "lucidui/LText.qml"
+    source_sha256: "d7b323f7ba14d49820abe1a8a6d7a14d248fe477f4925c1678e90d53be0ee476"
+    native_type: "Text"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["role", "weight", "rounded", "size", "tabular"]
+    qml_signals: []
+    qml_methods: []

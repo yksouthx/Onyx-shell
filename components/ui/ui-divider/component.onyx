@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Divider":
+    source: "lucidui/Divider.qml"
+    source_sha256: "b0779246b2429ace1fc5c8758041651dd8ff4086ef3ca93bf19d86922c695f28"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["vertical"]
+    qml_signals: []
+    qml_methods: []

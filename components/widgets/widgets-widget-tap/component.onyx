@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetTap":
+    source: "lucidwidgets/WidgetTap.qml"
+    source_sha256: "aa598a47f69e8efaf5e78667e49b69a44ed8728a3fba54c7794473508432ab5d"
+    native_type: "MouseArea"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "pressX", "pressY", "strayed", "moved"]
+    qml_signals: ["tapped"]
+    qml_methods: []

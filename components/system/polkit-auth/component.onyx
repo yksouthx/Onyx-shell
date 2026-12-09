@@ -1,0 +1,11 @@
+import onyx-components
+
+component "polkit/Auth":
+    source: "lucidpolkit/Auth.qml"
+    source_sha256: "c74c7a496d67f1c4271ac291bc8fa6e9875f8e966c34e081be542794561eda55"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

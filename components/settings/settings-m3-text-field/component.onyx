@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3TextField":
+    source: "lucidprefs/M3TextField.qml"
+    source_sha256: "8933bd47462a54fe325e6f7eb4162cc021aa1a32f2c51d152199fac63226fdcb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["text", "placeholder", "enabled", "commitOnBlur", "password", "reveal", "error"]
+    qml_signals: ["accepted", "edited", "cancelled"]
+    qml_methods: ["clear", "set", "focusInput", "onTextChanged"]

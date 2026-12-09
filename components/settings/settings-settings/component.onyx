@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/Settings":
+    source: "lucidprefs/Settings.qml"
+    source_sha256: "5a926b7c711fd008d5e7120b7fafcf29d976b6a888a12acf2e8d983a11f96247"
+    native_type: "FloatingWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["railWanted", "scrollY", "page", "searchSel", "searchReturn", "backStack", "forwardStack", "lastPage", "stepping", "target", "envPickKind", "Item", "upperGap", "lowerGap", "settled", "swell", "everActive"]
+    qml_signals: []
+    qml_methods: ["groupAt", "record", "step", "goBack", "goForward", "searchTextChanged", "moveSearchSel", "openResult", "findRow", "revealRow", "search", "show", "openEnvPicker", "refreshEnvPicker", "applyEnvChoice", "onEditRequested", "onNewRequested", "onCursorThemesChanged", "onIconThemesChanged", "onGtkThemesChanged", "onQtStylesChanged", "onLayoutPickerRequested", "onAvatarRequested", "onPasswordRequested", "onNewUserRequested", "onDeleteRequested", "onResetConfirmRequested", "onFontPickerRequested", "onEnvPickerRequested", "onTimeZonePickerRequested", "onAppPickerRequested", "letGo", "follow", "scrollToItem"]

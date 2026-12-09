@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WindowsPage":
+    source: "lucidprefs/WindowsPage.qml"
+    source_sha256: "9a707365009af5ad4492dc53cb3c6c48cc0967a7cfab32faf2356c3991d0f379"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["previewCount"]
+    qml_signals: []
+    qml_methods: []

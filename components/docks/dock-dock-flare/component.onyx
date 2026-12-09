@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockFlare":
+    source: "luciddocks/DockFlare.qml"
+    source_sha256: "d527b5429a9047918524454352dcfb242ff33466251d02216988d528bed2e179"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["mirrored", "size", "depth", "fillColor"]
+    qml_signals: []
+    qml_methods: []

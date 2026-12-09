@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WindowsPreview":
+    source: "lucidprefs/WindowsPreview.qml"
+    source_sha256: "86f598415da5dd7e94feca870032b977f7512312b513ce22627ab11150e59f11"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["count", "newestActive", "viewFraction"]
+    qml_signals: []
+    qml_methods: ["dwindleTiles", "masterTiles", "scrollingTiles"]

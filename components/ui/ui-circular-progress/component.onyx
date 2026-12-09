@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/CircularProgress":
+    source: "lucidui/CircularProgress.qml"
+    source_sha256: "1181ff76ca1d4d9de904ef1085f6eea90982b6a7958bc15e34bf50a39596c11b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "thickness", "color", "trackColor", "showTrack", "animated", "wavy", "wavelength", "amplitude", "_v", "_amp"]
+    qml_signals: []
+    qml_methods: ["_wavePoints"]

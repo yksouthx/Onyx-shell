@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LayoutPicker":
+    source: "lucidprefs/LayoutPicker.qml"
+    source_sha256: "5ce60674aab0d61b1c53a22069a572767e717c301fee615f9c8aa9c09c0ebd2f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "heading", "taken", "filter"]
+    qml_signals: ["chosen"]
+    qml_methods: ["open", "dismiss", "choose"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/LauncherPanel":
+    source: "lucidbar/LauncherPanel.qml"
+    source_sha256: "964ad8669b5725c7b16772e246e37e7a75aa3d7a1dc47ce6bbfe3a9c6b76878d"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dockMod"]
+    qml_signals: []
+    qml_methods: []

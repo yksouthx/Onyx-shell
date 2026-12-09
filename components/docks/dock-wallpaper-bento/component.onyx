@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/WallpaperBento":
+    source: "luciddocks/WallpaperBento.qml"
+    source_sha256: "2b31eb108c93a2afd7ceb04560fd8e1d87620682e65228931235300a39353fc9"
+    native_type: "WallpaperSlots"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["cell"]

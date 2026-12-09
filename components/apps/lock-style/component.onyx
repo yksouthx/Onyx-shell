@@ -1,0 +1,11 @@
+import onyx-components
+
+component "LockStyle":
+    source: "LockStyle.qml"
+    source_sha256: "94d86e4ae4b6d7ff92018717541dc31823a005ccd1814d383e443fc88d85a4b1"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["editorOpen", "drafting", "editorSheet", "editorShown", "editorScreen", "editorSettled", "shotTargets", "draft", "loginStatus", "loginSyncedAt"]
+    qml_signals: ["dismissRequested"]
+    qml_methods: ["openEditor", "closeEditor", "endDraft", "apply", "_slotsAll", "_optsAll", "_setSlotsAll", "_setOptsAll", "localized", "presetInfo", "widgetInfo", "slotInfo", "placedIn", "opt", "presetOpt", "optionsFor", "setPreset", "_writeSlots", "add", "remove", "nudge", "move", "setOpt", "setPresetOpt", "resetSlots", "resetOpts", "hasOwnOpts", "syncNow", "open", "close", "dismiss"]

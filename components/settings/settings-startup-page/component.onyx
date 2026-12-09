@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StartupPage":
+    source: "lucidprefs/StartupPage.qml"
+    source_sha256: "b2124c47e5277214655bbe6a8535105c208cd98bab17494080d1d95e933f62dc"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["newName", "newValue"]
+    qml_signals: []
+    qml_methods: ["addVar", "twinText", "count", "fileName"]

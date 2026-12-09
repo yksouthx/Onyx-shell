@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/StatusChip":
+    source: "lucidprint/StatusChip.qml"
+    source_sha256: "a905cf55eff4a4cbaf5e1034bcf5c1af13608132684f1f8aa9b460f261c5385b"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

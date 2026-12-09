@@ -73,8 +73,53 @@ impl WallpaperConfig {
     pub fn load_from(path: impl AsRef<Path>) -> Result<Self, WallpaperError> {
         let path = path.as_ref();
         let contents = fs::read_to_string(path).map_err(|error| io_error(path, error))?;
-        let mut config: Self = toml::from_str(&contents)
-            .map_err(|error| WallpaperError::InvalidConfiguration(error.to_string()))?;
+        let mut config = if path
+            .extension()
+            .is_some_and(|extension| extension == "onyx")
+        {
+            let document = onyx_language::parse_config(&contents, &path.display().to_string())
+                .map_err(|error| WallpaperError::InvalidConfiguration(error.to_string()))?;
+            let resolved = onyx_language::resolve_variables(&document, &path.display().to_string())
+                .map_err(|error| WallpaperError::InvalidConfiguration(error.to_string()))?;
+            let declaration = resolved
+                .declarations
+                .iter()
+                .find(|block| block.kind == "wallpaper")
+                .ok_or_else(|| {
+                    WallpaperError::InvalidConfiguration(format!(
+                        "{}: missing wallpaper declaration",
+                        path.display()
+                    ))
+                })?;
+            let mut config = WallpaperConfig::default();
+            if let Some(onyx_language::ConfigValue::Number(version)) =
+                declaration.properties.get("version")
+            {
+                config.version = *version as u32;
+            }
+            if let Some(onyx_language::ConfigValue::String(backend)) =
+                declaration.properties.get("backend")
+            {
+                config.backend = backend.clone();
+            }
+            if let Some(onyx_language::ConfigValue::Object(collections)) =
+                declaration.properties.get("collections")
+            {
+                for (name, collection) in collections {
+                    if let onyx_language::ConfigValue::String(path) = collection {
+                        config.collections.insert(name.clone(), PathBuf::from(path));
+                    } else {
+                        return Err(WallpaperError::InvalidConfiguration(format!(
+                            "collection '{name}' must be a string"
+                        )));
+                    }
+                }
+            }
+            config
+        } else {
+            toml::from_str(&contents)
+                .map_err(|error| WallpaperError::InvalidConfiguration(error.to_string()))?
+        };
         config.resolve_collection_paths(path.parent().unwrap_or_else(|| Path::new(".")))?;
         config.validate()?;
         Ok(config)
@@ -117,8 +162,26 @@ impl WallpaperConfig {
             ))
         })?;
         fs::create_dir_all(parent).map_err(|error| io_error(parent, error))?;
-        let contents = toml::to_string_pretty(self)
-            .map_err(|error| WallpaperError::InvalidConfiguration(error.to_string()))?;
+        let contents = if path
+            .extension()
+            .is_some_and(|extension| extension == "onyx")
+        {
+            let mut collections = String::new();
+            for (name, collection) in &self.collections {
+                collections.push_str(&format!(
+                    "        \"{}\": \"{}\",\n",
+                    name,
+                    collection.display()
+                ));
+            }
+            format!(
+                "import onyx-wallpaper\n\nwallpaper \"main\":\n    version: {}\n    backend: \"{}\"\n    collections: (\n{}\n    )\n",
+                self.version, self.backend, collections
+            )
+        } else {
+            toml::to_string_pretty(self)
+                .map_err(|error| WallpaperError::InvalidConfiguration(error.to_string()))?
+        };
         let mut options = fs::OpenOptions::new();
         options.write(true).create_new(true);
         #[cfg(unix)]

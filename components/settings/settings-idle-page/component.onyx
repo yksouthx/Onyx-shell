@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/IdlePage":
+    source: "lucidprefs/IdlePage.qml"
+    source_sha256: "d7579aaa97f66523e40da55cc03e598c4f496b251050befddac2bd222fe40301"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["showConf"]
+    qml_signals: []
+    qml_methods: ["orderWarning"]

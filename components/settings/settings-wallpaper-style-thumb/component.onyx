@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WallpaperStyleThumb":
+    source: "lucidprefs/WallpaperStyleThumb.qml"
+    source_sha256: "b8981f8902906a59dafa142e5662d81f0ba5850575cbfc4d675abd81688534a8"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["styleId", "label"]
+    qml_signals: []
+    qml_methods: []

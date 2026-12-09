@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/LinearProgress":
+    source: "lucidui/LinearProgress.qml"
+    source_sha256: "6e1368f208db2db103d442692648cb3002c64cbe5e75e0cc642af3191e6bdf6b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["value", "thickness", "wavy", "animated", "flowing", "valueAnimated", "amplitude", "wavelength", "color", "trackColor", "_v", "_amp", "phase"]
+    qml_signals: []
+    qml_methods: ["_wavePoints"]

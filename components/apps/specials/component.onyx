@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Specials":
+    source: "Specials.qml"
+    source_sha256: "f29707003c953d1dcf139e7c6f350be3b8ab0fad887cf5306ba1ee6894ea6025"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleInstalled", "moduleProbed", "ready", "current"]
+    qml_signals: []
+    qml_methods: ["entryOf", "space", "appById", "isCustom", "termClass", "customApp", "runsInTerm", "installedApps", "addApp", "isOn", "setOn", "isOwn", "saveOwn", "editOwn", "keyFor", "create", "rename", "remove", "bindDesc", "bindLua", "bindOf", "newBind", "keysOf", "chosen", "isChosen", "setChosen", "chosenNames", "iconOf", "keysText", "label", "glyph", "entryForClass", "appGlyph", "glyphName", "order", "luaStr", "luaList", "shQuote", "termCommand", "launchCommand", "appLua", "write", "onLoadedChanged"]

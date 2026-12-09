@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetPreview":
+    source: "lucidwidgets/WidgetPreview.qml"
+    source_sha256: "f31c8e48604ffe8c12d937ac610c4e173b181083852e605b74e20a4d40b8bcb7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["wtype", "wvariant", "live", "hovered", "bodyW", "bodyH", "opts", "staggered", "_woke"]
+    qml_signals: []
+    qml_methods: []

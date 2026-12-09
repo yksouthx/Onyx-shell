@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Field":
+    source: "support/sddm/lucid/components/Field.qml"
+    source_sha256: "848e62e277021fce99c367f59487fcaaa7981a10a1c04fd4d538b80e5d523b70"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["reveal", "vacant", "collapse", "ringK", "swell", "rattle", "glow", "hop", "pop", "shownK"]
+    qml_signals: []
+    qml_methods: ["span", "focusInput", "pin", "clear", "submit", "onFailed", "onSwitched"]

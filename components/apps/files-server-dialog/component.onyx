@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/ServerDialog":
+    source: "lucidlumen/ServerDialog.qml"
+    source_sha256: "296b5d5dbd3ea7d1c7331a145ac65ca9accc5e7ac6238a6554c149962f042aaf"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "mode", "cid", "own", "uri", "problem", "ev", "anonymous", "remember", "reveal"]
+    qml_signals: []
+    qml_methods: ["openAddress", "address", "go", "result", "ask", "askGone", "answer", "cancel", "accept", "close"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/Lumen":
+    source: "lucidlumen/Lumen.qml"
+    source_sha256: "fd2771e22351f8422bb359e392543e166a710eb2c81fa3e9ac0a1888bfff099d"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["home", "user", "places", "bookmarks", "volumes", "volumeSpace", "volumesShape", "systemName", "trashCount", "ready", "legacyIcons", "slotIcons", "remoteRoot", "schemes", "_connects", "desktopDir", "templatesDir", "_nextId", "_pending", "_queue", "_nextWin", "_nextView", "jobs", "jobsRev", "undoList", "iconTheme", "focusedWindow", "alias", "stateReady", "_whenReady", "tabDrag", "url", "job", "view", "iconSize", "chooserFolder", "sortKey", "sortDesc", "folderSorts", "foldersFirst", "hidden", "sidebar", "preview", "singleClick", "confirmTrash", "width", "height", "pinnedTabs", "bookmarkColours", "servers"]
+    qml_signals: ["listEvent", "listDoneEvent", "searchEvent", "searchDoneEvent", "thumbEvent", "infoSizeEvent", "jobFinished", "iconsChanged", "chooserClosed", "notice", "askEvent", "askCloseEvent", "volumeGone"]
+    qml_methods: ["call", "receive", "hello", "normalise", "parentOf", "seedOf", "ink", "container", "onContainer", "slotForPath", "isRemote", "isAddress", "hostOf", "connect", "connectOwner", "lastChooserFolder", "remember", "forgetServer", "addPin", "updatePin", "dropPin", "bookmarkColour", "setBookmarkColour", "baseSort", "sortOf", "setSort", "isPlace", "ownSorts", "sortEverywhere", "isBookmarked", "titleFor", "setVolumes", "volumeAt", "uriOf", "sizeText", "dateText", "deletedText", "transfer", "onJob", "cancelJob", "pushUndo", "undo", "undoEntry", "runUndo", "takeBack", "openWindow", "whenReady", "openPaths", "openChooser", "openTab", "windowById", "tearOff", "transferLater", "transferTab", "closeWindow", "quitWhenIdle", "nextView", "open", "tab", "window", "count", "busy"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/PathBar":
+    source: "lucidlumen/PathBar.qml"
+    source_sha256: "d26b745915d48fd5e18516043bebbe56b6ef5b8b8e96725191baf9d43c8c9ba8"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["editing", "alias", "hovering"]
+    qml_signals: []
+    qml_methods: ["isPath", "edit", "typed", "accept", "cancel", "close", "sync", "syncCrumbs"]

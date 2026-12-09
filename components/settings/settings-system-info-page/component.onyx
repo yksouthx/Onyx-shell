@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SystemInfoPage":
+    source: "lucidprefs/SystemInfoPage.qml"
+    source_sha256: "d724af3931cbacf5e08c751e7576dcd81b4ad9d8b4f775d1f6167ba799f64d63"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pageShown"]
+    qml_signals: []
+    qml_methods: ["sizeOf", "shown", "refresh"]

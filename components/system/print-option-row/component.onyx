@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/OptionRow":
+    source: "lucidprint/OptionRow.qml"
+    source_sha256: "c99a0e97e379eda3fd33711061dae7cdc190b6876c00ab40455c45abb8623d95"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "title", "subtitle", "dim", "divider"]
+    qml_signals: []
+    qml_methods: []

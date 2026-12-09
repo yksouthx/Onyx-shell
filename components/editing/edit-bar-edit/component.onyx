@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/BarEdit":
+    source: "lucidedit/BarEdit.qml"
+    source_sha256: "4da7bd4721bd73ded47ae88e94c4605ee967f552ce3dd5dce774c926054b187f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "held", "grabDx", "grabY", "heldWidth", "startGroups", "landings", "landing", "pulling", "leaving", "leave"]
+    qml_signals: []
+    qml_methods: ["ghostWidthOf", "copyGroups", "sameGroups", "slotIn", "plan", "arrange", "begin", "move", "end", "cancel", "inspect", "notchOutline"]

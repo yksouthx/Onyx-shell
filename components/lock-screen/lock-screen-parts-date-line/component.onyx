@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/DateLine":
+    source: "lucidlock/parts/DateLine.qml"
+    source_sha256: "da5c656f2838a55e4fe6493f38ac0843bc9582380d40b5c50a79b710d4d0cb12"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

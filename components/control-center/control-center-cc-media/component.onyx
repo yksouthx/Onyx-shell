@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcMedia":
+    source: "lucidcc/CcMedia.qml"
+    source_sha256: "55578a806f04a2160c42281751c60296cf7cfec87003307076ec36e9095a7f9c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["title", "artist", "artUrl", "progress", "playing", "idle", "radius", "easeValue", "position", "length", "look"]
+    qml_signals: ["previous", "toggle", "next", "opened", "seek"]
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StorageMapLevel":
+    source: "lucidprefs/StorageMapLevel.qml"
+    source_sha256: "87b95295f68dd980d513902be4ae36c7feead613eb0f1332f607063a9ee93dca"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["node", "tiles", "pal", "selected", "hovered", "zx", "zy", "zw", "zh", "tx", "ty", "tw", "th", "tOpacity", "fadeMs"]
+    qml_signals: ["tileClicked", "tileMenu", "tileOpened"]
+    qml_methods: ["place", "moveTo"]

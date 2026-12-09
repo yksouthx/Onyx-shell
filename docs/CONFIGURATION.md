@@ -2,12 +2,11 @@
 
 User files live under `$XDG_CONFIG_HOME/onyx` or `~/.config/onyx`.
 
-- `core.toml`: Core configuration.
-- `core.d/*.toml`: ordered fragments merged into Core configuration.
-- `components.toml`: registered component definitions, including executable path, optional args, explicit environment, and working directory.
-- `workspaces/<id>.toml`: workspace selection and execution limits.
-- `widgets.toml`: versioned desktop widget instances, stored separately from
-  shell preferences so layout edits do not rewrite `shell.toml`.
+- `core.onyx`: Core configuration.
+- `components.onyx`: registered component definitions, including executable path, optional args, explicit environment, and working directory.
+- `workspaces/<id>.onyx`: workspace selection and execution limits.
+- `widgets.onyx`: desktop widget instances, stored separately from
+  shell preferences so layout edits do not rewrite `desktop.onyx`.
 
 Examples are in `configs/`. Core rejects unknown keys and validates the merged result before applying it. Workspace files reject unknown keys and enforce limits. Component executables must be absolute. Never put secrets in workspace or component files; they are ordinary user-readable configuration.
 
@@ -15,7 +14,7 @@ The sample service currently reads configuration at startup. Runtime reload supp
 
 ## Desktop widgets
 
-`widgets.toml` is optional. It supports up to 64 instances of the native
+`widgets.onyx` is optional. It supports up to 64 instances of the native
 `clock` and `system` widgets. Instances have stable IDs, dimensions, display,
 workspace, fixed coordinates, z-order, and refresh interval (1–60 seconds).
 Unsupported
@@ -47,8 +46,8 @@ workspace = 1    # optional; without it the widget is available on each workspac
 refresh_ms = 2000
 ```
 
-An optional starting example is in [`configs/widgets.toml`](../configs/widgets.toml).
-Copy it to `~/.config/onyx/widgets.toml` to enable those sample instances.
+An optional starting example is in [`configs/widgets.onyx`](../configs/widgets.onyx).
+Copy it to `~/.config/onyx/widgets.onyx` to enable those sample instances.
 
 The shell stores widget settings through an atomic, user-only (`0600`) write
 when its widget store API is used. Current layout editing is by configuration;

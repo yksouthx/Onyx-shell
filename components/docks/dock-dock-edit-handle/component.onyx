@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockEditHandle":
+    source: "luciddocks/DockEditHandle.qml"
+    source_sha256: "a2d40b9c3caf0b88a853e5f6a420bdbf25b4c0f204917bb7e2e53d1922ba7bdd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["dock", "Item"]
+    qml_signals: []
+    qml_methods: []

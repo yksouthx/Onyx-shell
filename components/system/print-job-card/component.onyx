@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/JobCard":
+    source: "lucidprint/JobCard.qml"
+    source_sha256: "af2d2a430f03e0eee9d7a196bdab5e29dfa56732e06c97f005839566a2c03aca"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["printerLabel"]
+    qml_signals: []
+    qml_methods: ["iconOf", "line", "reply"]

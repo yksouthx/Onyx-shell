@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockNotifs":
+    source: "lucidlock/LockNotifs.qml"
+    source_sha256: "c3226cac28c3b64365e6060eee65661f8936104121e3209fadc019f95d24ef54"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

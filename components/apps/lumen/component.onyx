@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lumen":
+    source: "lumen.qml"
+    source_sha256: "664ba4f5e0da79afbfd70867c949c3dccd5b24048a082f24cca3bda7f6d8e908"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

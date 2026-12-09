@@ -1,0 +1,11 @@
+import onyx-components
+
+component "osd/Osd":
+    source: "lucidosd/Osd.qml"
+    source_sha256: "be8254c366160abffd7e5063bba08676459cfe13f9e93b4609361085c72f9979"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["ready", "cardVisible", "oscType", "levelValue", "levelMuted", "toggleState", "backlightDevice", "maxBrightness", "capsLock", "numLock", "kbInitialized", "pendingBrightness", "kbdDevice", "kbdMax", "kbdLast", "kbdLevel", "kbdFileWritten", "dockWindow", "dockStays", "dockHosts", "aimedScreen", "tickPending", "activeSince", "sunk", "easedWidth"]
+    qml_signals: ["toggled"]
+    qml_methods: ["setCardVisible", "trigger", "keepUp", "held", "setBrightness", "applyLevel", "showVolume", "showBrightness", "showKbdBacklight", "showToggle", "showMic", "showCaps", "showNum", "reportKbdLevel", "levelTick", "tick", "onDockBusyChanged", "readLocks", "lo", "hi"]

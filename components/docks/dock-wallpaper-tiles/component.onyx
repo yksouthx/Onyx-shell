@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/WallpaperTiles":
+    source: "luciddocks/WallpaperTiles.qml"
+    source_sha256: "aa76eaaa3b5e7715a4ff51c1e98b7eec4861ec9da2c9d7592d3cf7886d7d8bc2"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["model", "heroW", "heroH", "midW", "midH", "smallW", "smallH", "tinyW", "tinyH", "itemGap", "hoveredIndex", "alias", "appliedPath", "live", "stableHeight", "previewInterval", "pendingPreviewPath", "syncing", "originX", "originY"]
+    qml_signals: ["chosen", "previewed"]
+    qml_methods: ["noteOrigin", "step", "stepVertical", "activateCurrent", "setIndexImmediate", "centerCurrent", "emitPreview"]

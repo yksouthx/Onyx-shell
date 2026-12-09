@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WifiShare":
+    source: "lucidprefs/WifiShare.qml"
+    source_sha256: "34ddb6323c84e836b43e8e6de40a8359df702497d2bb5c3f012060c0e3350d56"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["compact", "qrSize", "revealed", "copied"]
+    qml_signals: []
+    qml_methods: ["onRowsChanged", "onInkChanged"]

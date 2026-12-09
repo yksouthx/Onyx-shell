@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/VideoBar":
+    source: "lucidlens/VideoBar.qml"
+    source_sha256: "eef250febcb367345ec168206dd52209bcafb5d17d769cde456118cb6822e795"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["awake", "held", "wasPlaying", "at"]
+    qml_signals: []
+    qml_methods: ["to"]

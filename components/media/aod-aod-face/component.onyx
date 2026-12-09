@@ -1,0 +1,11 @@
+import onyx-components
+
+component "aod/AodFace":
+    source: "lucidaod/AodFace.qml"
+    source_sha256: "f7d585b34b569e4e0ed5049365dcc5acaba8c49d6d3a5dd7da4e5207d99a8f52"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["primary", "k"]
+    qml_signals: []
+    qml_methods: ["clamp01", "smooth", "play", "onDozingChanged"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotPalette":
+    source: "lucidshot/ShotPalette.qml"
+    source_sha256: "1f034c5703024382b36bb506ec63f9111e60696877242259c55669499db4b2ba"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "tipAbove"]
+    qml_signals: []
+    qml_methods: []

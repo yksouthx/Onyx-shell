@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifCorner":
+    source: "lucidnotif/NotifCorner.qml"
+    source_sha256: "660cbc805a5dd88ff385bac1974f6ea18f3f6c664d8bac447ed0cc166ca4b437"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shotCards", "slots", "up", "ready", "liftShown", "enter", "fade", "glide", "lastY", "lastIndex"]
+    qml_signals: []
+    qml_methods: ["arrive"]

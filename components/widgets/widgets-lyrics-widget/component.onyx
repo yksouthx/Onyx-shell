@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/LyricsWidget":
+    source: "lucidwidgets/LyricsWidget.qml"
+    source_sha256: "88b87ddf52d3a8058c12083168612a29b847cc355672917fcf1d5dcb60546f93"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["fresh", "demoPos", "shownText"]
+    qml_signals: []
+    qml_methods: ["pagesOf", "onIndexChanged"]

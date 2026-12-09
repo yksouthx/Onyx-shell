@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Notifs":
+    source: "Notifs.qml"
+    source_sha256: "717dd2b83736767ac9cec74325956ebc2745ecd0205c30692ea8dfc0832db0bb"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["quietTick", "entries", "arrivals", "timeTick", "trimming", "ready", "shownIds", "shownSeeded", "expandedKeys", "rows", "popups", "popupLeft", "popupsPaused", "replyingId", "shadeOpen"]
+    qml_signals: ["shadeRequested", "shadeCloseRequested", "shadeToggleRequested", "settingsRequested"]
+    qml_methods: ["toggleDnd", "setDnd", "markShown", "stamp", "rebuild", "groupKey", "isExpanded", "expandAll", "toggleGroup", "sectionOf", "regroup", "dismiss", "clearAll", "clearGroup", "muteApp", "relLabel", "progressOf", "hasProgress", "invokeAction", "canReply", "reply", "popupLimit", "toastMsFor", "popupPush", "popupDrop", "popupPrune", "popupClear", "popupSuspend", "playSound", "onRawEvent", "onNotificationsClearRequested", "onValuesChanged", "onNotifGroupingChanged", "clear", "open", "close", "toggle", "settings", "count"]

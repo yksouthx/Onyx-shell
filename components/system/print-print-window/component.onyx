@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/PrintWindow":
+    source: "lucidprint/PrintWindow.qml"
+    source_sha256: "189f7cb88ea4bc5ccd34cd1612364a59cacdbbdf5ca4c767f34d8aca80bb745c"
+    native_type: "FloatingWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["startPage", "page", "printerName", "fromIndex", "_shownIndex"]
+    qml_signals: []
+    qml_methods: ["slotX", "go", "present", "toast", "trouble"]

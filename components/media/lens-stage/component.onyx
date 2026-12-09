@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Stage":
+    source: "lucidlens/Stage.qml"
+    source_sha256: "b2fd7a11c81d6d95a837f3751f6da0552c88d8a48cf73c4edd10714cff0f04e4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["items", "index", "edits", "cropping", "drawing", "locked", "original", "draft", "playing", "wheelMode", "wrap", "pad", "center", "trackX", "panX", "panY", "zoomed", "zoomValue", "_zoomFrom", "_zoomTo", "_anchor", "_lastIndex", "_jump", "zoomT", "dir", "movieOn", "done", "startX", "startY", "startTrack", "startScale", "padTrack", "padSpeed", "padAt", "lastAt", "point"]
+    qml_signals: ["navigate", "menuAt", "tapped"]
+    qml_methods: ["slotFor", "zoomTo", "applyZoom", "zoomBy", "fit", "toggleZoom", "clampPan", "resetView", "settle", "go", "bump", "coast", "checkMovie", "onSlidingChanged", "pull", "release"]

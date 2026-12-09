@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/ProgressWidget":
+    source: "lucidwidgets/ProgressWidget.qml"
+    source_sha256: "00d961a0f70ba4c2ea45fa243cd94c469bb0fb93b96482c4bbcdeb12e4b708b6"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["date"]
+    qml_signals: []
+    qml_methods: ["bounds", "part", "pctOf", "title", "of", "remaining"]

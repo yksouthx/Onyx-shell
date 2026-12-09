@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KeybindEditor":
+    source: "lucidprefs/KeybindEditor.qml"
+    source_sha256: "baedc28de59bb7969435784a1469b5fbdffbfe384d0ea1460866d5ba5c316ca7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "editingId", "keys", "desc", "category", "kind", "cmd", "lua", "each", "opts", "recording", "awaitingRelease", "heldMods", "label", "selected"]
+    qml_signals: ["dismissed", "clicked"]
+    qml_methods: ["open", "openNew", "openWith", "dismiss", "save", "askDelete", "toggleOpt", "setEach", "startRecording", "stopRecording", "heldAfter", "onCapturingChanged", "ensureVisible"]

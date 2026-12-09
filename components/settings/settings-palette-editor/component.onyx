@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PaletteEditor":
+    source: "lucidprefs/PaletteEditor.qml"
+    source_sha256: "584ba226fffe803d5f33fc0fee68588f15956a334dd06890af57cf0b2f8ce8db"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["onScreen", "originalText", "written", "lastWrite", "draft", "editing", "selected", "allRoles", "phase", "message", "baseName", "themeName"]
+    qml_signals: []
+    qml_methods: ["begin", "setKey", "setRole", "set", "preview", "discard", "read", "save", "onVisibleChanged"]

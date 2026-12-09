@@ -56,11 +56,144 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let socket = runtime.join("onyx/pulse.sock");
     let mut registry = ComponentRegistry::default();
     let mut process_specs = Vec::new();
-    let components_file = root.join("components.toml");
+    let components_file = if root.join("components.onyx").exists() {
+        root.join("components.onyx")
+    } else {
+        root.join("components.toml")
+    };
     if components_file.exists() {
         let raw = std::fs::read_to_string(&components_file)?;
-        let parsed: ComponentFile = toml::from_str(&raw)?;
-        for c in parsed.component {
+        let mut components = Vec::new();
+        if components_file
+            .extension()
+            .is_some_and(|extension| extension == "onyx")
+        {
+            let document =
+                onyx_language::parse_config(&raw, &components_file.display().to_string())?;
+            onyx_language::validate_config(&document, &components_file.display().to_string())?;
+            for block in document
+                .declarations
+                .iter()
+                .filter(|block| block.kind == "component")
+            {
+                let string = |key: &str| {
+                    block.properties.get(key).and_then(|value| match value {
+                        onyx_language::ConfigValue::String(value) => Some(value.clone()),
+                        _ => None,
+                    })
+                };
+                let executable =
+                    string("executable").ok_or("component executable must be a string")?;
+                let executable = PathBuf::from(executable);
+                if !executable.is_absolute() {
+                    return Err(format!(
+                        "component '{}' executable must be an absolute path",
+                        block.name
+                    )
+                    .into());
+                }
+                let name = string("name").unwrap_or_else(|| block.name.clone());
+                let version = string("version").unwrap_or_else(|| "0.1.0".into());
+                let component_type = match string("component_type").as_deref().unwrap_or("service")
+                {
+                    "shell" => onyx_core::component::ComponentType::Shell,
+                    "service" => onyx_core::component::ComponentType::Service,
+                    "utility" => onyx_core::component::ComponentType::Utility,
+                    "other" => onyx_core::component::ComponentType::Other,
+                    value => {
+                        return Err(format!(
+                            "component '{}' has unsupported type '{}'",
+                            block.name, value
+                        )
+                        .into());
+                    }
+                };
+                let dependencies = match block.properties.get("dependencies") {
+                    Some(onyx_language::ConfigValue::Array(values)) => values
+                        .iter()
+                        .filter_map(|value| match value {
+                            onyx_language::ConfigValue::String(value) => Some(value.clone()),
+                            _ => None,
+                        })
+                        .collect(),
+                    None => Vec::new(),
+                    _ => {
+                        return Err(format!(
+                            "component '{}' dependencies must be an array",
+                            block.name
+                        )
+                        .into());
+                    }
+                };
+                let args = match block.properties.get("args") {
+                    Some(onyx_language::ConfigValue::Array(values)) => values
+                        .iter()
+                        .filter_map(|value| match value {
+                            onyx_language::ConfigValue::String(value) => Some(value.clone()),
+                            _ => None,
+                        })
+                        .collect(),
+                    None => Vec::new(),
+                    _ => {
+                        return Err(
+                            format!("component '{}' args must be an array", block.name).into()
+                        );
+                    }
+                };
+                let environment = match block.properties.get("environment") {
+                    Some(onyx_language::ConfigValue::Object(values)) => values
+                        .iter()
+                        .filter_map(|(key, value)| match value {
+                            onyx_language::ConfigValue::String(value) => {
+                                Some((key.clone(), value.clone()))
+                            }
+                            _ => None,
+                        })
+                        .collect(),
+                    None => BTreeMap::new(),
+                    _ => {
+                        return Err(format!(
+                            "component '{}' environment must be an object",
+                            block.name
+                        )
+                        .into());
+                    }
+                };
+                let startup_timeout_ms = match block.properties.get("startup_timeout_ms") {
+                    Some(onyx_language::ConfigValue::Number(value)) if value.fract() == 0.0 => {
+                        *value as u64
+                    }
+                    None => 10_000,
+                    _ => {
+                        return Err(format!(
+                            "component '{}' startup_timeout_ms must be an integer",
+                            block.name
+                        )
+                        .into());
+                    }
+                };
+                components.push(ManagedComponent {
+                    definition: ComponentDefinition {
+                        id: block.name.clone(),
+                        name,
+                        version,
+                        component_type,
+                        config_location: None,
+                        dependencies,
+                        priority: 0,
+                        restart: Default::default(),
+                    },
+                    executable,
+                    args,
+                    environment,
+                    working_directory: None,
+                    startup_timeout_ms,
+                });
+            }
+        } else {
+            components = toml::from_str::<ComponentFile>(&raw)?.component;
+        }
+        for c in components {
             if !c.executable.is_absolute() {
                 return Err(format!(
                     "component '{}' executable must be an absolute path",
@@ -123,7 +256,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 received = event_rx.recv() => match received {
                     Ok(envelope) => match envelope.event {
                         OnyxEvent::WorkspaceChanged { current, .. } => {
-                            let path = workspaces.join(format!("{current}.toml"));
+                            let native = workspaces.join(format!("{current}.onyx"));
+                            let path = if native.is_file() {
+                                native
+                            } else {
+                                workspaces.join(format!("{current}.toml"))
+                            };
                             match WorkspaceManifest::from_path(&path) {
                                 Ok(manifest) => {
                                     if let Err(e) = engine.execute_workspace(&manifest).await {

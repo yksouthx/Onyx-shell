@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/TrayIcon":
+    source: "lucidbar/TrayIcon.qml"
+    source_sha256: "7841ec370560824fccf6fc459349bc3dd03cfd09298a49cf32be06c1d49d000f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["item", "size", "hovered", "tinted", "keptSlot", "keptSource", "keptLetter"]
+    qml_signals: []
+    qml_methods: []

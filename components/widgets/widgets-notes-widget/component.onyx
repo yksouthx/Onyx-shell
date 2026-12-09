@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/NotesWidget":
+    source: "lucidwidgets/NotesWidget.qml"
+    source_sha256: "deea0c2a371e333738f3b431267b04f1ea7891ad07b408aab107349b3a7500b6"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["px", "pressX", "pressY", "moved"]
+    qml_signals: []
+    qml_methods: ["commit", "ago", "onStoredChanged", "measure", "onTextChanged", "onWidthChanged", "onHeightChanged", "frameXY"]

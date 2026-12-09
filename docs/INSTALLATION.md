@@ -53,13 +53,13 @@ If `XDG_CONFIG_HOME` is unset, ONYX uses `~/.config/onyx`.
 Copy the strict sample files:
 
 ```sh
-cp configs/core.toml ~/.config/onyx/core.toml
-cp configs/components.toml ~/.config/onyx/components.toml
-cp configs/shell.toml ~/.config/onyx/shell.toml
-cp configs/widgets.toml ~/.config/onyx/widgets.toml
-cp configs/wallpaper.toml ~/.config/onyx/wallpaper.toml
+cp configs/core.onyx ~/.config/onyx/core.onyx
+cp configs/components.onyx ~/.config/onyx/components.onyx
+cp configs/desktop.onyx ~/.config/onyx/desktop.onyx
+cp configs/widgets.onyx ~/.config/onyx/widgets.onyx
+cp configs/wallpaper.onyx ~/.config/onyx/wallpaper.onyx
 mkdir -p ~/.config/onyx/workspaces
-cp configs/workspaces/1.toml ~/.config/onyx/workspaces/1.toml
+cp configs/workspaces/1.onyx ~/.config/onyx/workspaces/1.onyx
 ```
 
 Do not copy these samples over an existing ONYX configuration. Review and edit
@@ -110,7 +110,7 @@ Initialize a private user configuration:
 target/release/onyx-wallpaper init
 ```
 
-Edit `~/.config/onyx/wallpaper.toml`, then inspect without applying a backend:
+Edit `~/.config/onyx/wallpaper.onyx`, then inspect without applying a backend:
 
 ```sh
 target/release/onyx-wallpaper discover

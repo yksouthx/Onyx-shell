@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/FileGlyph":
+    source: "lucidlumen/FileGlyph.qml"
+    source_sha256: "32a285f97ce9597c673ac635d02b4a85b8e568c5056b9c96af2998b955aa2e75"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["slot", "icon", "thumb", "kind", "size", "legacy", "hovered", "still"]
+    qml_signals: []
+    qml_methods: []

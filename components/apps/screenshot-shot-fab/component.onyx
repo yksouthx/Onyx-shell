@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotFab":
+    source: "lucidshot/ShotFab.qml"
+    source_sha256: "1ae60f99eab90e0fe8105078dc50115f3a15579d99964a211756c05411ec3b68"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "tip", "fill", "ink", "busy", "disabled", "tipAbove", "shown"]
+    qml_signals: ["clicked"]
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/AnalogClock":
+    source: "lucidclock/AnalogClock.qml"
+    source_sha256: "5ef6ac3e6a0d891c755f931479ea10425545e30f25f198c4f51c6d8eadaf3604"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["time", "seconds", "marks", "dial", "ink", "accent", "secondColor", "shape", "spinDial", "length", "thickness", "color", "angle"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "files/LumenDialog":
+    source: "lucidlumen/LumenDialog.qml"
+    source_sha256: "6a220c8278ff6d115bedb594f948936298ff80761c57ad3d966f51c74351005f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "mode", "title", "text", "confirmLabel", "cancelLabel", "danger", "taken", "apps", "appPick", "always", "rows", "glyph", "callback"]
+    qml_signals: []
+    qml_methods: ["ask", "setRow", "finish"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/LyricLine":
+    source: "lucidui/LyricLine.qml"
+    source_sha256: "23e26dc0bbac1beeb9767f0ca180558c7957e94d2b7dcffbf3531ddc9610649a"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["line", "pos", "when", "synced", "px", "weight", "centred", "ink", "inkAhead", "inkLit"]
+    qml_signals: []
+    qml_methods: []

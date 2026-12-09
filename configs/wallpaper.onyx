@@ -1,0 +1,7 @@
+import onyx-wallpaper
+
+wallpaper "main":
+    version: 1
+    backend: "swww"
+    collections: (
+    )

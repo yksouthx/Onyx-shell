@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/PhotoWidget":
+    source: "lucidwidgets/PhotoWidget.qml"
+    source_sha256: "02eaa07a1e90770f42aa0920e35339acff6f7d39981bfd66205e04812514c683"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pick", "pressX", "pressY", "moved"]
+    qml_signals: []
+    qml_methods: ["next"]

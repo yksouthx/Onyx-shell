@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifAvatar":
+    source: "lucidnotif/NotifAvatar.qml"
+    source_sha256: "0dcb003522f3e410711e1a3831a6b19a38fa400c8cd68b35860623db950c7d6b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["notification", "size", "iconOnly", "framed", "NotifTones", "ready"]
+    qml_signals: []
+    qml_methods: []

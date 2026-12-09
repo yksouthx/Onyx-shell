@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Jelly":
+    source: "Jelly.qml"
+    source_sha256: "c4b9e41ec1999115d309e561bf8f99d84f2171866ecac24f7c48c1b9e123b0f7"
+    native_type: "Scale"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["Item", "anchorX", "anchorY", "spread", "frequency", "damping", "timeScale", "stretch", "_v", "Timer", "amp", "FrameAnimation"]
+    qml_signals: []
+    qml_methods: ["kick", "kickAfter", "rest"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockIcons":
+    source: "luciddocks/DockIcons.qml"
+    source_sha256: "d657f7cdeb09871dc0d3d7218f96c6b8ebc2766fac642d6a17af2d9ea4b7a04a"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/shell":
+    source: "lucidprefs/shell.qml"
+    source_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    native_type: "unknown"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

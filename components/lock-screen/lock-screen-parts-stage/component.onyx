@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Stage":
+    source: "lucidlock/parts/Stage.qml"
+    source_sha256: "49eaee9b8cd05c967e6b3a64694c5fb03f36d447a0db1bee644833a917f22998"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "lock", "layout", "extra", "Component", "greeter", "preview", "editing", "selected", "primary", "t", "lead", "focusK", "glanceLive", "chromeScale", "memo", "settling", "settleAnimate", "arrived", "editK", "dragType", "dragFrom", "dragTarget", "point", "size", "ghostType", "ghostSlot", "ghostLift", "ghostTilt", "dragLastAt", "dropOutside", "slotItems"]
+    qml_signals: ["picked", "slotPicked", "dropped", "dragMoved", "measured"]
+    qml_methods: ["relayout", "registerSlot", "unregisterSlot", "slotFor", "targetAt", "beginDrag", "moveDrag", "endDrag", "cancelDrag", "dp", "ease", "rv", "componentFor", "typesOf", "optsOf", "presetOpt", "tr", "focusInput", "discard", "authRect", "onAfterAnimating"]

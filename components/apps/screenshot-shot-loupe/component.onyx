@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotLoupe":
+    source: "lucidshot/ShotLoupe.qml"
+    source_sha256: "51db7cbf95223bed891a94f86c9b540c7b29c823667c452da98ad5a52bed4348"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["url", "size", "ratio", "px", "py", "cells", "zoom", "picked", "label"]
+    qml_signals: []
+    qml_methods: []

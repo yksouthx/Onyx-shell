@@ -1,0 +1,11 @@
+import onyx-components
+
+component "update/UpdateSheet":
+    source: "lucidupdate/UpdateSheet.qml"
+    source_sha256: "a59f88bff2da7a2e2f31619b6b0469d0d80ced3e3b0e90b9cba0602e988ed20f"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

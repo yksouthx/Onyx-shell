@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Lockscreen":
+    source: "Lockscreen.qml"
+    source_sha256: "7544d86f321b8a2663b88c4c37f28cab6a27773b499e4f1e5cf2fbb9039c8e17"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["locked", "leaving", "focused", "previews", "pamConfig", "phase", "prompt", "secret", "pamText", "attempts", "fingerOn", "fingerText", "fingerFailed", "denyAfter", "unlockAfter", "lockoutLeft", "capsLock", "layout", "arming", "captures", "lockedAt", "seeThrough", "stamp", "keysOpen", "keysSize", "keysLayer", "pending", "fingerHeard", "fingerQuiet", "activeNetwork", "tick", "paperUrl"]
+    qml_signals: ["failed"]
+    qml_methods: ["holdPreview", "releasePreview", "humanSecs", "lock", "lockNow", "captureFor", "armed", "forgetCaptures", "restoreXray", "release", "requestUnlock", "reset", "engage", "openKeys", "toggleKeys", "disengage", "submit", "fail", "grant", "error", "startFinger", "stopFinger", "retryFinger", "refreshNetwork", "tr", "activateStatus", "runPower", "pushLockedHint", "unlock", "isLocked", "status"]

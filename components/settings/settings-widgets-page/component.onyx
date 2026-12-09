@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WidgetsPage":
+    source: "lucidprefs/WidgetsPage.qml"
+    source_sha256: "cd41979ef195ee4329afbbf48029ec53a5be58e5121d84bf46ade4b8ba45b5da"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

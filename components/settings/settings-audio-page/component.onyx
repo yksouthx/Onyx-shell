@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AudioPage":
+    source: "lucidprefs/AudioPage.qml"
+    source_sha256: "35bc4c7dabaff808eefee01b35e45b1fd78c24f98da5905e3656c69d144d1d2b"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["expandedOut", "expandedIn", "expandedStream", "btListen", "wpKey", "prefKey", "sounds"]
+    qml_signals: []
+    qml_methods: []

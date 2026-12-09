@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/Scroller":
+    source: "lucidclock/Scroller.qml"
+    source_sha256: "9dd1417be06affbd4ecdf7676b5816cc466ad87babc1f5b06dea850d64d5a8a5"
+    native_type: "Flickable"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["step"]
+    qml_signals: []
+    qml_methods: ["reveal", "glideTo"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifTextButton":
+    source: "lucidnotif/NotifTextButton.qml"
+    source_sha256: "506a96a7c13e5d209f41beb78800340d8bb75ee9042c2e98232d131497c833dd"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["label", "labelColor", "enabled"]
+    qml_signals: ["clicked"]
+    qml_methods: []

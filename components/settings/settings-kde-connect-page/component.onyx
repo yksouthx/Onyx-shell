@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeConnectPage":
+    source: "lucidprefs/KdeConnectPage.qml"
+    source_sha256: "35b70abff25ec9105d24db7d6096fa56a052059ead17d07f35c86945152ef305"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["openId", "expanded"]
+    qml_signals: []
+    qml_methods: ["closeDetail"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/BatteryWidget":
+    source: "lucidwidgets/BatteryWidget.qml"
+    source_sha256: "2fbe2ba83d10273bcd3efeb6cf6e5714a96faeef37b44fef7e72a3ae9d2fdebe"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["glyph", "label", "value", "plugged", "first", "last"]
+    qml_signals: []
+    qml_methods: ["glyphFor"]

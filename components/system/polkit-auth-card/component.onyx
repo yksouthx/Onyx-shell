@@ -1,0 +1,11 @@
+import onyx-components
+
+component "polkit/AuthCard":
+    source: "lucidpolkit/AuthCard.qml"
+    source_sha256: "b5fad3ebc8444a2277136efca51d82a47894cb05819eac1f02a1eb593bc1bed0"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "vacant", "focusLift", "shakeOffset", "revealed", "expanded"]
+    qml_signals: []
+    qml_methods: ["focusInput", "pin", "submit", "onPromptingChanged", "onOpenChanged", "onIdentityIndexChanged", "onFailed"]

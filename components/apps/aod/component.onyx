@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Aod":
+    source: "Aod.qml"
+    source_sha256: "f53aa184607a570a5479dd21992e1e160b2b030497f7c45dc2141c81dc6cdcfb"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["reason", "dozedAt", "settled", "wokeBy", "wokeAfter", "tick", "lastMinute", "restoreWanted"]
+    qml_signals: []
+    qml_methods: ["doze", "wake", "inGrace", "poke", "onFocusedChanged", "onLeavingChanged", "onPhaseChanged", "onRingingChanged", "onOpenChanged", "turn", "tr", "dimBacklight", "restoreBacklight", "runRestore", "idle", "toggle", "on", "off", "isDozing", "status"]

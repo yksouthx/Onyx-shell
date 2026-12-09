@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockMediaSeek":
+    source: "lucidlock/LockMediaSeek.qml"
+    source_sha256: "8cb10df67fc1fc0e81f95ac8bd5b14de6dec65024356115633b5b568e7b5c766"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["media"]
+    qml_signals: []
+    qml_methods: []

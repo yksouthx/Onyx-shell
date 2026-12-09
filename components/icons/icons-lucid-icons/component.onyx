@@ -1,0 +1,11 @@
+import onyx-components
+
+component "icons/LucidIcons":
+    source: "lucidicons/LucidIcons.qml"
+    source_sha256: "994b1bb7261459f87f1989032b093cc292597dbd717ba0650f6ccd90c6fcded0"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["set", "_sets", "_read", "catalog", "_cache"]
+    qml_signals: []
+    qml_methods: ["parts", "nameOf", "idOf", "_take", "has", "tone", "_keys", "appSlot", "slotFor", "_lin", "_gam", "_f", "_fi", "_rgb", "_inGamut", "_atTone"]

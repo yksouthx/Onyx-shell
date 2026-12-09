@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/BatteryPill":
+    source: "lucidui/BatteryPill.qml"
+    source_sha256: "1d4d851300d735df49ed803a4d6cee06b53d93833ec376d7bee15d2f8072f6ce"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["percent", "charging", "low", "showText", "content"]
+    qml_signals: []
+    qml_methods: ["u"]

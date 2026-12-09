@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcSmallTile":
+    source: "lucidcc/CcSmallTile.qml"
+    source_sha256: "b6ca79a9afb6b97690a8e827df0ae6086d7a4c4e37420a75e671c8d75c399046"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "label", "checked", "hasMore", "shape", "square", "labelled", "tipUp", "gutter"]
+    qml_signals: ["toggled", "more"]
+    qml_methods: []

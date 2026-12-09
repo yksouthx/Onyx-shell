@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WallTransitionTile":
+    source: "lucidprefs/WallTransitionTile.qml"
+    source_sha256: "8805dd124e6c93607b6ee4375a435e0b8939e39696480ba95e2608c3cfbf0dcb"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["preset"]
+    qml_signals: []
+    qml_methods: []

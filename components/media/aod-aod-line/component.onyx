@@ -1,0 +1,11 @@
+import onyx-components
+
+component "aod/AodLine":
+    source: "lucidaod/AodLine.qml"
+    source_sha256: "cb08aa5367a963eec9d02e573ce672679bae12e739372eb701eaea3ac3f0c9aa"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tokens"]
+    qml_signals: []
+    qml_methods: []

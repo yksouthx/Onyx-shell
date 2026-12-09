@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WallpaperTile":
+    source: "lucidprefs/WallpaperTile.qml"
+    source_sha256: "31eb44ed828c565a74b92de71067d935bdea249d766bc2a96cd696f2afd75687"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["live", "selected", "removable"]
+    qml_signals: ["picked"]
+    qml_methods: []

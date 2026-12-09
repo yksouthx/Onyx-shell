@@ -1,0 +1,11 @@
+import onyx-components
+
+component "emoji/Moji":
+    source: "lucidmoji/Moji.qml"
+    source_sha256: "6eea0e0ed52ca214f2709d24d179041d3c39074bbf71e7bff23b61b99bbe9f28"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["open", "rendered", "rise", "dataRequested", "emojiGroups", "emojiData", "kaomojiGroups", "kaomojiData", "tab", "lastCopied", "lastAction", "wtypeAvailable", "handingOff", "typeQueue", "clipReady", "focusReady", "targetToplevel", "recentEmojiView", "recentKaomojiView", "recentGifsView", "recentEmoji", "recentKaomoji", "recentGifs", "favEmoji", "favKaomoji", "favGifs", "skinTone", "panelX", "panelY", "giphyKey", "tenorKey", "gifDir", "pasteApps"]
+    qml_signals: []
+    qml_methods: ["snapshotRecents", "show", "toned", "setSkinTone", "_pushCapped", "_keyStr", "_keyGif", "pushRecentEmoji", "pushRecentKaomoji", "pushRecentGif", "_toggle", "clearRecents", "isFavEmoji", "isFavKaomoji", "isFavGif", "toggleFavEmoji", "toggleFavKaomoji", "toggleFavGif", "copyText", "insert", "refocusTarget", "onFocusSettled", "needsPaste", "pumpQueue", "tryPaste", "copyGifFile", "toggle", "open", "close", "emoji", "kaomoji", "gif", "center"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotCards":
+    source: "lucidshot/ShotCards.qml"
+    source_sha256: "93dcbca8595cc22dc2d6771e2edf6cd0845c9891f6676877574d3a0fc483a45c"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["engine", "pins", "overlay", "entries", "cleared", "leaving", "slide", "early", "reads", "tx", "queue", "current"]
+    qml_signals: []
+    qml_methods: ["layout", "landing", "screenFor", "prepare", "reveal", "show", "place", "update", "patch", "dismiss", "dismissAll", "bringForward", "hideNow", "restartLife", "markup", "pin", "keep", "readText", "makeGif", "probe", "onEditorSettledChanged", "next", "onTextRead", "onGifMade"]

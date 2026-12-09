@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KeybindRow":
+    source: "lucidprefs/KeybindRow.qml"
+    source_sha256: "9026461e0208da73a31cff468cd93d73cf1c21598cbef929a2f8834ca7f5afb4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["groupFirst", "groupLast", "bind"]
+    qml_signals: []
+    qml_methods: []

@@ -33,7 +33,7 @@ The framing layer uses a four-byte network-order length followed by a JSON frame
 
 ## Event flow
 
-Pulse accepts workspace, retry, and other event envelopes. Workspace events are delivered to Fast Execute, which loads `workspaces/<id>.toml`, computes dependency closure, suspends obsolete components, and starts or resumes required components. Component readiness is the completion of the controller's explicit readiness contract; for managed processes, that is the `ONYX_READY <id>` stdout line. Failures are recorded per component and do not cancel independent work.
+Pulse accepts workspace, retry, and other event envelopes. Workspace events are delivered to Fast Execute, which loads `workspaces/<id>.onyx`, computes dependency closure, suspends obsolete components, and starts or resumes required components. Component readiness is the completion of the controller's explicit readiness contract; for managed processes, that is the `ONYX_READY <id>` stdout line. Failures are recorded per component and do not cancel independent work.
 
 ## Deliberate limits
 

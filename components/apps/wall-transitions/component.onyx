@@ -1,0 +1,11 @@
+import onyx-components
+
+component "WallTransitions":
+    source: "WallTransitions.qml"
+    source_sha256: "e6c97eaa81c8425cca2df0d41b74759ba587c8a259a619f662c6644fcb5e0431"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["values", "presetName", "apply", "set", "saveCurrent", "deleteCustom", "writeConf", "onWallTransTypeChanged", "onWallTransDurationChanged", "onWallTransAngleChanged", "onWallTransOriginChanged", "onWallTransBezierChanged", "onWallTransWaveChanged"]

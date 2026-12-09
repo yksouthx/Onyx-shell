@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotEngine":
+    source: "lucidshot/ShotEngine.qml"
+    source_sha256: "50ee3ddd1cb1511fcd5ae81efe22c72f4f54b85c292f0537620a6a04483856d7"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["cards", "serial", "_jobs", "_after", "loose", "current", "code", "drained", "ended", "queue"]
+    qml_signals: ["ready", "failed", "textRead", "gifMade"]
+    qml_methods: ["nextId", "baseName", "fileUrl", "outputName", "crop", "adopt", "live", "activeWindow", "claim", "ocrLang", "readText", "toGif", "copyImage", "copyFile", "copyText", "open", "view", "reveal", "trash", "keep", "search", "whenClear", "landed", "run", "_next", "settle", "next", "full", "window", "text"]

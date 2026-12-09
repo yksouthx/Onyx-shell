@@ -1,0 +1,11 @@
+import onyx-components
+
+component "clock/StopwatchPage":
+    source: "lucidclock/StopwatchPage.qml"
+    source_sha256: "999079bf657377a439a0b56850b3df9fdf58afb3fe7819674549af893a0ce9fb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["app", "win", "shown", "frameNow"]
+    qml_signals: []
+    qml_methods: ["primaryAction", "handleKey", "copyLaps"]

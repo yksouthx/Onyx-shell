@@ -1,0 +1,11 @@
+import onyx-components
+
+component "osd/Toast":
+    source: "lucidosd/Toast.qml"
+    source_sha256: "277712b29532775403fb2105c0de0b19131a74a644349a87e9e01f3ce623185c"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "iconPath", "iconGlyph", "label", "detail", "warn", "swatch", "hasSwatch", "flash", "shakePhase", "queue", "queueCap", "currentKey"]
+    qml_signals: []
+    qml_methods: ["present", "popupSwatch", "popup", "enqueue", "showNext", "popIn", "flashUp", "popOut", "show", "warn"]

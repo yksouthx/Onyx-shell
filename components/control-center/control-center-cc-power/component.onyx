@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcPower":
+    source: "lucidcc/CcPower.qml"
+    source_sha256: "9c3feaf3a9739e935ab1c7f470c24c9c8fc262116303bf526f3470c378a8144e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["look", "lead", "tail"]
+    qml_signals: []
+    qml_methods: []

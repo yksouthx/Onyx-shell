@@ -1,0 +1,16 @@
+import onyx-core
+
+core "main":
+    version: 1
+    log_level: "info"
+    performance: (
+        profile: "balanced",
+        max_concurrent_starts: 4
+    )
+    workspace: (
+        default_transition_ms: 500,
+        maximum_transition_ms: 1200
+    )
+    communication: (
+        transport: "unix_socket"
+    )

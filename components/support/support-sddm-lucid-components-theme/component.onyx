@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Theme":
+    source: "support/sddm/lucid/components/Theme.qml"
+    source_sha256: "d94cce3eb08f4d4ae51e9cd59f295dc831858ff9f454b56ac0442d9ff459f630"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["settled", "accent", "accentHover", "fgAccent", "accentMuted", "accentContainer", "fgAccentContainer", "clockHour", "bgOpaque", "bgHigh", "card", "cardHigh", "cardMid", "cardLow", "altContainer", "fgAltContainer", "altAccent", "hairline", "text", "subtext", "subtextDim", "outline", "outlineStrong", "error", "fgError", "errorHover", "wrong", "wrongContainer", "fgWrongContainer", "success", "fgSuccess", "warning", "cScrim"]
+    qml_signals: []
+    qml_methods: ["lockValue", "conf", "num", "fs", "dp", "rad", "pill", "ms", "_snap", "axes", "alpha", "wrongHue", "mix", "_mix"]

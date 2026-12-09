@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotFrame":
+    source: "lucidshot/ShotFrame.qml"
+    source_sha256: "2662749729755c0ae4654bdb3b15c3d35ccedd81876f389932329e8084037835"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "handles", "sizeText", "caption", "ink", "radius", "roomBelow"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PanelBuilder":
+    source: "lucidprefs/PanelBuilder.qml"
+    source_sha256: "b150db2f9ee39a598a2e4f8d422bff5beeabef66999c20d5ec493843686a94ac"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["studio", "rect", "enterT", "readings", "plan", "previewLook", "extraCols", "extraRows", "carryRows", "canvasWShown", "boardHShown", "resizingGrid", "heldX", "heldY", "groupX", "canvasY", "target", "tab", "ghost", "carry", "point", "drop", "overShelf", "sizing", "selected", "menu", "query", "notice", "undoStack", "redoStack", "last", "blockKey", "liveOrder", "crossAt", "dragDX", "dragDY", "easedX", "easedY", "easedW", "easedH", "jump", "born", "mode", "from", "icon", "across", "start", "was", "block", "look", "picker", "item", "carrying"]
+    qml_signals: ["editOwnTile", "clicked"]
+    qml_methods: ["growTo", "lerp", "lookFor", "shelfItems", "shelfCount", "shelfHas", "accepts", "homeOf", "insertPiece", "addItem", "carryStart", "carryTo", "carryEnd", "span", "rowSpan", "boxOf", "freeFor", "cardAt", "isTiles", "catalogueOf", "keysOf", "spareOf", "setKeys", "moveTile", "entryOf", "turnSliders", "setBlockShown", "blockName", "tell", "hideBlock", "removePiece", "record", "undo", "redo", "readingOrder", "tidy", "cardOf", "nudge", "stretch", "resetSize", "openMenu", "menuAct", "syncBoard", "onSystemBlocksChanged", "onSystemBlockKeysChanged", "onSystemGridChanged", "onSystemTilesChanged", "onSystemTilesRadiosChanged", "onSystemBigTilesChanged", "onSystemSlidersChanged", "onSystemInfoChanged", "tileEntry", "tileIcon", "tileLabel", "bigName", "bigSub", "tileChecked", "tileAct", "showView", "sliderIcon", "sliderValue", "sliderMuted", "sliderMove", "sliderIconClick", "mediaPrev", "mediaToggle", "mediaNext", "mediaOpen", "mediaSeek", "gauge", "gaugeClick", "blockOpen", "onTargetChanged", "moveFrom", "moveTo", "moveEnd", "sizeTo", "sizeEnd", "pieceIndexAt", "land"]

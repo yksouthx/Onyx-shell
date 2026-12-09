@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetMinimal":
+    source: "lucidlock/parts/PresetMinimal.qml"
+    source_sha256: "3f76d10eaf91d93ee4d951e71849c3e6cbf2f45f239f581baf1652c804ddec52"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage"]
+    qml_signals: []
+    qml_methods: ["dp"]

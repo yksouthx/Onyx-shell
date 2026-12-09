@@ -1,0 +1,11 @@
+import onyx-components
+
+component "aod/AodTokens":
+    source: "lucidaod/AodTokens.qml"
+    source_sha256: "b4b12ded2817a08ef827b3c33adeb6b25fc31ba5dc3348ad2ea53bb693c814fa"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["dp", "ms", "axes", "alpha"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens":
+    source: "lens.qml"
+    source_sha256: "60e04c6edbd39ae8d673ace04966b71a155235eb3f4a851e9afd30c7e9a2007d"
+    native_type: "ShellRoot"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

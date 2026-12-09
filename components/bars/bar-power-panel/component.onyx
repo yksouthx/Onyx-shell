@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/PowerPanel":
+    source: "lucidbar/PowerPanel.qml"
+    source_sha256: "7d0ea394c2ee10682607b4a00aef624db460d54c24c50dfb277e0f5867b53147"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["gameModeOn"]
+    qml_signals: []
+    qml_methods: []

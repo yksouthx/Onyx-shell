@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BtDeviceRow":
+    source: "lucidprefs/BtDeviceRow.qml"
+    source_sha256: "292cd91e1d7d281aadb9190c1f7c7f6be4168e7678fade9e4b61bb1e3a8acadd"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["group", "expanded", "renaming", "actionFailed", "wasBusy"]
+    qml_signals: ["expandRequested"]
+    qml_methods: ["onStateChanged", "onPairingChanged"]

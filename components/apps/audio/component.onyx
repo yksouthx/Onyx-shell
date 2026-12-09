@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Audio":
+    source: "Audio.qml"
+    source_sha256: "0bd91ef60cde52121c5007110a944fa3d7def1e984331590d41ba8e57fb5ed17"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["cards", "devicePorts", "streamRoutes", "lastError", "pinned", "wp", "wpRead", "actionQueue", "combinePending", "combineFailed", "combineTried", "combineMakeDefault"]
+    qml_signals: []
+    qml_methods: ["isCombineFeed", "isCombineMember", "setCombineMember", "scaleVolume", "combineTakeover", "syncCombine", "applyCombine", "isAudio", "label", "byLabel", "appLabel", "mediaLabel", "levelOf", "volumeOf", "mutedOf", "setVolume", "sideOf", "hasBalance", "balanceOf", "setBalance", "testSide", "toggleMute", "isDefault", "setDefault", "shq", "routeOf", "targetOf", "targetLabel", "moveCommand", "onMonitor", "isPinned", "followDefault", "move", "moveAll", "cardFor", "portsFor", "detailOf", "setProfile", "setPort", "glyphKind", "run", "drain", "refresh", "refreshWp", "parseWp", "setWp", "section", "absorb", "onValuesChanged", "onAudioCombineChanged", "onReadyChanged"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Zones":
+    source: "Zones.qml"
+    source_sha256: "0246d2d648648a10a48d8e8ac98d79e461bcc26e5ff1b01920374ae49530faf4"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["offsets", "wanted", "all"]
+    qml_signals: []
+    qml_methods: ["cityOf", "regionOf", "has", "timeIn", "offsetText", "dayText", "watch", "loadAll", "search", "addCity", "moveCity", "removeCity", "restart"]

@@ -52,7 +52,12 @@ impl ShellConfig {
             true => Self::load_onyx_from(&root.join("desktop.onyx"))?,
             false => Self::load_from(&root.join("shell.toml"))?,
         };
-        config.widgets = load_widgets_from(&config_dir().join("widgets.toml"))?;
+        let widgets = root.join("widgets.onyx");
+        config.widgets = if widgets.exists() {
+            load_widgets_from(&widgets)?
+        } else {
+            load_widgets_from(&root.join("widgets.toml"))?
+        };
         config.validate()?;
         Ok(config)
     }
@@ -64,6 +69,8 @@ impl ShellConfig {
         let document =
             onyx_language::parse_config_file(path).map_err(|error| format!("{error}"))?;
         onyx_language::validate_config(&document, &path.display().to_string())
+            .map_err(|error| format!("{error}"))?;
+        let document = onyx_language::resolve_variables(&document, &path.display().to_string())
             .map_err(|error| format!("{error}"))?;
 
         let mut config = Self::default();
@@ -85,6 +92,31 @@ impl ShellConfig {
                 return Err(format!("{}: workspaces must be an integer", path.display()));
             }
             config.workspaces = *workspaces as u32;
+        }
+        if let Some(onyx_language::ConfigValue::Number(limit)) =
+            desktop.properties.get("app_catalog_limit")
+        {
+            if limit.fract() == 0.0 {
+                config.app_catalog_limit = *limit as usize;
+            }
+        }
+        if let Some(onyx_language::ConfigValue::Array(accent)) = desktop.properties.get("accent") {
+            let components = accent
+                .iter()
+                .map(|value| match value {
+                    onyx_language::ConfigValue::Number(value)
+                        if value.fract() == 0.0 && (0.0..=255.0).contains(value) =>
+                    {
+                        Some(*value as u8)
+                    }
+                    _ => None,
+                })
+                .collect::<Option<Vec<_>>>();
+            if let Some(components) = components
+                && components.len() == 3
+            {
+                config.accent = [components[0], components[1], components[2]];
+            }
         }
         if let Some(onyx_language::ConfigValue::Object(appearance)) =
             desktop.properties.get("appearance")
@@ -235,6 +267,7 @@ impl ShellConfig {
 pub enum WidgetKind {
     Clock,
     System,
+    Media,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize, Serialize)]
@@ -308,6 +341,106 @@ pub fn load_widgets_from(path: &Path) -> Result<Vec<WidgetConfig>, String> {
     }
     let source =
         fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    if path
+        .extension()
+        .is_some_and(|extension| extension == "onyx")
+    {
+        let document =
+            onyx_language::parse_config_file(path).map_err(|error| format!("{error}"))?;
+        onyx_language::validate_config(&document, &path.display().to_string())
+            .map_err(|error| format!("{error}"))?;
+        let mut widgets = Vec::new();
+        for declaration in document
+            .declarations
+            .iter()
+            .filter(|declaration| declaration.kind == "widget")
+        {
+            let mut widget = WidgetConfig {
+                id: declaration.name.clone(),
+                ..WidgetConfig::default()
+            };
+            for (key, value) in &declaration.properties {
+                match (key.as_str(), value) {
+                    ("enabled", onyx_language::ConfigValue::Bool(value)) => widget.enabled = *value,
+                    ("x", onyx_language::ConfigValue::Number(value)) if value.fract() == 0.0 => {
+                        widget.x = *value as i32
+                    }
+                    ("y", onyx_language::ConfigValue::Number(value)) if value.fract() == 0.0 => {
+                        widget.y = *value as i32
+                    }
+                    ("width", onyx_language::ConfigValue::Number(value))
+                        if value.fract() == 0.0 =>
+                    {
+                        widget.width = *value as u32
+                    }
+                    ("height", onyx_language::ConfigValue::Number(value))
+                        if value.fract() == 0.0 =>
+                    {
+                        widget.height = *value as u32
+                    }
+                    ("refresh_ms", onyx_language::ConfigValue::Number(value))
+                        if value.fract() == 0.0 =>
+                    {
+                        widget.refresh_ms = *value as u32
+                    }
+                    ("z_order", onyx_language::ConfigValue::Number(value))
+                        if value.fract() == 0.0 =>
+                    {
+                        widget.z_order = *value as i32
+                    }
+                    ("seconds", onyx_language::ConfigValue::Bool(value)) => widget.seconds = *value,
+                    ("kind", onyx_language::ConfigValue::String(value)) => match value.as_str() {
+                        "clock" => widget.kind = WidgetKind::Clock,
+                        "system" => widget.kind = WidgetKind::System,
+                        "media" => widget.kind = WidgetKind::Media,
+                        _ => {
+                            return Err(format!(
+                                "{}: unsupported widget kind '{}'",
+                                path.display(),
+                                value
+                            ));
+                        }
+                    },
+                    ("placement", onyx_language::ConfigValue::String(value)) => {
+                        widget.placement = match value.as_str() {
+                            "fixed" => PlacementMode::Fixed,
+                            "adaptive" => PlacementMode::Adaptive,
+                            "anchored" => PlacementMode::Anchored,
+                            "reactive" => PlacementMode::Reactive,
+                            _ => {
+                                return Err(format!(
+                                    "{}: unsupported placement '{}'",
+                                    path.display(),
+                                    value
+                                ));
+                            }
+                        }
+                    }
+                    ("monitor", onyx_language::ConfigValue::String(value)) => {
+                        widget.monitor = Some(value.clone())
+                    }
+                    ("anchor", onyx_language::ConfigValue::String(value)) => {
+                        widget.anchor = Some(value.clone())
+                    }
+                    ("workspace", onyx_language::ConfigValue::Number(value))
+                        if value.fract() == 0.0 =>
+                    {
+                        widget.workspace = Some(*value as u32)
+                    }
+                    _ => {
+                        return Err(format!(
+                            "{}: unsupported or invalid widget property '{}'",
+                            path.display(),
+                            key
+                        ));
+                    }
+                }
+            }
+            widgets.push(widget);
+        }
+        validate_widgets(&widgets, MAX_WORKSPACES)?;
+        return Ok(widgets);
+    }
     let document: WidgetDocument =
         toml::from_str(&source).map_err(|error| format!("{}: {error}", path.display()))?;
     if document.version != 1 {
@@ -322,13 +455,30 @@ pub fn load_widgets_from(path: &Path) -> Result<Vec<WidgetConfig>, String> {
 
 pub fn save_shell_to(path: &Path, config: &ShellConfig) -> Result<(), String> {
     config.validate()?;
-    let encoded = toml::to_string_pretty(config)
-        .map_err(|error| format!("cannot encode shell config: {error}"))?;
+    let accent = config.accent;
+    let encoded = format!(
+        "import onyx-shell\nimport onyx-widgets\nimport onyx-theme\n\ndesktop \"main\":\n    theme: \"{}\"\n    workspaces: {}\n    app_catalog_limit: {}\n    accent: [{accent0}, {accent1}, {accent2}]\n    bar \"top\":\n        position: \"top\"\n        height: {}\n    dock \"main\":\n        floating: {}\n        appearance: (\n            height: {}\n            accent: [{accent0}, {accent1}, {accent2}]\n        )\n",
+        config.theme,
+        config.workspaces,
+        config.app_catalog_limit,
+        config.panel_height,
+        config.dock_enabled,
+        config.dock_height,
+        accent0 = accent[0],
+        accent1 = accent[1],
+        accent2 = accent[2]
+    );
     let parent = path
         .parent()
         .ok_or_else(|| format!("{} has no parent directory", path.display()))?;
     fs::create_dir_all(parent).map_err(|error| format!("{}: {error}", parent.display()))?;
-    let temporary = parent.join(format!(".shell.toml.{}.tmp", std::process::id()));
+    let temporary = parent.join(format!(
+        ".{}.{}.tmp",
+        path.file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("desktop.onyx"),
+        std::process::id()
+    ));
     let write_result = write_private_file(&temporary, encoded.as_bytes())
         .and_then(|_| fs::rename(&temporary, path).map_err(|error| error.to_string()));
     if write_result.is_err() {
@@ -339,16 +489,46 @@ pub fn save_shell_to(path: &Path, config: &ShellConfig) -> Result<(), String> {
 
 pub fn save_widgets_to(path: &Path, widgets: &[WidgetConfig]) -> Result<(), String> {
     validate_widgets(widgets, MAX_WORKSPACES)?;
-    let document = WidgetDocument {
-        version: 1,
-        widgets: widgets.to_vec(),
-    };
-    let encoded = toml::to_string_pretty(&document).map_err(|error| error.to_string())?;
+    let mut encoded = String::from("import onyx-widgets\n\n");
+    for widget in widgets {
+        let kind = match widget.kind {
+            WidgetKind::Clock => "clock",
+            WidgetKind::System => "system",
+            WidgetKind::Media => "media",
+        };
+        let placement = match widget.placement {
+            PlacementMode::Fixed => "fixed",
+            PlacementMode::Adaptive => "adaptive",
+            PlacementMode::Anchored => "anchored",
+            PlacementMode::Reactive => "reactive",
+        };
+        encoded.push_str(&format!(
+            "widget \"{}\":\n    kind: \"{}\"\n    enabled: {}\n    x: {}\n    y: {}\n    width: {}\n    height: {}\n    placement: \"{}\"\n    refresh_ms: {}\n    z_order: {}\n    seconds: {}\n",
+            widget.id, kind, widget.enabled, widget.x, widget.y, widget.width,
+            widget.height, placement, widget.refresh_ms, widget.z_order, widget.seconds
+        ));
+        if let Some(monitor) = &widget.monitor {
+            encoded.push_str(&format!("    monitor: \"{}\"\n", monitor));
+        }
+        if let Some(workspace) = widget.workspace {
+            encoded.push_str(&format!("    workspace: {}\n", workspace));
+        }
+        if let Some(anchor) = &widget.anchor {
+            encoded.push_str(&format!("    anchor: \"{}\"\n", anchor));
+        }
+        encoded.push('\n');
+    }
     let parent = path
         .parent()
         .ok_or_else(|| format!("{} has no parent directory", path.display()))?;
     fs::create_dir_all(parent).map_err(|error| format!("{}: {error}", parent.display()))?;
-    let temporary = parent.join(format!(".widgets.toml.{}.tmp", std::process::id()));
+    let temporary = parent.join(format!(
+        ".{}.{}.tmp",
+        path.file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("widgets.onyx"),
+        std::process::id()
+    ));
     let write_result = write_private_file(&temporary, encoded.as_bytes())
         .and_then(|_| fs::rename(&temporary, path).map_err(|error| error.to_string()));
     if write_result.is_err() {
@@ -555,15 +735,18 @@ mod tests {
     #[test]
     fn defaults_validate_and_parse_the_project_example() {
         ShellConfig::default().validate().unwrap();
-        let parsed: ShellConfig =
-            toml::from_str(include_str!("../../../configs/shell.toml")).unwrap();
+        let directory = tempfile::tempdir().unwrap();
+        let desktop = directory.path().join("desktop.onyx");
+        fs::write(&desktop, include_str!("../../../configs/desktop.onyx")).unwrap();
+        let parsed = ShellConfig::load_onyx_from(&desktop).unwrap();
         parsed.validate().unwrap();
         assert_eq!(parsed.workspaces, 6);
         assert_eq!(parsed.dock_height, 64);
-        let widgets: WidgetDocument =
-            toml::from_str(include_str!("../../../configs/widgets.toml")).unwrap();
-        validate_widgets(&widgets.widgets, parsed.workspaces).unwrap();
-        assert_eq!(widgets.widgets.len(), 2);
+        let widget_path = directory.path().join("widgets.onyx");
+        fs::write(&widget_path, include_str!("../../../configs/widgets.onyx")).unwrap();
+        let widgets = load_widgets_from(&widget_path).unwrap();
+        validate_widgets(&widgets, parsed.workspaces).unwrap();
+        assert_eq!(widgets.len(), 2);
     }
 
     #[test]
@@ -675,7 +858,7 @@ desktop "main":
     #[test]
     fn widget_document_round_trips_and_rejects_duplicate_ids() {
         let directory = tempfile::tempdir().unwrap();
-        let path = directory.path().join("widgets.toml");
+        let path = directory.path().join("widgets.onyx");
         let widgets = vec![WidgetConfig {
             id: "desk-clock".into(),
             ..WidgetConfig::default()
@@ -715,13 +898,13 @@ desktop "main":
     #[test]
     fn shell_config_round_trips_through_atomic_save() {
         let directory = tempfile::tempdir().unwrap();
-        let path = directory.path().join("shell.toml");
+        let path = directory.path().join("desktop.onyx");
         let mut config = ShellConfig::default();
         config.workspaces = 8;
         config.dock_height = 72;
         config.accent = [180, 60, 70];
         save_shell_to(&path, &config).unwrap();
-        let loaded = ShellConfig::load_from(&path).unwrap();
+        let loaded = ShellConfig::load_onyx_from(&path).unwrap();
         assert_eq!(loaded.workspaces, 8);
         assert_eq!(loaded.dock_height, 72);
         assert_eq!(loaded.accent, [180, 60, 70]);

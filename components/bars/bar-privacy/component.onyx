@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Privacy":
+    source: "lucidbar/Privacy.qml"
+    source_sha256: "aba27496a8a81ef0464985b3463e5a2c179cd3345c3cfb2e189a8835ee944217"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["recorder", "toast", "cameraHolders", "seen", "armed"]
+    qml_signals: []
+    qml_methods: ["names", "micLabel", "feedsOf", "consumersOf", "colourOf"]

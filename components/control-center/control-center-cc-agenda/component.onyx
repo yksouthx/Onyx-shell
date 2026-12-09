@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcAgenda":
+    source: "lucidcc/CcAgenda.qml"
+    source_sha256: "bb8ffd6d20016aab451f6b6b5b46e82688ae73fc1a7c485c36ad07692b95ea60"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["look"]
+    qml_signals: ["opened"]
+    qml_methods: []

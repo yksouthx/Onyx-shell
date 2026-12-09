@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SettingsIndex":
+    source: "lucidprefs/SettingsIndex.qml"
+    source_sha256: "4d2472cd82ba12157f6e2bd7d3cccc660b9f7792b36866bc2c911c71768e8cf7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pages", "fileOf", "wanted", "keywords", "rows", "ready"]
+    qml_signals: []
+    qml_methods: ["ensure", "collect", "literal", "parse", "norm", "hit", "score", "find", "both", "pretty"]

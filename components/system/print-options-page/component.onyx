@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/OptionsPage":
+    source: "lucidprint/OptionsPage.qml"
+    source_sha256: "6db1c51a0cc2042a13febda045acc9683ae1f145df641353ae691d7ae474998e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["printer", "shown", "confirmRemove", "customOpen", "connections", "drivers", "open"]
+    qml_signals: []
+    qml_methods: ["set", "extra", "choiceLabel", "admin", "customValid", "fill"]

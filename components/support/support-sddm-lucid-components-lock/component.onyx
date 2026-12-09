@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Lock":
+    source: "support/sddm/lucid/components/Lock.qml"
+    source_sha256: "bf2d43959da70fe9e15c4d243aab6f37a8b6b9678d34ecd2603bb7351636cb4e"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["accounts", "index", "manual", "manualName", "lookName", "sessions", "sessionIndex", "sheet", "sheetFrom", "keysOpen", "focused", "phase", "attempts", "message", "listening", "driver", "listenKey", "double", "queued", "typing", "fingerMiss", "fingerQuiet", "fingerText", "tick", "sys", "Timer", "Connections"]
+    qml_signals: ["failed", "switched"]
+    qml_methods: ["nameOf", "initialsOf", "pick", "pickOther", "fresh", "pickSession", "openSheet", "closeSheet", "openKeys", "toggleKeys", "reset", "submit", "listen", "listenSoon", "engage", "disengage", "tr", "trn", "activateStatus", "runPower", "onLoginFailed", "onLoginSucceeded", "onInformationMessage"]

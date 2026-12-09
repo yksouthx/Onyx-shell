@@ -1,0 +1,11 @@
+import onyx-components
+
+component "NightLight":
+    source: "NightLight.qml"
+    source_sha256: "df8ca8545bf0d8fb64459ecb519f9ce750f43453c99ee3f276b31377a6f8d5d1"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tick", "override", "overrideUntil", "available", "started", "pending", "sent", "amount", "target"]
+    qml_signals: []
+    qml_methods: ["toggle", "set", "nowMin", "inWindow", "nextChangeMin", "clock", "sunTimes", "tempAt", "push", "flush", "on", "off", "status"]

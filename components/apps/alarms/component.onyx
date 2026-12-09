@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Alarms":
+    source: "Alarms.qml"
+    source_sha256: "913390b26cd9dbe043a36d0397b3b6f40314818eace32099ba5685ad4b28333b"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["alias", "loaded", "tick", "noticeId", "noticeFor", "alarms", "snoozed", "ringing", "snoozeMinutes", "silenceMinutes", "gradual", "sound", "volume"]
+    qml_signals: []
+    qml_methods: ["find", "uid", "soundOf", "soundLabel", "cleanDays", "add", "update", "setOn", "remove", "unsnooze", "skipNext", "startRing", "quiet", "stop", "snooze", "stopAll", "snoozeAll", "ringVolume", "ringOnce", "preview", "setSetting", "timeText", "say", "syncNotice", "dropNotice", "check", "onLoadedChanged", "list", "status"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SettingCard":
+    source: "lucidprefs/SettingCard.qml"
+    source_sha256: "d9672d57316a56bbd657d7952779312de6adaaabc4cb3a59ddb50f3c15ec84b1"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["title", "subtitle", "gap"]
+    qml_signals: []
+    qml_methods: ["regroup", "regroupLater"]

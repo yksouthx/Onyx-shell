@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Slot":
+    source: "lucidlock/parts/Slot.qml"
+    source_sha256: "b82b85262fd3ab432b4736b5ad264e610823dd26d2eebb021448dd1184b54432"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "slotId", "row", "align", "maxWidth", "maxHeight", "gap", "cards", "onCard", "delay", "rise", "riseX", "dim", "shrinkTo", "shown"]
+    qml_signals: []
+    qml_methods: ["dp", "xFor", "sync", "indexOf", "hosts", "indexAt"]

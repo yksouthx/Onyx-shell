@@ -17,7 +17,7 @@ ONYX is an early Rust foundation for a modular Linux desktop environment. This w
 The core services do not depend on graphical libraries. ONYX Land will own the Wayland compositor session; ONYX Shell is a client of that session. The shell does not start registered programs on discovery; a workspace manifest must enable a registered component.
 
 Initialize Wallpaper configuration with `onyx-wallpaper init`, then add
-collection paths to `~/.config/onyx/wallpaper.toml`. `discover`, `list`,
+collection paths to `~/.config/onyx/wallpaper.onyx`. `discover`, `list`,
 `collections`, and `duplicates` work without a running `swww` daemon;
 `select`, `random`, and `next` require the configured backend to be available.
 
@@ -34,9 +34,9 @@ cargo build --workspace --release
 cargo test --workspace
 ```
 
-For a local run, copy `configs/core.toml`, `configs/components.toml`, and `configs/workspaces/1.toml` to `$XDG_CONFIG_HOME/onyx` (default: `~/.config/onyx`), keeping the workspace manifest under `workspaces/1.toml`. Set `XDG_RUNTIME_DIR` as provided by the login session. Start `onyx-core-daemon`, then try `onyxctl ping`, `onyxctl switch 1`, or measure ping round trips with `onyxctl bench 10000`.
+For a local run, copy `configs/core.onyx`, `configs/components.onyx`, and `configs/workspaces/1.onyx` to `$XDG_CONFIG_HOME/onyx` (default: `~/.config/onyx`), keeping the workspace manifest under `workspaces/1.onyx`. Set `XDG_RUNTIME_DIR` as provided by the login session. Start `onyx-core-daemon`, then try `onyxctl ping`, `onyxctl switch 1`, or measure ping round trips with `onyxctl bench 10000`.
 
-Each `[[component]]` entry in `components.toml` needs a unique ID and an absolute executable path. Workspace activation starts a process with a cleared environment plus only explicitly listed variables. The process must write `ONYX_READY <component-id>` to stdout after initialization. This readiness handshake prevents process creation from being reported as readiness. Only register programs you trust.
+Each `component "id":` entry in `components.onyx` needs a unique ID and an absolute executable path. Workspace activation starts a process with a cleared environment plus only explicitly listed variables. The process must write `ONYX_READY <component-id>` to stdout after initialization. This readiness handshake prevents process creation from being reported as readiness. Only register programs you trust.
 
 Pulse uses JSON in length-prefixed frames for debuggability and to keep the first implementation dependency-light. The protocol is versioned so a compact codec can be considered after measurements justify it.
 

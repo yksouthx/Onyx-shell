@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Badge":
+    source: "lucidui/Badge.qml"
+    source_sha256: "266eebaed7192eef5d3678865d5c8399f2abd1d08782595a1e462057bb33ded4"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["count", "max", "tone", "fg"]
+    qml_signals: []
+    qml_methods: []

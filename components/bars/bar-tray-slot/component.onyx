@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/TraySlot":
+    source: "lucidbar/TraySlot.qml"
+    source_sha256: "baf5249de6541f49306580e7da34b7d7e59035510dc29e1786c94b3452b09974"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tray", "born", "gone", "pulse"]
+    qml_signals: []
+    qml_methods: []

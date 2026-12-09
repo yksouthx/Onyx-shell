@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/NavGlyph":
+    source: "lucidprefs/NavGlyph.qml"
+    source_sha256: "16a01700fb6314bf837b951cf9aee16a959cd996f5ba616432b52331a239093f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["kind", "color", "active", "animateColor"]
+    qml_signals: []
+    qml_methods: []

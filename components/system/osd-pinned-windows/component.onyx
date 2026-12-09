@@ -1,0 +1,11 @@
+import onyx-components
+
+component "osd/PinnedWindows":
+    source: "lucidosd/PinnedWindows.qml"
+    source_sha256: "be8ed19ded0cc32f03fd6f3f202f49ce73edc72b099ca935c1190dcad4e83d73"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["windows", "addresses", "pulses", "specials", "appeared", "grow"]
+    qml_signals: []
+    qml_methods: ["bare", "query", "take", "unpin", "monitorName", "pulseDone", "readSpecials", "onRawEvent"]

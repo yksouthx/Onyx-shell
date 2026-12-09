@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/DockCalc":
+    source: "luciddocks/DockCalc.qml"
+    source_sha256: "58a0b12ec657960ae21acede7ac745b0760f20d74ba34b64a575c2c8788b024a"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["tokenize", "parseExpr", "parseTerm", "parsePower", "parseUnary", "parsePrimary", "evaluate", "format"]

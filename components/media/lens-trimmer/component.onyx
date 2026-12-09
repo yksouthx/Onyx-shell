@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/Trimmer":
+    source: "lucidlens/Trimmer.qml"
+    source_sha256: "d226a343436d067ea7774e56e4b43acbd4a92def27be5b6c73a15ebf9cb28c00"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "from", "to", "frames", "holding", "wasPlaying"]
+    qml_signals: []
+    qml_methods: ["fine", "begin", "grab"]

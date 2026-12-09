@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PanelStudio":
+    source: "lucidprefs/PanelStudio.qml"
+    source_sha256: "4b723841c1214cbe739e552931e2e8ffb24b1626f12515b6911b9f1d8cb1e248"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hosted", "rect", "t"]
+    qml_signals: []
+    qml_methods: ["travel"]

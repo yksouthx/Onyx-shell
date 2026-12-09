@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/AboutPage":
+    source: "lucidprefs/AboutPage.qml"
+    source_sha256: "bcfeef126a04428e602d83e30ff464e606a23897a58f24d9edbf6329f5dc1a28"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pageShown"]
+    qml_signals: []
+    qml_methods: []

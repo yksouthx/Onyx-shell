@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/LyricsSource":
+    source: "lucidui/LyricsSource.qml"
+    source_sha256: "c67571fff50e7edae240f04370df49253f66311992e39281db039806aa497b12"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["player", "active", "status", "synced", "lines", "loadedKey", "pos", "posBase", "double", "index", "wanted", "file"]
+    qml_signals: []
+    qml_methods: ["follow", "wordProgress", "seekLine", "resync", "lookup", "onPositionChanged", "settle"]

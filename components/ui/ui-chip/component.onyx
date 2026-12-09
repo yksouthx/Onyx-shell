@@ -1,0 +1,11 @@
+import onyx-components
+
+component "ui/Chip":
+    source: "lucidui/Chip.qml"
+    source_sha256: "7f92fa8d586dfc42c49a3c4fee02beefc1b6768263e9b61053bc4139e8c2ec44"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["kind", "text", "icon", "selected", "closable", "disabled"]
+    qml_signals: ["clicked", "closeClicked"]
+    qml_methods: []

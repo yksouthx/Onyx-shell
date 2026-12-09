@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetBody":
+    source: "lucidwidgets/WidgetBody.qml"
+    source_sha256: "9ba9f99e543fe9ff7e51c3686e78738c5c5e39cc93486ba4a86b10c150432f02"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "bare", "hidden", "pill", "defaultTone", "fill", "ink", "inkAccent", "fgInkAccent", "ownInk"]
+    qml_signals: []
+    qml_methods: ["beginEdit", "endEdit", "opt", "setOpt", "setOpts", "pct"]

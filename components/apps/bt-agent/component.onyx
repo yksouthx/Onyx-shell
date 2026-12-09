@@ -1,0 +1,11 @@
+import onyx-components
+
+component "BtAgent":
+    source: "BtAgent.qml"
+    source_sha256: "e3c463012f0a540812191be4e61abda0c16284f3e2135f8958aaa64e06dd01c1"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["status", "detail", "restarts"]
+    qml_signals: []
+    qml_methods: []

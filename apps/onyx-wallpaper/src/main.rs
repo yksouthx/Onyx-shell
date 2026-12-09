@@ -191,7 +191,12 @@ fn config_path() -> Result<PathBuf, Box<dyn std::error::Error>> {
         PathBuf::from(env::var_os("HOME").ok_or("HOME must be set to locate ONYX config")?)
             .join(".config")
     };
-    Ok(root.join("onyx/wallpaper.toml"))
+    let native = root.join("onyx/wallpaper.onyx");
+    Ok(if native.exists() {
+        native
+    } else {
+        root.join("onyx/wallpaper.toml")
+    })
 }
 
 fn selection_state_path() -> Result<PathBuf, Box<dyn std::error::Error>> {

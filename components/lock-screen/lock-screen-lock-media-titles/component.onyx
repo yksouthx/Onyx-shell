@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockMediaTitles":
+    source: "lucidlock/LockMediaTitles.qml"
+    source_sha256: "a755be164dc38e926b0300db0b7d9a5daa7dd5e1197ca89c57aa8e176ff8e69f"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["media", "titleSize", "align"]
+    qml_signals: []
+    qml_methods: []

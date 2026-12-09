@@ -1,0 +1,11 @@
+import onyx-components
+
+component "print/AddPage":
+    source: "lucidprint/AddPage.qml"
+    source_sha256: "145506c3aedd1f789a3ac1029552d40811b1fe43200431255902aad67ceac8a6"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "searching", "devices", "busy"]
+    qml_signals: []
+    qml_methods: ["search", "added", "add", "installThenAdd"]

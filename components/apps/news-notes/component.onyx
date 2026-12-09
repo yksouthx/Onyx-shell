@@ -1,0 +1,11 @@
+import onyx-components
+
+component "news/Notes":
+    source: "lucidnews/Notes.qml"
+    source_sha256: "2ca415f5438f4abc40e6641be2c98a268ea625c3c9f9a965408b284954c429e6"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

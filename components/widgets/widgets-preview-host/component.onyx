@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/PreviewHost":
+    source: "lucidwidgets/PreviewHost.qml"
+    source_sha256: "6b10b7e6f3307a43af016b16491d073bbbfc845525a5d36591d6b3d888b7a39a"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["wtype", "wvariant", "hovered", "opts"]
+    qml_signals: []
+    qml_methods: ["opt", "setOpt", "setOpts"]

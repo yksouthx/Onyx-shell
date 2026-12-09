@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/CalendarWidget":
+    source: "lucidwidgets/CalendarWidget.qml"
+    source_sha256: "dc343dd72c86e23000ef1c166a88a185029727d8ef3635b3f0fb7dfbf71d3c4f"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["date"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PresetSaveTile":
+    source: "lucidprefs/PresetSaveTile.qml"
+    source_sha256: "744e1af58ff79e7cd45866f187290e6539d3cda7113059a0212fa1a2e9dcc181"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["wallpaper", "naming", "draft"]
+    qml_signals: []
+    qml_methods: ["suggestion", "begin", "commit"]

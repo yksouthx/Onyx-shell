@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Blob":
+    source: "lucidlock/parts/Blob.qml"
+    source_sha256: "93076225cd11455d32ee945eea083377dfc6ddb121939a15ac3dc5968075427c"
+    native_type: "Shape"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shape", "to", "morph", "spin", "color"]
+    qml_signals: []
+    qml_methods: []

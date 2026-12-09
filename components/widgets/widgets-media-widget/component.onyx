@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/MediaWidget":
+    source: "lucidwidgets/MediaWidget.qml"
+    source_sha256: "88f0ca8bd89bc306b47eaa8df4064aa0923064af96a85a107822f924354bb40e"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["livePos", "posBase", "double", "jumpDuration", "snapNext", "scrubbing", "localArt", "file", "superseded", "corner", "big", "showPrev", "size", "dir", "fillColor", "inkColor", "shown"]
+    qml_signals: []
+    qml_methods: ["toggle", "skip", "raisePlayer", "seekTo", "fetchCover", "onTrackShapeChanged"]

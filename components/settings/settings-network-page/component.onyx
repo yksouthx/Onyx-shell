@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/NetworkPage":
+    source: "lucidprefs/NetworkPage.qml"
+    source_sha256: "6acd9ebeb9cc80403b0f099c7b63ce1e1fcf55f5be1b49c4e993d502b52f5207"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["filter", "expanded", "hiddenForm", "hiddenSsid", "hiddenPsk", "hotspotSsid", "hotspotPsk"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "emoji/GifPane":
+    source: "lucidmoji/GifPane.qml"
+    source_sha256: "f93940cbc49c0ba50b290a519d1c9abd4dd9eb59b58348af532aa14e3fe4fff4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "query", "mode", "resultsKind", "resultsTitle", "categories", "trendingGifs", "searchResults", "localGifs", "loading", "errorText", "hoverIndex", "gifCached", "gifPending", "previewQueue", "apiQueue", "url", "callback", "done", "urls"]
+    qml_signals: ["queryRequested"]
+    qml_methods: ["gifHeight", "openLane", "back", "apiUrl", "parseGifs", "request", "gifFile", "previewSource", "fetchPreviews", "fetchCategories", "fetchTrending", "search", "activate", "start"]

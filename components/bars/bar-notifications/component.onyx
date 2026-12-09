@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Notifications":
+    source: "lucidbar/Notifications.qml"
+    source_sha256: "0aefc77e2464f635280e8e6d81a88cffd94bc7b3bbd5ff3a4501cafa4fd14314"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["showsPopups", "shownPopup", "displayedText", "morphOffset", "heldY", "lastY", "glide", "enter"]
+    qml_signals: []
+    qml_methods: ["onShadeRequested", "onShadeCloseRequested", "onShadeToggleRequested", "onBadgeDisplayTextChanged", "onExpandedChanged", "clampScroll"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PreviewFrame":
+    source: "lucidprefs/PreviewFrame.qml"
+    source_sha256: "8b1296f46ea76bebf27c8ea9cd33e2847b045faaf6ff8218232c171ae21cf6d3"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["title", "summary", "viewHeight", "viewWidth"]
+    qml_signals: []
+    qml_methods: []

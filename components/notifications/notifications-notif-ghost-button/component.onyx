@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifGhostButton":
+    source: "lucidnotif/NotifGhostButton.qml"
+    source_sha256: "597b3bacfa2633e3802d0adb341cf1617ba60b98b9d35612732b42d250015be9"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["iconPath", "size", "iconSize", "active", "tint", "activeTint", "activeInk", "container", "enabled"]
+    qml_signals: ["clicked"]
+    qml_methods: []

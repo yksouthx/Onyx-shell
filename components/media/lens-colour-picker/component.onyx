@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/ColourPicker":
+    source: "lucidlens/ColourPicker.qml"
+    source_sha256: "838c3464cf93e7e5bb037ca71866092b22d4aaac6decc8c5e956ece994ed02c4"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "hex", "point", "inside", "_asking", "_again"]
+    qml_signals: []
+    qml_methods: ["pixelAt", "ask"]

@@ -1,0 +1,4 @@
+import onyx-components
+
+# ONYX native component registry.
+# Entry executable paths must be absolute. The registry is optional.

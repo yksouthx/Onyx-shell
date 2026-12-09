@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/M3IconButton":
+    source: "lucidprefs/M3IconButton.qml"
+    source_sha256: "2d52ceff954af65ebf9ca63ad2ed1c4a9f2aac640276a7a1f695dc1c438985f7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["variant", "size", "iconSize", "iconPath", "enabled", "destructive"]
+    qml_signals: ["clicked"]
+    qml_methods: []

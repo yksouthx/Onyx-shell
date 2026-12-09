@@ -1,0 +1,11 @@
+import onyx-components
+
+component "polkit/AuthGlyph":
+    source: "lucidpolkit/AuthGlyph.qml"
+    source_sha256: "5616e08d53d0d2885b2349cd28143c13e23dde8d6f3da0dafb88f97e4e3db131"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "color", "size"]
+    qml_signals: []
+    qml_methods: []

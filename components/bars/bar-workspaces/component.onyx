@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Workspaces":
+    source: "lucidbar/Workspaces.qml"
+    source_sha256: "ea9c988e9839e2c567794cae4afb01f9306e50e670ee5ce7862621615ae6e0b9"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["hostWindow", "dockMod", "expanded", "restX", "restY", "everExpanded", "hoveredSlot", "sinkFade", "dotsWidthAnim", "wheelAccum", "wallpaper", "selectedIndex", "pointedSlot", "dragging", "dropSlot", "swapTarget", "reveal", "pendingMoves", "pendingSwaps", "modelSignature", "revealDuration", "compactFadePause", "showTransition", "detach", "slideT", "slideDuration", "slideCurve", "exiting", "leftRadius", "rightRadius", "focusShape", "drawnSize", "ink", "fromRadii", "toRadii", "morph", "Item", "offL", "offR", "offH", "holding", "curve", "everHadContent", "dragOriginX", "dragOriginY", "dragOriginSlot", "outerR", "number", "tint", "size"]
+    qml_signals: []
+    qml_methods: ["wsAt", "slotWsId", "slotForWsId", "slotItem", "slotOccupied", "joined", "dealShape", "slotWidth", "slotHeight", "chipOpen", "chipLabel", "chipIconsEnd", "chipWidth", "textWidth", "iconFor", "displayNumber", "startsGroup", "leadWidth", "onBar", "slotLead", "slotX", "cardRadius", "slotPosX", "slotPosY", "displayTitle", "slotAt", "stagger", "luaStr", "specialShort", "specialName", "toggleSpecial", "showSpecial", "hideSpecial", "focusWorkspace", "isPlus", "plusMonitor", "freeWorkspaceId", "openNewWorkspace", "moveWindowToNew", "activateSlot", "cycleWorkspace", "focusWindow", "openStashed", "moveWindowToSlot", "swapWindows", "closeWindow", "setPendingMove", "setPendingSwap", "prunePending", "syncWindowModel", "rowForAddress", "findSwapTarget", "moveSelection", "activateSelection", "capped", "onRawEvent", "keepWorkspaces", "onWorkspacesShownChanged", "place", "retarget", "onXChanged", "onWidthChanged", "onHeightChanged"]

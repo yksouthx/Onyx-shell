@@ -118,7 +118,7 @@ fn build_window(app: &gtk::Application) {
                 return;
             }
         }
-        match save_shell_to(&config_dir().join("shell.toml"), &updated) {
+        match save_shell_to(&config_dir().join("desktop.onyx"), &updated) {
             Ok(()) => message.set_text(
                 "Saved. Reload the Shell or send SIGHUP to apply the daemon configuration.",
             ),

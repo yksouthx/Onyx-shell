@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifLine":
+    source: "lucidnotif/NotifLine.qml"
+    source_sha256: "83517f5f09c475a227c84aa2e28bb5825695bb034eecd5f20fbd53b3d0ce9c89"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["notification", "topRadius", "bottomRadius", "groupKey", "fresh", "interactive", "redacted", "textLeft"]
+    qml_signals: []
+    qml_methods: []

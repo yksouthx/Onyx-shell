@@ -1,0 +1,11 @@
+import onyx-components
+
+component "osd/UrgentWindows":
+    source: "lucidosd/UrgentWindows.qml"
+    source_sha256: "2a2c65d708c2059c39bbb2865430045e5fe5953c5e113ec8079ffbfd977b6028"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["urgent", "specials", "fullscreenOn", "rippled", "rippling", "appeared", "grow"]
+    qml_signals: []
+    qml_methods: ["bare", "answered", "monitorOf", "readSpecials", "readFullscreen", "why", "show", "list", "onRawEvent", "seen"]

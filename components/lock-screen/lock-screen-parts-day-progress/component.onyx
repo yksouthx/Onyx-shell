@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/DayProgress":
+    source: "lucidlock/parts/DayProgress.qml"
+    source_sha256: "052105548d6a406d49e29f5e5f5102a8acfc7f943860084e3c1bff93c6f5a6f9"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["upper"]

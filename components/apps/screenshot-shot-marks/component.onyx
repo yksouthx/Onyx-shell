@@ -1,0 +1,11 @@
+import onyx-components
+
+component "screenshot/ShotMarks":
+    source: "lucidshot/ShotMarks.qml"
+    source_sha256: "9aadf5679a9c460bb9eb82dc1507796790b9fc35418830bbfa15ec36da63ee27"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "Item", "tool", "ink", "sizeIndex", "store", "serial", "redoList", "drawing", "ax", "ay"]
+    qml_signals: []
+    qml_methods: ["sizeFor", "clear", "add", "commitText", "undo", "redo", "nextStep", "shaped", "press", "move", "release", "begin", "commit", "cancel"]

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WaveSeek":
+    source: "lucidwidgets/WaveSeek.qml"
+    source_sha256: "daa681d2215f7ae03730e38f80ba201235ec52a39e5f2b6d8e16ebb99edebfed"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["position", "length", "interactive", "playing", "flowing", "showTimes", "jumpDuration", "accent", "trackColor", "labelColor", "dragging", "hovering", "dragProgress", "showRemaining", "animatedProgress", "handleHeight", "amplitude"]
+    qml_signals: ["seekRequested"]
+    qml_methods: ["fmt", "fractionAt", "smoothstep", "envelope", "roundedBar"]

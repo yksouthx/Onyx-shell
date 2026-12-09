@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Edit":
+    source: "Edit.qml"
+    source_sha256: "04392b0f4d32ad8f791553ee93f419c92a80f02c745b7571e693e52d43479754"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "screenName", "sheet", "module", "side", "sheetScreen", "back", "dragging", "windows", "snapshot", "steps", "recorded", "replaying", "returnPage", "dockFloatStyle", "studio", "studioScreen", "studioHost", "rect", "studioOwnsEdit"]
+    qml_signals: ["moduleOpenRequested", "studioRequested", "launcherRequested"]
+    qml_methods: ["enter", "enterFromSettings", "exit", "toggle", "sideFor", "openSheet", "toggleSheet", "closeSheet", "goBack", "openStudio", "requestStudio", "closeStudio", "backOut", "record", "undo", "revert", "restore", "on", "off", "bar", "dock", "wallpaper", "open", "close", "status"]

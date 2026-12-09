@@ -1,0 +1,11 @@
+import onyx-components
+
+component "dock/IconTheme":
+    source: "luciddocks/IconTheme.qml"
+    source_sha256: "9373dd6c1c52290719607545e0e73892af574bc72e5a1f10bfe3a15c8a54d2df"
+    native_type: "QtObject"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["themeName", "generation", "resolved", "queued", "pendingNames", "Process", "Timer"]
+    qml_signals: []
+    qml_methods: ["pathFor", "resolve", "runBatch", "setTheme"]

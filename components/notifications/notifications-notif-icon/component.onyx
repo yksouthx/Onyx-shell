@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifIcon":
+    source: "lucidnotif/NotifIcon.qml"
+    source_sha256: "e470a1ad50408030d02d8939cfdba541c0fefef60a1adf457601f644bc9a6f5d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["path", "size", "color", "fill"]
+    qml_signals: []
+    qml_methods: []

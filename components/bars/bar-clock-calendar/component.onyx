@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/ClockCalendar":
+    source: "lucidbar/ClockCalendar.qml"
+    source_sha256: "d7f15540f30f76b2aed49da3623a33bbf64b414a32b7b7bc01e350ddb58d4a9c"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "selected", "newHour", "newMinute", "hourGuessed", "halfPicked", "newRepeat", "value", "span", "Item"]
+    qml_signals: ["typed", "meridiem", "accepted"]
+    qml_methods: ["selectToday", "gone", "isToday", "startVisit", "freshTime", "preferUpcoming", "focusName", "submit", "step", "typeHour", "typeMinute", "setPm", "show", "take", "nudge", "onExpandedChanged"]

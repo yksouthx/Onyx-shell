@@ -1,0 +1,11 @@
+import onyx-components
+
+component "desktop/DeskSnackbar":
+    source: "luciddesktop/DeskSnackbar.qml"
+    source_sha256: "e80161c8e3b013fbd92a6cc53f307a5c35db5a81ccaec0a4e14f829e0fcbda20"
+    native_type: "PanelWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shown", "up"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "edit/EditTool":
+    source: "lucidedit/EditTool.qml"
+    source_sha256: "f6fc8411de80888bf1ebcc831e8d01d0296b7c0ea6ece69f17ca9352fbe1ee9f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "text", "selected", "disabled", "filled"]
+    qml_signals: ["clicked"]
+    qml_methods: []

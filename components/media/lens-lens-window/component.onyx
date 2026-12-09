@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/LensWindow":
+    source: "lucidlens/LensWindow.qml"
+    source_sha256: "ab7531095030e255d835a8e3406078291b0455ee29f6acac8478682e2ddb79cc"
+    native_type: "FloatingWindow"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["folder", "picked", "pasted", "raw", "items", "index", "landOn", "info", "_byPath", "_rows", "_revs", "_revNext", "mode", "tab", "showInfo", "overview", "immersive", "slideshow", "comparing", "busy", "slidePaused", "picking", "positions", "rate", "trimming", "cropPortrait", "straightening", "pending", "steps", "_live", "holdingOriginal", "draft", "panelW", "stripH", "trimH", "req", "trimJob", "trimDone"]
+    qml_signals: []
+    qml_methods: ["decorate", "rebuild", "syncStrip", "setItem", "askThumbs", "load", "listFolder", "ensureShown", "decode", "go", "jump", "editsOf", "isBlank", "store", "record", "change", "live", "settled", "setAdjust", "undo", "redo", "revert", "forget", "turn", "flip", "openEditor", "keysBack", "closeEditor", "geometryOnly", "save", "saved", "rewritten", "clearKept", "say", "acted", "trash", "revertOriginal", "revertNow", "dropOriginal", "rename", "setWallpaper", "copyImage", "copyPath", "readText", "reveal", "openWith", "sendTo", "paste", "openFiles", "pickFile", "confirmLeave", "leave", "startSlideshow", "stopSlideshow", "setImmersive", "pauseSlideshow", "nextSlideLater", "nextSlide", "setVolume", "rateText", "rateMenu", "saveFrame", "copyFrame", "startTrim", "closeTrim", "saveTrim", "pictureMenu", "videoMenu", "moreMenu", "zoomMenu", "phoneMenu", "run", "showKeys", "onThumbEvent", "onFolderEvent", "onLumenRevChanged", "onProgressEvent", "onVideosChanged", "onEnded", "stepBack"]

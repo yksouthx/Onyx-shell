@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/PanelLayouts":
+    source: "lucidprefs/PanelLayouts.qml"
+    source_sha256: "6db436a47a23698b15ea5aa7079bfc05d79cfed533c4bc41707dd32bfa899634"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["needs", "naming", "draft", "title", "blurb", "keys", "place", "current", "removable", "hideText", "mark"]
+    qml_signals: ["chosen", "removeRequested"]
+    qml_methods: ["needsFor", "suggestion", "begin", "commit"]

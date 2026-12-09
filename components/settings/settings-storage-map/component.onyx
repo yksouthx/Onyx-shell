@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/StorageMap":
+    source: "lucidprefs/StorageMap.qml"
+    source_sha256: "c9fdbaa7c5710b02c0da1713b989744fc8a610cac1ec022e9f95d614887c5b2f"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["groupFirst", "groupLast", "pal", "scan", "volName", "stack", "selected", "front", "lastPath", "layoutW", "layoutH"]
+    qml_signals: ["trashRequested"]
+    qml_methods: ["pathAt", "pathOf", "stackFor", "worst", "squarify", "layout", "needsDetail", "zoom", "enter", "jumpTo", "up", "goTo", "describe", "canTrash", "settle"]

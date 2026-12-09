@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/BridgeRegion":
+    source: "lucidbar/BridgeRegion.qml"
+    source_sha256: "434f4ee8f06f60ae4eeab24b1fe8e6409497b8f7b208c6881f482b9d613f9548"
+    native_type: "Region"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "index"]
+    qml_signals: []
+    qml_methods: []

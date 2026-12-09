@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/WidgetIpc":
+    source: "lucidwidgets/WidgetIpc.qml"
+    source_sha256: "6cdeac448d0b04f50af44be156cf93fd62e1a61948fd2fc84440c69edb9ac711"
+    native_type: "IpcHandler"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["add", "remove", "style", "size", "resize", "place", "pin", "set", "clear", "preset", "presets", "save", "discard", "restore", "toggle", "lock", "unlock", "settings", "panel", "openPanel", "closePanel", "list", "catalogue"]

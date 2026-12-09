@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KeyCombo":
+    source: "lucidprefs/KeyCombo.qml"
+    source_sha256: "4a35aca36f2a23637a6bafe9410eab2606dc8d86d0a6fff2bcbc1b7ab48543bb"
+    native_type: "Row"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["keys", "capHeight", "fontSize", "capColor", "textColor", "dim"]
+    qml_signals: []
+    qml_methods: []

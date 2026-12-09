@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/LockAgenda":
+    source: "lucidlock/LockAgenda.qml"
+    source_sha256: "49f445e5f36fcd93c4dfad21a88104f462ed1118e2b19ea018e653a565281a35"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: []

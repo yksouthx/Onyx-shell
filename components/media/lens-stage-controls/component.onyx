@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/StageControls":
+    source: "lucidlens/StageControls.qml"
+    source_sha256: "29f498e412b9f2bc1c012360e96e3ba10f9d121751351a00accdb07add35846e"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["awake", "on", "t"]
+    qml_signals: []
+    qml_methods: ["wake", "onShownScaleChanged", "seek", "onIndexChanged"]

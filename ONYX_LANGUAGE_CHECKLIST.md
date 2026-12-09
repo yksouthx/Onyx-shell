@@ -96,7 +96,7 @@ Status labels:
 - [~] Syntax documentation
   - Evidence: `docs/ONYX_LANGUAGE.md` documents the current subset; complete grammar reference is pending.
 - [~] Migration guidance
-  - Evidence: media migration checklist and docs exist; no source QML was supplied in the workspace.
+  - Evidence: media migration checklist and docs exist; 569 supplied QML components were organized into individually labeled ONYX component folders under `components/<category>/<component-id>/`, with explicit partial status.
 
 ## 8. Verification
 

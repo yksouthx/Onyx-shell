@@ -1,0 +1,11 @@
+import onyx-components
+
+component "notifications/NotifActions":
+    source: "lucidnotif/NotifActions.qml"
+    source_sha256: "564348366117a2272859d7a2bf7db287a8717a97f9779b1abc8e3c4ea7435e2d"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["notification", "replyOpen", "actionList", "NotifTones", "settled"]
+    qml_signals: ["replyToggled"]
+    qml_methods: ["closeReply", "send"]

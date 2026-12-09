@@ -1,0 +1,11 @@
+import onyx-components
+
+component "control-center/CcBigTile":
+    source: "lucidcc/CcBigTile.qml"
+    source_sha256: "1f4293e4e28ca822133e2d1b0b30433e157ba9f6ffe0686716b26be8b2c494cf"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["icon", "name", "sub", "checked", "hasPage", "shape", "look"]
+    qml_signals: ["toggled", "expandRequested"]
+    qml_methods: []

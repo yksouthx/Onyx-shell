@@ -23,10 +23,10 @@ fn start_daemon(temp: &tempfile::TempDir) -> (Daemon, PathBuf) {
     std::fs::create_dir_all(&workspace_dir).unwrap();
     std::fs::create_dir_all(&runtime).unwrap();
     let examples = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../configs");
-    std::fs::copy(examples.join("core.toml"), onyx_config.join("core.toml")).unwrap();
+    std::fs::copy(examples.join("core.onyx"), onyx_config.join("core.onyx")).unwrap();
     std::fs::copy(
-        examples.join("workspaces/1.toml"),
-        workspace_dir.join("1.toml"),
+        examples.join("workspaces/1.onyx"),
+        workspace_dir.join("1.onyx"),
     )
     .unwrap();
 

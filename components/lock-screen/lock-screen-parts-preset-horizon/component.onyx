@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/PresetHorizon":
+    source: "lucidlock/parts/PresetHorizon.qml"
+    source_sha256: "f458b9e879c6ca543d3dcd1aac0407c67ac63e78cace06f16252efeee43c92f9"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["stage", "enter"]
+    qml_signals: []
+    qml_methods: ["dp"]

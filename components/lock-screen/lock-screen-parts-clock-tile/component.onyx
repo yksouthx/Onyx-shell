@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/ClockTile":
+    source: "lucidlock/parts/ClockTile.qml"
+    source_sha256: "4f45d1945cf6c9026bd43a35265599e258e442ac5d675e398e970662e768e8cb"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["theme", "text", "px", "fill", "ink", "trail", "shown", "was", "roll"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/TrayMenu":
+    source: "lucidbar/TrayMenu.qml"
+    source_sha256: "9107e55dfa56c8e99d85a0e32da717e2aef7c44f90b214b9edc347a71e44d5d7"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["handle", "rowH", "pad", "dividerH", "minW", "maxW", "trail", "shown", "sliding", "openLabel", "graceOver"]
+    qml_signals: ["chosen", "openRequested"]
+    qml_methods: ["pageAt", "isSep", "reset", "push", "back"]

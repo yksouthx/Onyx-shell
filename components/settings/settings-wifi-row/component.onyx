@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/WifiRow":
+    source: "lucidprefs/WifiRow.qml"
+    source_sha256: "01ec831279e168beda0cc0009d0ce4e4a6c828334770e607bc641eb615dc6cb4"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["expanded", "psk", "failed", "wasBusy", "sharing"]
+    qml_signals: ["expandRequested"]
+    qml_methods: ["onStateChanged"]

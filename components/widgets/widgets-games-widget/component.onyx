@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/GamesWidget":
+    source: "lucidwidgets/GamesWidget.qml"
+    source_sha256: "b9582176e3a7c98c190d2ed3e24e3a015848dd48c6bfb6153567ce91e611fc3c"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["scanned", "found", "games", "launch", "lastRaw", "hoverId", "launchingId", "game", "wide"]
+    qml_signals: []
+    qml_methods: ["ago", "hours", "detail", "tint", "start"]

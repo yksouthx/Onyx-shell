@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/tests/i18n/tst_core":
+    source: "support/tests/i18n/tst_core.qml"
+    source_sha256: "06a2e5cabd4ce45ca404c36d8054261bebbbd038a2787cff14937a00394ccebd"
+    native_type: "TestCase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: []
+    qml_signals: []
+    qml_methods: ["test_lookup_missing", "test_format_order", "test_format_percent", "test_plural", "test_plural_russian", "test_context", "test_resolve_region", "test_resolve_env", "test_candidates"]

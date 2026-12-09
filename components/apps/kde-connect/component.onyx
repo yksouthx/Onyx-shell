@@ -1,0 +1,11 @@
+import onyx-components
+
+component "KdeConnect":
+    source: "KdeConnect.qml"
+    source_sha256: "41747172ca3b2d33760644f8b61e3b0795dfa00ebf2735e789d2253cb814e0ad"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["installed", "probed", "running", "everAnswered", "selfId", "selfName", "backends", "devices", "requests", "lastError", "lastSent", "lastSentAt"]
+    qml_signals: []
+    qml_methods: ["device", "pluginOn", "send", "refresh", "rescan", "pair", "unpair", "accept", "cancel", "ring", "ping", "sendClipboard", "shareText", "shareUrl", "setLocked", "mount", "unmount", "browse", "setPlugin", "runCommand", "openSms", "setName", "setBackend", "pickFiles", "shareFiles", "openDest", "mpris", "sinkVolume", "sinkMute", "dismiss", "notifyReply", "cursor", "click", "key", "pluginLabel", "status", "list", "clipboard", "files"]

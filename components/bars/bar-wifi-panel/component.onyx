@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/WifiPanel":
+    source: "lucidbar/WifiPanel.qml"
+    source_sha256: "53d9dbd429a2e5ddba78fc280ecc14df416aed3bf57907b75c345a1e8ad5f44a"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "expandedKey", "glyphColor", "strength", "showOff", "sharing", "wifiDevice", "wiredDevice", "activeNetwork", "pendingNetworkName", "netUiState", "netAutoConnectState", "hiddenFormOpen", "hiddenSsid", "hiddenPsk", "hiddenFailed", "lastRx", "lastTx", "rxRate", "txRate", "targetNetwork", "targetSsid", "dotCount"]
+    qml_signals: []
+    qml_methods: ["onConnectionFailed", "onConnectedChanged", "uiStateFor", "failReasonText", "setUiState", "isAutoConnectEnabled", "setAutoConnectState", "fetchAutoConnect", "toggleAutoConnect", "isNetworkSecured", "attemptConnect", "submitPassword", "pct", "strengthLabel", "refreshActiveNetwork", "computeNetworkGroups", "connectivityLabel", "connectHidden", "formatRate", "onWifiEnabledChanged", "onValuesChanged"]

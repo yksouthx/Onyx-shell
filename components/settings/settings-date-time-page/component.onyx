@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/DateTimePage":
+    source: "lucidprefs/DateTimePage.qml"
+    source_sha256: "5464f0abe22b5f4ddcb4f7225090f8b5c1b1baa3851a9cac075d2122cd73b291"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tick", "newName", "newUrl", "bad", "provider"]
+    qml_signals: []
+    qml_methods: ["agoText", "add"]

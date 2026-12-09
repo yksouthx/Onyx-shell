@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lock-screen/parts/Power":
+    source: "lucidlock/parts/Power.qml"
+    source_sha256: "f55f43ebba4c6b2a1f9c8d3e6cf2463518e21340d071df2b829180da99eadf55"
+    native_type: "WidgetBase"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["pending", "morph"]
+    qml_signals: []
+    qml_methods: ["choose"]

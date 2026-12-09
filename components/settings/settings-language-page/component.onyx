@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/LanguagePage":
+    source: "lucidprefs/LanguagePage.qml"
+    source_sha256: "03418198211ada7ba3cf07a0ba7169ed78f8290f6904649272db4f3d294569c3"
+    native_type: "Column"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["path"]
+    qml_signals: []
+    qml_methods: []

@@ -1,0 +1,11 @@
+import onyx-components
+
+component "lens/EditPanel":
+    source: "lucidlens/EditPanel.qml"
+    source_sha256: "1cdb689bb4ea5611b9ae38e98090304386efbbae9e00e8147199094275e3b1f1"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["key"]
+    qml_signals: []
+    qml_methods: ["lookOf", "scaled", "useLook", "setStrength", "auto"]

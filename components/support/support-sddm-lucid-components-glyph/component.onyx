@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Glyph":
+    source: "support/sddm/lucid/components/Glyph.qml"
+    source_sha256: "1ebb51bec947c9e5a8eacf94ef82e38577eff769d1eb70bb1ef50354215d8e45"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["name", "color", "size"]
+    qml_signals: []
+    qml_methods: []

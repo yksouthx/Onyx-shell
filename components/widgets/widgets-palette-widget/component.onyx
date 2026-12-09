@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/PaletteWidget":
+    source: "lucidwidgets/PaletteWidget.qml"
+    source_sha256: "c764e323bdfba8273471f79e7bcee11b19f444ce70d144770a91d14fe7ada007"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["copied"]
+    qml_signals: []
+    qml_methods: ["copy"]

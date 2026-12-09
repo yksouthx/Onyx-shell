@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BarSketch":
+    source: "lucidprefs/BarSketch.qml"
+    source_sha256: "3253b955f4592346a6bcb2be3e7ddd5c8a2f40edbd740229543c318f17b977cb"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["fit", "span", "detail", "openKey", "away", "apps", "now", "size", "depth", "mirrored", "flipped", "key"]
+    qml_signals: []
+    qml_methods: ["needOf", "bd", "shownHere", "spanOf"]

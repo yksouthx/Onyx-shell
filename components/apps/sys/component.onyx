@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Sys":
+    source: "Sys.qml"
+    source_sha256: "32e89f81402746fadbd1a633663478aae318f60bab46ab3901be735ef7a6a750"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["holders", "cpu", "cpuMhz", "cpuHistory", "load1", "ram", "ramUsedGb", "ramTotalGb", "ramHistory", "swap", "swapUsedGb", "swapTotalGb", "disk", "diskUsedGb", "diskTotalGb", "diskFreeGb", "temp", "uptime", "netDown", "netUp", "downHistory", "upHistory", "gpu", "gpuTemp", "info", "_prevTotal", "_prevIdle", "_prevRx", "_prevTx", "double"]
+    qml_signals: []
+    qml_methods: ["hold", "refreshInfo", "push", "rate", "duration", "parse"]

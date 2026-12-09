@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/SettingsHost":
+    source: "lucidprefs/SettingsHost.qml"
+    source_sha256: "8e3981cd71c17f3dcda347b8144c5830e3238d389393cf5743a08291a7112729"
+    native_type: "Scope"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["lastPage"]
+    qml_signals: []
+    qml_methods: ["show", "hide", "onSettingsRequested", "onSettingsHideRequested", "onActiveChanged", "toggle", "open", "close", "general", "users", "accounts", "glass", "bar", "dock", "colours", "palettes", "environment", "keybinds", "input", "displays", "monitors", "windows", "widgets", "workspaces", "notifications", "sound", "audio", "network", "bluetooth", "kdeconnect", "phone", "idle", "datetime", "font", "search", "reset"]

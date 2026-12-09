@@ -1,0 +1,11 @@
+import onyx-components
+
+component "Clip":
+    source: "Clip.qml"
+    source_sha256: "cc451c189023c99bbb6b13fbe375388ffffdb81cba7946541e5a9d93f9fd5ca2"
+    native_type: "Singleton"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["probed", "available", "entries", "thumbs", "thumbQueue", "thumbPending", "refreshQueued", "deleteQueue", "topId", "fulls", "fullWanted", "textId", "textBody", "textReady", "textTruncated", "textWanted", "fullId"]
+    qml_signals: []
+    qml_methods: ["refresh", "binaryInfo", "imageMeta", "textKind", "parseList", "adopt", "copy", "remove", "pumpDeletes", "wipe", "requestThumb", "pumpThumbs", "setThumb", "invalidateThumb", "dropThumbs", "entry", "requestFull", "startFull", "loadText", "startText"]

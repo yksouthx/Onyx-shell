@@ -1,0 +1,11 @@
+import onyx-components
+
+component "keyboard/KeyboardFace":
+    source: "lucidkeys/KeyboardFace.qml"
+    source_sha256: "d589ea924d2d4344c8cafdbe7c9081ed93bf4ba2d0825572c30939a8e1f08d37"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["host", "dragging", "grabX", "grabY"]
+    qml_signals: ["closeRequested", "movedTo", "dragFinished"]
+    qml_methods: ["ch", "nk", "mod", "xk", "xkRun", "lsgtNeeded", "boardRows"]

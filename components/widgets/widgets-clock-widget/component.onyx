@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/ClockWidget":
+    source: "lucidwidgets/ClockWidget.qml"
+    source_sha256: "387ba27ebd16b02404e15393bccacb7048752ec17a429690228a4c82504617de"
+    native_type: "WidgetBody"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["date"]
+    qml_signals: []
+    qml_methods: ["hourOf", "two", "ampm"]

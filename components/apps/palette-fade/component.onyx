@@ -1,0 +1,11 @@
+import onyx-components
+
+component "PaletteFade":
+    source: "PaletteFade.qml"
+    source_sha256: "f64bdea19d5a94e38433432a1b3da993403b46a183bf7c56db658d30f7bb49b7"
+    native_type: "ShaderEffectSource"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["active", "_capturing", "_blending", "progress", "_armed", "_before", "_n", "_o", "before", "after", "armed", "size", "vector4d"]
+    qml_signals: []
+    qml_methods: ["_colours", "_unset", "_pairs", "_blend", "_reset", "onRecolourRequested", "onPaletteSwapped", "onRecoloured"]

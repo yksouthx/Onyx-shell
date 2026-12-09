@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/BarModuleCard":
+    source: "lucidprefs/BarModuleCard.qml"
+    source_sha256: "193085f58a3755abd4bd2023f11cb3c8e1645382c33c4e507a3017a7fa8b1219"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["moduleId", "pendingPart", "revealTries"]
+    qml_signals: []
+    qml_methods: ["revealOwnTile", "partItem", "askReveal", "revealPart", "onBarModulePartChanged", "setPower"]

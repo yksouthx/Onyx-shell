@@ -1,0 +1,11 @@
+import onyx-components
+
+component "support/sddm/lucid/components/Cookie":
+    source: "support/sddm/lucid/components/Cookie.qml"
+    source_sha256: "8feb6af2ae65ccd803ca4d2e9cee707dc700e18c6c1afaee6d4441b066b96616"
+    native_type: "Shape"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["shape", "color", "spin"]
+    qml_signals: []
+    qml_methods: []

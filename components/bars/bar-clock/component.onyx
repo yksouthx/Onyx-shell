@@ -1,0 +1,11 @@
+import onyx-components
+
+component "bar/Clock":
+    source: "lucidbar/Clock.qml"
+    source_sha256: "7a2c1ab51acabf7da6a9bd9928d1a692363e9f17eff0ea84781de78c74dadc13"
+    native_type: "BarPill"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["tab", "tabSwitching", "date"]
+    qml_signals: []
+    qml_methods: ["showTab", "openTab", "hourText"]

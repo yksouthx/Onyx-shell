@@ -1,0 +1,11 @@
+import onyx-components
+
+component "update/UpdateCard":
+    source: "lucidupdate/UpdateCard.qml"
+    source_sha256: "8e00f49eab750609e0f60f3ea7d2a38d6fa69b9aabbb50c4fe9255bffa8e32a3"
+    native_type: "Rectangle"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["note", "elsewhere", "shown", "view", "stopArmed", "expanded", "stick"]
+    qml_signals: ["leave"]
+    qml_methods: ["tilde", "mb", "question", "dismiss", "focusInput", "submitAuth", "submitAsk", "onFlowChanged", "onAskChanged"]

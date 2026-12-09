@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/KdeMediaCard":
+    source: "lucidprefs/KdeMediaCard.qml"
+    source_sha256: "85eff0fd65b2511a3d82a2a6d9c3abdd5d37c0b289137ea3ae46ec25f17f7d29"
+    native_type: "SettingCard"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["drift", "driftAt", "kind", "primary"]
+    qml_signals: ["pressed"]
+    qml_methods: ["clock", "onDevChanged"]

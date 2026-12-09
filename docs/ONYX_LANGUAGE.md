@@ -59,13 +59,18 @@ declarations and malformed syntax, but component schemas are not registered.
 - `onyxctl config build FILE` writes the serialized configuration AST under
   `$XDG_STATE_HOME/onyx/generated/` (or `~/.local/state/onyx/generated/`).
   Existing output is never overwritten.
-- `onyxctl config export FILE [OUTPUT]` writes or prints the serialized JSON AST.
+- `onyxctl config export FILE [OUTPUT] [--json|--toml|--lucid-keybinds]` writes or
+  prints JSON, supported shell TOML, or Lucid keybind JSON. JSON is the default;
+  `--toml` exports theme/workspace/panel/dock fields; `--lucid-keybinds` exports
+  named shortcut declarations.
 - `onyxctl config diff FILE FILE` compares validated serialized documents.
 - `onyxctl config explain FILE [PROPERTY]` prints the document or a JSON property.
 - `onyxctl config migrate [SOURCE] [OUTPUT] [--dry-run]` discovers shell/widget/workspace TOML.
   Dry runs emit a JSON report without writing. Real migrations create copies under
-  the requested output directory and refuse to overwrite existing files. Unsupported
-  files are preserved with migration status recorded as unsupported.
+  the requested output directory and refuse to overwrite existing files. Lucid
+  `defaults/prefs.json` maps bar/dock height, dock enablement and theme accent
+  while preserving layout/style fields as comments. Unsupported files are preserved
+  with migration status recorded as unsupported.
 
 These are compiler foundations, not a runtime build of the desktop. Build/export
 JSON represents the current parser AST and is not accepted by ONYX Shell as a

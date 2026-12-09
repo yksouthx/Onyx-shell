@@ -1,0 +1,11 @@
+import onyx-components
+
+component "widgets/Spark":
+    source: "lucidwidgets/Spark.qml"
+    source_sha256: "aeff63e79216c450285445f1aca15957a3753fce369460be3b1a2a5dbc7ed8df"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["samples", "lineColor", "lineWidth", "filled", "autoScale"]
+    qml_signals: []
+    qml_methods: []

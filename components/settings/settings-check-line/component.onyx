@@ -1,0 +1,11 @@
+import onyx-components
+
+component "settings/CheckLine":
+    source: "lucidprefs/CheckLine.qml"
+    source_sha256: "45a5804ff952ab1aa5d442b04e567b45c7df820efa6eff25f2b03e9e6ea4f55b"
+    native_type: "Item"
+    migration_status: "partial"
+    runtime_mapping: false
+    qml_properties: ["label", "checked", "danger", "enabled", "icon"]
+    qml_signals: ["toggled"]
+    qml_methods: []
